@@ -1,6 +1,6 @@
 # V7 の Poisson 構造と非可換変形
 
-2026-12-06 / v0.2
+2026-12-06 / v0.3
 
 **最初に [研究方針](00_research_plan.md) を読む。** 複素三様体 `V7 = Bl_p P3` の Poisson 分類、直線束の very strong collection、対応する AS 正則 Z 代数の代数的変形を一つの研究として扱う。主原稿は [papers/nc-v7.tex](papers/nc-v7.tex)。
 
@@ -25,6 +25,7 @@
 | [research/collections.md](research/collections.md) | 例外列の定義、同値関係、文献照合 |
 | [research/as-comparison.md](research/as-comparison.md) | 二型の比較、最小表示、Betti 形 |
 | [research/quantization.md](research/quantization.md) | 量子化の仮定・原典・局所性・明示族 |
+| [research/surfaces.md](research/surfaces.md) | 半反標準 del Pezzo 曲面、Poisson 延長、正規因子と量子化の水準 |
 | [research/reproduction.md](research/reproduction.md) | 検証範囲、組版・計算の再現方法 |
 | [scripts/](scripts/) | 有理数上の証明書、有限方程式の生成 |
 

@@ -1,6 +1,6 @@
 # 非可換 V7 の del Pezzo 曲面
 
-2026-12-06 / v0.5
+2026-12-06 / v0.6
 
 ## 研究の焦点
 
@@ -55,7 +55,7 @@ nilradical は `ε=bm=-cn` が生成し、`ε²=0`。その annihilator は `r0`
 ## 量子化の水準
 
 1. **形式的な閉埋め込み。** 滑らかな Poisson 因子 S に対して `T_X(-log S)` の Lie algebroid 形式性を用いる。Calaque–Halbout の Theorem 3.5 と Proposition 3.15、`H²(X,O)=0` により actual sheaf quantization を得る。演算と貼合せが I_S を保つため、二側イデアルと商の形式量子化を同時に持つ。一般にはそのイデアルの二乗と量子的双対化両側加群の同一視まで含まない。
-2. **有限データの代数化。** X の既採用6項列と S の5項列 `G=(O,O(a),O(b),O(a+b-e),O(a+b))` を使う。`U=G⊗O(-2K_S)` とすれば端同型代数の次元は123と23、混合 `M=Hom(T,i_*U)` の次元は406で、552次元の三角代数に符号化できる。固定 S の全 Jacobi スキーム（冪零構造を含む）の pointed étale 局所基底上で有限対を代数化する。AS4/AS3と古典Hilbert関数を全剰余体で保つ。8次元鉛筆に制限した曲面側は形式miniversal。Artin 近似の対象は有限個の結合律であり、選んだ形式層の全次数を代数化したとは主張しない。代数化後の perfect 圏間の関手と、coherent heart の閉埋め込みを同一視しない。
+2. **有限データの代数化。** X の既採用6項列と S の5項列 `G=(O,O(a),O(b),O(a+b-e),O(a+b))` を使う。`U=G⊗O(-2K_S)` とすれば端同型代数の次元は123と23、混合 `M=Hom(T,i_*U)` の次元は406で、552次元の三角代数に符号化できる。固定 S の全 Jacobi スキーム（冪零構造を含む）の pointed étale 局所基底上で有限対を代数化する。AS4/AS3と古典Hilbert関数を全剰余体で保つ。8次元鉛筆に制限した曲面側は形式miniversal。Artin 近似の対象は有限個の結合律であり、選んだ形式層の全次数を代数化したとは主張しない。全固定Sスキーム上ではperfect関手までの結論である。8枝では後述の中央環・tailsの比較を加えてcoherent heartの閉埋め込みを証明する。
 3. **明示的な代数的閉埋め込み。** skew Cox 環の正規な二項式 `x1w-ζ x2x3e` を用いる。以下の全非零パラメータで平坦性・noetherian 性・実際の qgr 閉埋め込み・ホモロジー次元2・反標準の ampleness・半反標準双加群同型を証明する。この族は一般の楕円型鉛筆の明示量子化とは別である。
 
 これらの証明・仮定を公表原稿の曲面の節にまとめる。計算は証明の代用ではなく、明示式・次元・Hilbert 関数の独立確認とする。
@@ -137,19 +137,29 @@ quadricのsquare collectionの制限は(H^-1,AH^-1,BH^-1,O)。点爆発αの例�
 
 局所Noether性と中央section ring拡大の詳細は `quantization.md` と `noetherian-central-extension.tex`。κK=Kκの一つのhomotopyを保持し、V=O(h+2s)からB/gB=Dを作る。選んだ無限形式層全体、cyclic trace、無限個のhigher coherenceをArtinで代数化したとはしない。
 
+## 通常のcoherent包含と三次元heart
+
+`ordinary-tails.tex` が有限球面対を通常のqgrへ接続する。導来tails局所化を高次数の有限図式の持上げで直接証明し、orbitの有限対角分解によりOUのgraded-perfect商を通常のDb(qgr)へ移す。全11枝では各体ファイバーでhd=3、Serre=(-1)[3]。正則な8変数局所基底ではDb(qgr B)=PerfΛ_Rも基底全体で成立する。
+
+G6⊕Vの通常のorbitの二つのcornerにtails Moritaを使う。低次数の高次Homは (n,i,q,dim)=(0,0,3,4),(0,1,3,1),(0,5,1,1),(1,2,1,1) のみで、H0と同居しない。この有限証明書はsurface_pair.pyにある。古典の評価写像の核へSerre消滅を適用し、固定次数の積を全大次数で全射にする。各次数の余核にNakayamaを使うので無限個の開条件を仮定しない。cornerの有限生成性によりtorsionへのTor1も有界となり、帰納関手はSerre商へ降りる。
+
+BのheartはC_T、さらにC_T^(2)=C_Θを介して六周期ASと同じである。曲面側DもΓの五対象orbitの最後のcornerと比較する。LT=ULのmateと随伴から、有限球面関手FがB→Dの完全な押し出しの導来関手に一致する。体ファイバーのSerreはambient (-2)[3]、surface (-1)[2]、hdは3/2。中央ideal B(-1)の平方はR-linear相対Serre[-3]となる。導来押し出しの完全忠実性は主張しない。
+
+forward積では左qgrを使う。通常の右加群で定義するVdBの楕円環との比較はD=R_ell^op。反標準曲線の正次数コホモロジー消滅を用い、各次数の中央完全列を比較してR_ellのsaturationも直接示す。無限位数条件をこの比較に用いない。通常の切断環Bは9生成元50二次関係、Dは8生成元42二次関係だが、B自体のAS正則性を意味しない。
+
 ## Sklyanin鉛筆による三次元環
 
 `central-pencil-saturation.tex` は次の直接構成を与える。Sを4次元Sklyanin、T=S^(2)、Z=k[Ω0,Ω1]とし、W⊂T1をH0(E,N(-p))の逆像（dim9）とする。B=k〈W〉。
 
 全次数で **T/B=⊕_{n≥1}Z(-n)^n**。証明はN=T/BのN/Z_+Nの次数n次元nを先に計算し、各中央方向ΩではRSS一点爆発のHilbert関数からdim(N/ΩN)_n=binom(n+1,2)を使う。free cover F→Nのkernelが無限個のΩFに含まれるため零。最初からB/Z_+Bの単射を仮定していない。従ってB∩ΩT=ΩB、B/ΩB=(T/ΩT)(p)、B/Z_+B=THCR(E,N(-p),τ)。
 
-Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二次関係。15個の中央性の関係と35個の曲線二次関係のliftで足り、Z-flat性で高次関係を消す。滑らかな中央quadric方向の商はsmoothなdp7で、qgrへの実際の中央Cartier包含を得る。特異な4方向もdomainとRSS Hyp2.2を満たし、Hilbert計算は適用可能。
+Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二次関係。15個の中央性の関係と35個の曲線二次関係のliftで足り、Z-flat性で高次関係を消す。滑らかな中央quadric方向の商はRSSの意味でsmoothな次数7の楕円型曲面で、qgrへの実際の中央Cartier包含を得る。ここでsmoothは有限hdを意味し、Γとの認識を経ずにhd=2とSerre=(-1)[2]を結論しない。特異な4方向もdomainとRSS Hyp2.2を満たし、Hilbert計算は適用可能。
 
 可換特殊化にはΛ=k[t]_(t)、c=−(a+b)/(1+abt⁴)、ab(a+b)≠0を用い、巡回(i,j,k)について
 `[z,xi]=t ai{xj,xk}, [xj,xk]=t{z,xi}`
-を課す。一般点はx0=tzで通常のSklyanin、特殊点は可換多項式環。中央式U,Vとpoint curve P0,P1は**別の式**であり、本文に全係数を載せる。各次数のgeneric rankとclosed dimensionが一致して自由、σ0=idとgeneric非自明性から一般点のσは無限位数。点のsectionはétaleに取れる。生成環Bの特殊像のHilbert数を比較すると、Bは可換V7の2H−E切断環へ平坦特殊化する。
+を課す。一般点はx0=tzで通常のSklyanin、特殊点は可換多項式環。中央式U,Vとpoint curve P0,P1は**別の式**であり、本文に全係数を載せる。各次数のgeneric rankとclosed dimensionが一致して自由、σ0=idとgeneric非自明性から一般点のσは無限位数。点のsectionはétaleに取れる。生成環Bの特殊像のHilbert数を比較すると、Bは可換V7の2H−E切断環へ平坦特殊化する。半古典括弧は −1/2 det(dQ0,dQ1,df,dg)、Q0=Σxi²、Q1=z²+(a+b)x2²+bx3²。P3の一形式Q1dQ0−Q0dQ1の一次ジェットはradial∧constant型なので点爆発へliftし、R22,pの非零方向である。一般の定数r,sを選んだ中央商(rU+sV)も次数別平坦で、特殊ファイバーは古典dp7、genericはRSSのsmoothな次数7楕円型曲面となる。
 
-残る核心は二つのambient構成と第二型AS窓のtails比較、各体ファイバーのhomological dimension3、双加群Ω_Bのcentral shearである。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
+残る核心は明示Sklyanin環と構成済みの半反標準対の同定である。有限球面対の中央環と第二型AS窓のtails比較、体ファイバーのhd=3/2と半反標準性は解決済み。明示環への移送には、商の五項列との認識と双加群Ω_Bのcentral shearを調べる必要がある。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
 
 ## 一次文献との比較
 
@@ -169,6 +179,7 @@ Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二
 - Rogalski–Sierra–Stafford, *Noncommutative blowups of elliptic algebras*, Algebr. Represent. Theory18(2)(2015),491–529, DOI10.1007/s10468-014-9506-7, [arXiv:1308.2216](https://arxiv.org/abs/1308.2216), Hyp2.2、Prop2.4/5.2、Thm5.3。infinite translationを仮定するがquadric smoothnessは仮定しない。中央pencilの全方向に対するHilbert計算の入力。
 - Smith–Stafford, *Regularity of the four dimensional Sklyanin algebra*, Compositio Math.83(3)(1992),259–289, [原文](https://www.numdam.org/item/CM_1992__83_3_259_0/), Thm0.3、Prop2.4(p267)、Thm3.4(iv)(p274)、Cor3.9(p276)。scaled traitの中央式とpoint curveを別々に原典照合した。
 - Kashiwara–Schapira, *Deformation quantization modules*, Astérisque345(2012), [arXiv:1003.3304](https://arxiv.org/abs/1003.3304), §2.5、Lemmas2.5.3–2.5.4。多変数の代数的Spencer構成は本文で直接展開。2026-08-21の著者errataはThm1.6.6の補完であり、ここで使う補題に訂正はない。
+- Orlov, *Derived categories of coherent sheaves and triangulated categories of singularities*, in *Algebra, Arithmetic, and Geometry*, vol. II, Progress in Mathematics270 (2009),503–531, DOI10.1007/978-0-8176-4747-6_16, [arXiv:math/0503632](https://arxiv.org/abs/math/0503632), §2.1式(3)直後。通常のtailsのHom表示を比較し、一般次数零部分と導来局所化は本文で直接証明する。
 - Anno–Logvinenko, *Spherical DG-functors*, JEMS19(9)(2017),2577–2656, DOI10.4171/JEMS/724, [arXiv:1309.5035](https://arxiv.org/abs/1309.5035), Definitions5.1–5.2、Proposition5.3。twist/cotwistの向きと随伴比較を使用する。
 
 曲面の一般形式量子化や toric twist の理論自体を新結果とはしない。固定 V7 の成分分類、全曲面 Poisson の延長、明示 AS 族内の正規因子と結びつけた具体的主張の新規性は未確定である。

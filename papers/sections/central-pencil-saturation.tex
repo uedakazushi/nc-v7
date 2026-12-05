@@ -203,7 +203,7 @@ $\operatorname{coker}((B_\Lambda)_n\to(\mathcal S_\Lambda)_{2n})$ は DVR 上 to
 従って有限自由である．ゆえに包含は次数ごとに分裂し，任意の基底変換と可換である．
 \end{proof}
 
-\subsection{可換 $V_7$ へ特殊化する明示的な代数族}
+\subsection{可換 \texorpdfstring{$V_7$}{V7} へ特殊化する明示的な代数族}
 \label{subsec:sklyanin-commutative-trait}
 
 標数 $0$ の代数閉体 $k$ 上で $a,b\in k$ を
@@ -281,7 +281,10 @@ $P_1=D(g_1-g_2)/t^2$ が上の正則な二式である．
 しかし座標点は二つの式を同時に満たさない．
 ここで四つの退化 pencil 方向が相異なることは $ab(a+b)\ne0$ に等しい．
 従って特殊ファイバーは滑らかな $(2,2)$ 完全交差である．
-一般ファイバーも滑らかであり，基底を原点で局所化しているので
+相対 Jacobian の階数が二未満となる閉集合は特殊ファイバーと交わらず、
+その基底への像は properness により閉集合である。
+局所 trait の空でない閉集合は閉点を含むため、この悪い集合は空である。
+従って
 \eqref{eq:scaled-point-e0}--\eqref{eq:scaled-point-e1} は滑らかで proper な楕円曲線族を与える．
 点の section は smooth morphism の étale 局所性から取れる．
 
@@ -310,18 +313,139 @@ $2ta x_2x_3=0$ が楕円曲線全体で成り立つ．
 \]
 の平方根を選ぶ有限 étale trait 拡張が点の section を与える．
 
+相対 twisted homogeneous coordinate ring との同定も，族全体で成立する．
+$\mathcal L=\mathcal O_{E_\Lambda}(1)$ と置き，延長された $\sigma$ により
+\[
+ \mathcal C_\Lambda=\bigoplus_{n\ge0}
+ H^0\!\left(E_\Lambda,
+ \mathcal L\otimes\sigma^*\mathcal L\otimes\cdots
+ \otimes(\sigma^{n-1})^*\mathcal L\right)
+\]
+を定める．正次数の各線束の次数は $4n$ なので $H^1=0$ であり，
+各次数成分は有限自由で基底変換と可換である．
+座標 section の対応による写像
+$\mathcal S_\Lambda\longrightarrow\mathcal C_\Lambda$ は，
+一般ファイバーで Sklyanin 関係を満たし，標的が torsionfree なので族全体で定義される．
+特殊ファイバーでは $\sigma_0=\mathrm{id}$ であり，
+滑らかな楕円四次曲線の通常の座標環への全射になる．
+従って次数ごとの Nakayama の補題により，相対写像も全射である．
+中央元 $U,V$ は一般ファイバーで核に入り，やはり torsionfree 性により
+族全体で核に入る．特殊ファイバーでは
+\[
+ U_0=P_{0,0},\qquad V_0=P_{1,0}+bP_{0,0},
+\]
+なので $(U_0,V_0)$ は楕円四次曲線の完全交差イデアルである．
+従って誘導された全射
+\[
+ \mathcal S_\Lambda/(U,V)\longrightarrow\mathcal C_\Lambda
+\]
+は特殊ファイバーで同型である．
+標的は次数ごとに自由であるからこの全射は $\Lambda$-加群として次数ごとに分裂し，
+その核も特殊還元が零となる．Nakayama の補題により核は零であり，
+族全体で同型を得る．
+これにより
+\[
+ W_\Lambda=\operatorname{preimage}
+ H^0(E_\Lambda,\mathcal L\otimes\sigma^*\mathcal L(-p_\Lambda))
+ \subset (\mathcal S_\Lambda)_2
+\]
+を rank $9$ の直和因子として定義でき，中央 pencil 飽和定理の trait 版の仮定が満たされる．
+ここでは point curve の方程式と中央元を可換多項式として見た式とを，
+一般ファイバーで同一視していない．
+
 \begin{corollary}\label{cor:actual-flat-v7-pair}
 この明示的な族と点の section に中央 pencil 飽和定理を適用すると，
 次数ごとに平坦な九生成元の族 $B_\Lambda$ を得る．
 特殊ファイバーは $\operatorname{Bl}_{p_0}\mathbb P^3$ の
 $2H-E$ に関する section ring であり，
 幾何学的一般ファイバーには中央 Cartier divisor として smooth な次数 $7$ の
-楕円型非可換 del Pezzo 曲面が含まれる．
+楕円型曲面が含まれる．ここで smooth は有限ホモロジー次元を意味する．
 Hilbert 級数は全ファイバーで $(1+5t+t^2)/(1-t)^4$ である．
 \end{corollary}
 
+\begin{proposition}[半古典極限と平坦な Cartier 対]
+\label{prop:sklyanin-semiclassical-pair}
+上の明示族の半古典括弧は，座標の順序を $(z,x_1,x_2,x_3)$ として
+\begin{equation}\label{eq:sklyanin-jacobian-bracket}
+ \{f,g\}=-\frac12
+ \det\frac{\partial(Q_0,Q_1,f,g)}{\partial(z,x_1,x_2,x_3)},
+ \quad
+ Q_0=x_1^2+x_2^2+x_3^2,\quad
+ Q_1=z^2+(a+b)x_2^2+bx_3^2
+\end{equation}
+である．これは $\mathbb P^3$ 上の有理 pencil 型 Poisson 構造を誘導し，
+$p_0\in E_0=\{Q_0=Q_1=0\}$ における点爆発へ持ち上がる．
+$B_\Lambda/tB_\Lambda$ の半古典括弧が誘導する Poisson 構造は，この持ち上げである．
+従って本族は十五次元成分 $R_{22,p_0}$ の非零テンソルの具体的な代数的量子化を与える．
+
+さらに適当な定数 $[r:s]\in\mathbb P^1(k)$ を選べば，
+$\Omega=rU+sV\in(B_\Lambda)_1$ に対する商 $B_\Lambda/\Omega B_\Lambda$ は
+次数ごとに $\Lambda$-平坦であり，特殊ファイバーは
+滑らかな二次曲面の一点爆発 $\mathrm{dP}_7$ の反標準 section ring，
+幾何学的一般ファイバーは smooth な RSS の次数七の楕円環である．
+一般ファイバーの $\operatorname{qgr}$ では，これは実際の中央 Cartier 閉埋込みを与える．
+\end{proposition}
+
+\begin{proof}
+半古典括弧の規約を
+$\{\bar f,\bar g\}=\overline{[f,g]/t}$ とする．
+六関係を $t$ で割って特殊化すると，巡回する $(i,j,k)$ に対して
+\[
+ \{z,x_i\}=2a_i(0)x_jx_k,\qquad
+ \{x_j,x_k\}=2zx_i,\qquad
+ (a_1(0),a_2(0),a_3(0))=(a,b,-a-b)
+\]
+となる．これら六個の式は \eqref{eq:sklyanin-jacobian-bracket} の六個の
+座標括弧に一致する．特に $Q_0,Q_1$ は Casimir である．
+この斉次二次括弧が $\mathbb P^3$ に誘導する双ベクトル場に対応する
+斉次一形式は，体積形式 $dz\wedge dx_1\wedge dx_2\wedge dx_3$ の規約で
+\[
+ Q_1\,dQ_0-Q_0\,dQ_1
+\]
+である．従って $E_0$ で値が零となる．
+点爆発への持ち上げには値の消滅だけでは足りないが，ここでは一次ジェットも
+必要な条件を満たす．実際 $E_0$ は滑らかな完全交差なので，
+$p_0$ の近傍で $Q_0,Q_1$ の局所表示を座標 $u,v$ に選べる．
+一形式の一次項は非零定数倍を除いて $u\,dv-v\,du$ であり，
+双ベクトル場の一次項は radial vector field と定ベクトルの外積である．
+点爆発への持ち上げ判定により正則な持ち上げが存在する．
+また $Q_0,Q_1$ は独立なので，この Poisson テンソルは零ではない．
+
+次数ごとの包含 $B_\Lambda\subset\mathcal S_\Lambda^{(2)}$ は
+$\Lambda$-加群として分裂する．従って半古典括弧は，可換特殊ファイバー上の
+上記 Jacobian 括弧の制限と一致する．
+$\operatorname{Proj}(B_0)=\operatorname{Bl}_{p_0}\mathbb P^3$ 上では，
+爆発点の補集合で同じ Poisson テンソルを与え，正則性により持ち上げと全体で一致する．
+
+特殊ファイバーの二次式 pencil の特異方向は四個であり，
+一般ファイバーの Sklyanin 中央 pencil の非 smooth 方向も四個である
+\cite[Theorem~10.2]{SVdB2013}．
+一般ファイバーの四方向のうち定数方向となるものは高々四個なので，
+これらと特殊ファイバーの四方向を避ける定数 $[r:s]$ を選べる．
+$\Omega_0=rQ_0+sQ_1$ は domain $B_0$ の非零元である．
+各次数の完全列
+\[
+ 0\longrightarrow (B_\Lambda)_{n-1}
+ \xrightarrow{\Omega}(B_\Lambda)_n
+ \longrightarrow (B_\Lambda/\Omega B_\Lambda)_n\longrightarrow0
+\]
+を特殊化すると，最初の写像はなお単射である．
+従って右端の $\operatorname{Tor}^{\Lambda}_1(k,-)$ は零であり，
+各次数成分は DVR 上有限自由である．
+特殊商は $\Omega_0$ が定義する滑らかな quadric の strict transform の
+section ring である．ここでは $L=2H-E$ に対し
+$H^1(\operatorname{Bl}_{p_0}\mathbb P^3,L^m)=0$（$m\ge0$）を用いる．
+これは $H^1(\mathbb P^3,\mathcal I_{p_0}^m(2m))=0$ からも従う．
+adjunction により $L$ の曲面への制限はその反標準束であり，次数は $7$ である．
+一般ファイバーの商は中央 pencil 飽和定理により RSS の一点爆発環であり，
+その smoothness は \cite[刊行版 Lemma~7.8]{RSS2023} による．
+\end{proof}
+
 \begin{remark}
-この系は環の族の平坦性と一般ファイバーの Cartier 閉埋め込み を述べる．
-ambient の smoothness，canonical bimodule の捩り，第二型 AS-regular 窓との同定は
-別の証明を必要とする．
+この具体的な中央環の族を，八パラメータの有限代数 $\Gamma$ から構成した
+曲面族・ambient 族と同定することは，本命題には含めない．
+明示 Sklyanin 側の ambient $\operatorname{qgr}B$ の smoothness と標準双加群の同定は引き続き別の課題である．
+また RSS の smoothness の引用だけでは，この明示曲面商のホモロジー次元が
+正確に二であることや Serre 関手が $(-1)[2]$ であることは結論しない．
+これらを第\ref{sec:ordinary-tails}節の対から移すには，曲面側の同定も必要である．
 \end{remark}

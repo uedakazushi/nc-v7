@@ -1,6 +1,6 @@
 # V7 の Poisson 構造と非可換変形
 
-2026-12-06 / v0.5
+2026-12-06 / v0.6
 
 **最初に [研究方針](00_research_plan.md) を読む。** 複素三様体 `V7 = Bl_p P3` の Poisson 分類、直線束の very strong collection、対応する AS 正則 Z 代数の代数的変形を一つの研究として扱う。主原稿は [papers/nc-v7.tex](papers/nc-v7.tex)。
 
@@ -20,12 +20,13 @@
 
 - 楕円型のΓ23をadmissible cubic quadricの一点爆発で実現し、反標準section ringのcoherent sheafからなる五項full very strong列を構成する。正規自己同型の平行移動量を計算し、爆発点がp0であることを証明。曲線上の双対性からSerre `(-1)[2]` を得る。
 - 普遍8変数鉛筆上で形式的な `I²≅Ω_A` を証明。有限球面対の `K²≅S_Λ[-3]` を代数化し、第二型helixの3段移動と曲面側の逆Serreを得る。
-- 全11局所AS枝について左右局所Noether性・graded coherenceを証明。8枝では有限球面対から中央regular元gを持つ通常の次数付き環 `B/gB=D` を構成する。
-- 4次元Sklyaninの点で消える二次式から、9生成元・50個の二次関係のstrongly noetherian domainを構成。中央鉛筆に対する全次数の飽和により、楕円型dp7を中央Cartier因子として含む。可換V7の半反標準切断環へ特殊化する明示的な代数的平坦族も与える。
+- 全11局所AS枝について左右局所Noether性・graded coherenceを証明。各体ファイバーで通常のDb(qgr)を有限窓のPerfΛと同定し、ホモロジー次元3とSerre `(-1)[3]` を得る。
+- 8枝では中央拡大 `B/gB=D` の通常のqgrを第二型helixのheartと同定。有限球面関手は実際のCartier押し出しに一致する。体ファイバーの次元は3/2、Serreは `(-2)[3]` / `(-1)[2]`、包含は半反標準関係を保つ。Bは9生成元50二次関係、Dは8生成元42二次関係。
+- 4次元Sklyaninの点で消える二次式から、9生成元・50個の二次関係のstrongly noetherian domainを構成。中央鉛筆に対する全次数の飽和により、RSSの意味でsmoothな次数7の楕円型曲面を中央Cartier因子として含む。可換V7と滑らかな次数7曲面の対へ平坦特殊化し、半古典極限はR22,pの非零方向である。
 
 主要な証明は原稿に収め、別担当でも点検した。17本の正確な計算と組版の確認状態は [research/reproduction.md](research/reproduction.md) に記す。形式証明器、外部査読、包括的な新規性確認は未実施。
 
-現在の中心課題は、**中央拡大・明示Sklyanin環・第二型の6対象helixの比較を完成し、ambientの各体ファイバーの滑らかさとcanonical双加群を確定すること**。環の平坦性と実際のCartier包含は証明済みだが、そこからambientのhomological dimension 3や `Ω_B≅B(-2)` を推論しない。全AS代数の大域同型分類、全ての6周期族の3周期性も未解決である。
+現在の中心課題は、**証明済みの八変数半反標準対と明示Sklyanin環を同定すること**。抽象的中央環と第二型のheartの比較、各体ファイバーのhd=3/2と相対Serreの同定は解決した。明示Sklyanin側では、その比較とcanonical双加群の同定が残る。RSSのsmoothnessだけから商のhd=2を推論しない。正次元基底上のSerreは相対的に述べ、全11枝の特異基底全体に絶対Db=Perfを主張しない。全AS代数の大域同型分類と、全ての6周期族の3周期性も未解決である。
 
 ## 現行資料
 

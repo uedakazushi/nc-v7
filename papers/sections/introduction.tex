@@ -124,6 +124,7 @@ $R_{22,p}\cup\Lt$ に含まれる。
 $\mathfrak P_S$ の冪零構造も含めた \texorpdfstring{\'etale}{etale} 局所基底上で、
 AS 次元四と三の代数の対および古典的押し出しを変形する perfect 関手を得る。
 この有限対の代数化だけから、coherent heart の代数的閉埋め込みは結論しない。
+八次元鉛筆枝については、後述の中央拡大と通常の tails の比較により、その閉埋め込みを構成する。
 
 曲面側の形式族は、第\ref{sec:gamma-eight}節で九矢印・四関係の
 具体的な八変数族 $\Gamma_\lambda$ にする。全 $\lambda\in\AA^8$ で
@@ -153,6 +154,8 @@ $K^2\simeq\mathbb S_\Lambda[-3]$ も、曲面代数を $\Gamma_\lambda$ に固�
 pointed \'etale 局所基底上へ代数化できる。
 標準 twist $T=K^{-1}$ は第二型 helix の三段移動を与える。
 さらに、全十一枝の局所 AS $\mathbb Z$ 代数は左右局所 Noether かつ graded coherent である。
+各体ファイバーの通常の tails はホモロジー次元三を持ち、
+六段移動を次数一とする模型の Serre 関手は $(-1)[3]$ である。
 八変数鉛筆族では中央 regular 元 $g\in B_1$ を持つ次数付き環の局所族を作れ、
 $B/gB=D$ の曲面側は上の幾何的認識と整合する。
 \end{theorem}
@@ -160,7 +163,38 @@ $B/gB=D$ の曲面側は上の幾何的認識と整合する。
 前半は第\ref{sec:formal-half-anticanonical}、\ref{sec:spherical-algebraization}節で、
 一般の Poisson テンソルの centralizer が零であることから証明する。
 Noether 性と中央拡大は第\ref{sec:noetherian-central-extension}節にある。
+通常の tails と有限変形圏の同定は第\ref{sec:ordinary-tails}節で証明する。
 局所基底上の結論を、任意の大域 AS モジュライに関する主張とはしない。
+
+\begin{theorem}[八変数の非可換半反標準対]
+八次元鉛筆枝の pointed \'etale 近傍の局所環を $R$ とする。
+上の中央拡大 $B\twoheadrightarrow D=B/gB$ は各次数が有限自由であり、
+\[
+ H_B(t)=\frac{1+5t+t^2}{(1-t)^4},\qquad
+ H_D(t)=\frac{1+5t+t^2}{(1-t)^3}
+\]
+を満たす。$B$ は九生成元・五十個の二次関係、
+$D$ は八生成元・四十二個の二次関係で表示できる。
+左加群の通常の商圏について
+\[
+ D^b(\operatorname{qgr}_{\ell}B)\simeq\operatorname{Perf}_{\ell}\Lambda_R,
+ \qquad
+ D^b(\operatorname{qgr}_{\ell}D)\simeq\operatorname{Perf}_{\ell}\Gamma_R
+\]
+が成立し、$\operatorname{qgr}_{\ell}B$ は第二型の六周期 AS 代数の tails と同値である。
+中央商による完全な閉埋め込みの導来関手は、構成した有限球面関手 $F$ に一致する。
+各体ファイバーで三様体側と曲面側のホモロジー次元は三と二、
+Serre 関手は $(-2)[3]$ と $(-1)[2]$ である。
+包含のイデアルによる関手は $(-1)$ で、その二乗は三様体側の
+$R$ 線形相対 Serre 関手の $[-3]$ 移動に等しい。
+従ってこの局所族は、実際の coherent Cartier 包含として半反標準関係を保つ。
+\end{theorem}
+
+証明は命題\ref{prop:halfanti-ambient-tails}、
+\ref{prop:finite-pair-is-coherent-cartier}と補題\ref{lem:abstract-central-quadratic-presentation}にある。
+正次元基底全体の絶対ホモロジー次元を三または二とする主張ではない。
+また、通常の切断環 $B$ 自体が AS 正則であるとは主張せず、
+AS 次元四という結論は付随する六周期 $\mathbb Z$ 代数について述べる。
 
 \begin{theorem}[Sklyanin 鉛筆による明示的三次元族]
 四次元 Sklyanin 代数 $\mathcal S(E,\mathcal L,\sigma)$ において、
@@ -177,12 +211,15 @@ $T=\mathcal S^{(2)}$ 内で $p$ で消える二次式から生成される環 $B
 その Hilbert 級数は $(1+5t+t^2)/(1-t)^4$ である。
 さらに、可換 $\operatorname{Bl}_p\mathbb P^3$ の $2H-E$ 切断環へ特殊化する
 明示的な代数的平坦族が存在する。
+中央鉛筆の一般の定数方向を選べば滑らかな次数七曲面も同時に平坦変形でき、
+半古典極限は $R_{22,p}$ の非零 Poisson テンソルとなる。
 \end{theorem}
 
 第\ref{sec:central-pencil-saturation}節で全次数の飽和と平坦性を証明する。
-この結論と、ambient のホモロジー次元三・双加群としての canonical 等式・
-第二型 AS 窓との同定は別であり、これらの最後の比較には未解決部分がある。
-以下の toric 族では、その三つも直接証明できる。
+この明示 Sklyanin 環と先の有限球面対から作った中央環との同定は未証明である。
+従って、先の定理で証明した ambient の滑らかさと相対 canonical 等式を、
+明示 Sklyanin 環へまだ移すことはできない。
+以下の toric 族では、これらの性質を直接証明できる。
 
 \begin{theorem}[明示的な非可換 del Pezzo 因子]
 skew Cox 環において $x_1w-\zeta x_2x_3e$ が正規となるパラメータは
@@ -234,6 +271,11 @@ Lowen--Van den Bergh と Keller の Hochschild 複体の比較
 \cite{LVdB2005,KellerHochschild}、Artin の代数的近似 \cite{ArtinApprox1969}、
 および Okawa--Ueda の acyclic helix と AS 正則性の議論 \cite{OU2020} である。
 本稿ではこれらを有限窓の directed 代数と局所基底上の消滅保持に組み合わせる。
+通常の tails の射の表示は Orlov \cite[Section 2.1]{Orlov2009} と比較し、
+必要な一般次数零部分を持つ環での導来局所化を直接証明する。
+有限対角分解から有限大域次元を確認した上で
+\cite[Proposition~2]{OU2020} の graded-perfect 商へ接続し、
+古典の評価写像の持上げによって一対象の切断環と有限窓の heart を比較する。
 形式量子化そのものを新しい一般定理とはせず、$V_7$ の十一枝、
 非被約構造、採用した生成列および明示的な PBW 表示との関係を具体化する。
 因子を保つ形式量子化には Calaque--Halbout の Lie algebroid 形式性と

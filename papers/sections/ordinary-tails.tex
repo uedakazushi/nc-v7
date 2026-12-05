@@ -1,0 +1,491 @@
+% !TeX root = ../nc-v7.tex
+\section{通常の商圏と半反標準 Cartier 対}
+\label{sec:ordinary-tails}
+\subsection{導来局所化と有限性}
+\begin{lemma}[通常の有界導来圏と tails の導来局所化]
+\label{lem:ordinary-tails-derived-localization}
+$R$ を可換 Noether 環とし、$A=\bigoplus_{n\geq0}A_n$ を
+$R$ が中心に作用する右 Noether 次数付き環とする。
+各 $A_n$ は有限 $R$ 加群であると仮定する。
+$\operatorname{gr}A$ は有限生成次数付き右加群の圏、
+$\operatorname{tors}A$ は内部次数が有界な加群の Serre 部分圏とし、
+$\operatorname{qgr}A=\operatorname{gr}A/\operatorname{tors}A$ と置く。
+このとき自然な関手は三角同値
+\[
+ \frac{D^b(\operatorname{gr}A)}
+ {D^b_{\operatorname{tors}}(\operatorname{gr}A)}
+ \xrightarrow{\ \sim\ }D^b(\operatorname{qgr}A)
+\]
+を誘導する。分母はコホモロジーがすべて
+$\operatorname{tors}A$ に属する複体の充満部分圏である。
+$A_0$ の体への一致や $\chi$ 条件は仮定しない。
+\end{lemma}
+
+\begin{proof}
+有限生成次数付き加群 $M$ に対し
+$M_{\geq r}=\bigoplus_{n\geq r}M_n$ と書く。
+右 Noether 性によりこの部分加群も有限生成であり、
+$M/M_{\geq r}$ の内部次数は有界である。
+まず
+\begin{equation}
+\label{eq:tails-morphism-colimit-audit}
+ \operatorname{Hom}_{\operatorname{qgr}A}(\pi M,\pi N)
+ =\varinjlim_r
+ \operatorname{Hom}_{\operatorname{gr}A}(M_{\geq r},N)
+\end{equation}
+を確認する。Serre 商の射は、$M/M'$ と $N'$ が内部次数有界である
+$M'\subset M$, $N'\subset N$ と射 $M'\to N/N'$ により表される。
+$r$ が両有界加群の最高次数より大きければ
+$M_{\geq r}\subset M'$ である。
+さらに $M_{\geq r}$ は生成元の次数がすべて $r$ 以上である
+次数付き自由分解を持つ。実際、最初の自由被覆の核も $r$ 未満の成分を
+持たず、同じ操作を反復すればよい。
+したがって
+$\operatorname{Ext}^j_{\operatorname{gr}A}(M_{\geq r},N')=0$
+がすべての $j\geq0$ について成り立ち、上の射は
+$M_{\geq r}\to N$ に一意に持ち上がる。
+逆に、そのような二射が商圏で等しければ、その差の像は内部次数有界なので、
+さらに大きい次数で切断すると一致する。これで
+\eqref{eq:tails-morphism-colimit-audit} が従う。
+なお、連結な体上の環の場合の同式は
+Orlov \cite[Section 2.1, equation (3) の直後]{Orlov2009} にも記されている。
+ここでは次数零部分が一般であることに対応して証明を明記した。
+
+次に、商圏内の有限個の対象、射、および射の間の有限個の加法的な合成関係を
+考える。各対象を有限生成次数付き加群で表し、
+\eqref{eq:tails-morphism-colimit-audit} により各射を十分高い次数で表す。
+次数零の射は $r$ 以上の部分を $r$ 以上の部分へ送るので、
+有限個の射を一つの共通の切断次数で表せる。
+商圏で零となる各関係の誤差は、さらに高い次数で切断すれば零となる。
+したがって、有限図式とその有限個の関係を同時に厳密化できる。
+
+この操作を有界複体の微分と関係 $d^2=0$ に適用すれば、
+$\operatorname{qgr}A$ の任意の有界複体が
+$\operatorname{gr}A$ の有界複体の像として表される。
+同様に、複体の射、その可換性、および二射の間のホモトピーも
+一つの高次数切断上で同時に持ち上がる。
+高次数切断 $M^\bullet_{\geq r}\to M^\bullet$ の錐は
+内部次数有界なコホモロジーを持つので、左辺の商では可逆である。
+また、商圏で擬同型となる持ち上げの射の錐も、
+商関手 $\pi$ の完全性により内部次数有界なコホモロジーを持つ。
+
+有界導来圏の射を擬同型を分母とする屋根で表せば、
+その有限図式を上の操作で持ち上げることにより関手の充満性を得る。
+その屋根が零となる場合には、擬同型による共通の精密化と
+零ホモトピーを与える有限図式を同時に持ち上げることで忠実性を得る。
+対象についての本質的全射性はすでに示したから、結論が従う。
+\end{proof}
+
+\begin{remark}[Okawa--Ueda の dg 商との接続]
+上の $A$ がさらに有限な大域次元を持つなら、右 Noether 性と併せて
+\[
+ D^b(\operatorname{gr}A)=\operatorname{per}^{\mathrm{gr}}A
+\]
+となる。この同定の下で
+$D^b_{\operatorname{tors}}(\operatorname{gr}A)$ は
+内部次数が有界なコホモロジーを持つ完全対象の部分圏に一致する。
+実際、そのような対象は有限個のコホモロジー加群から切断三角により
+構成され、各コホモロジー加群は有限大域次元により完全である。
+したがって、Okawa--Ueda \cite[Proposition~2]{OU2020} の
+graded-perfect dg 圏の torsion 商は、上の通常の
+$D^b(\operatorname{qgr}A)$ と一致する。
+この箇所では有限大域次元を明示的に用いている。
+特異な基礎環上では、相対的完全性だけからこの同定を行ってはならない。
+\end{remark}
+
+\subsection{通常の tails と有限変形圏の同定}
+\label{subsec:tails-morita}
+
+この節では $\operatorname{gr}_{\ell} A$ と
+$\operatorname{qgr}_{\ell} A$ を有限生成次数付き\emph{左}加群の圏とその
+内部次数有界な加群による Serre 商とする。
+軌道代数の積は一貫して
+\[
+ f_m\cdot g_n=T^m(g_n)\circ f_m
+\]
+である。この規約では
+$\bigoplus_{n\ge0}\operatorname{Hom}(V,T^nM)$ は左加群であり、
+$b_m\cdot u_n=T^m(u_n)\circ b_m$ となる。
+通常の合成を積とする端同型環と取り違えない。
+
+\begin{lemma}[高次数で充満な冪等元]
+\label{lem:tails-full-idempotent}
+$A$ を左右 Noether な非負次数付き代数、$e\in A_0$ を冪等元とし、
+$A'=eAe$ と置く。
+$eA$ が左 $A'$ 加群として、$Ae$ が右 $A'$ 加群として有限生成であり、
+$A/AeA$ の内部次数が有界であると仮定する。
+このとき
+\[
+ \operatorname{qgr}_{\ell}A\xrightarrow{\ \sim\ }
+ \operatorname{qgr}_{\ell}A',\qquad M\longmapsto eM
+\]
+は次数移動と可換な同値である。
+\end{lemma}
+\begin{proof}
+左 $A$ 加群の有限表示に $e(-)$ を適用すれば、$eA$ の有限生成性から
+$eM$ が有限生成となる。逆向きの関手は
+$Ae\otimes_{A'}(-)$ であり、有限生成加群を有限生成加群へ送る。
+$Ae$ の右有限生成性により、内部次数有界な有限生成加群は
+この関手でも内部次数有界な加群へ送られる。
+制限関手も明らかに内部次数有界性を保つ。
+また $A'$ は Noether な環の corner なので Noether であり、
+$Ae$ の右 $A'$ 加群としての分解の最初の有限個の項を有限生成自由に選べる。
+従って内部次数有界な $N$ に対する
+$\operatorname{Tor}^{A'}_1(Ae,N)$ も内部次数有界である。
+このことと tensor の完全列から、帰納関手は核と余核が内部次数有界な射を
+tails で可逆な射へ送る。従って右完全な帰納関手も Serre 商上で定義される。
+
+単位 $N\to e(Ae\otimes_{A'}N)$ は同型である。
+余単位 $Ae\otimes_{A'}eM\to M$ の核と余核は $e$ を掛けると零であり、
+従って $AeA$ により零化される。
+Noether 性から核も有限生成である。
+$A/AeA$ は内部次数有界なので、これらの核と余核は内部次数有界である。
+従って二つの関手は tails で互いに逆となる。
+同値の下で元の完全な制限関手に対応するため、商圏の同値は完全である。
+\end{proof}
+
+\begin{lemma}[古典の評価写像の持上げ]
+\label{lem:classical-evaluation-tail}
+$(R,\mathfrak m,k)$ を Noether 局所環とし、
+$A=\bigoplus_{n\ge0}A_n$ を各次数が有限自由な $R$ 代数とする。
+古典ファイバーが、滑らかな射影多様体 $Z$、豊富な直線束 $\mathcal L$、
+有限個の直線束 $E_1,\ldots,E_q$ に対して
+\[
+ (A_k)_n=\bigoplus_{i,j}
+ H^0(Z,E_i^{-1}E_j\mathcal L^n)
+\]
+であり、積と冪等元もこの表示と両立すると仮定する。
+任意の一つの直線束成分に対応する冪等元 $e$ は
+補題\ref{lem:tails-full-idempotent}の有限生成性と有界性を満たす。
+その成分を含む冪等元の和に対しても同じ結論が成り立つ。
+\end{lemma}
+\begin{proof}
+選んだ成分を $W$ と書く。
+一つの十分大きい $m$ を選び、全ての
+$F_i=E_i^{-1}W\mathcal L^m$ を大域生成にする。
+評価の核 $K_i$ を用いた完全列
+\[
+ 0\to K_i\to H^0(F_i)\otimes\OO_Z\to F_i\to0
+\]
+を $W^{-1}E_j\mathcal L^{n-m}$ で捩る。
+Serre 消滅と添字集合の有限性から、ある $N$ 以降の全ての $n$ について
+\begin{equation}\label{eq:fixed-left-evaluation}
+ H^0(E_i^{-1}W\mathcal L^m)\otimes
+ H^0(W^{-1}E_j\mathcal L^{n-m})
+ \longrightarrow H^0(E_i^{-1}E_j\mathcal L^n)
+\end{equation}
+が全射となる。各 $n$ の積の余核は有限 $R$ 加群であり、その閉ファイバーは零なので、
+Nakayama により同じ積写像は $R$ 上でも全射である。
+従って $(A/AeA)_n=0$ が $n\ge N$ で成立する。
+$j=W$ とすれば、固定された有限個の次数を用いて $Ae$ が右 $eAe$ 加群として
+生成されることも分かる。
+
+反対に $W^{-1}E_j\mathcal L^m$ を大域生成にする評価列を用いれば、
+右側の因子の次数を $m$ に固定した積写像が全射となる。
+これから $eA$ の左 $eAe$ 加群としての有限生成性を得る。
+選んだ成分を含む冪等元の和についても、同じ成分を経由する積だけを使えばよい。
+ここでは、無限個の消滅に共通する Zariski 開集合を仮定していない。
+古典で一度選んだ $m,N$ に対し、各次数の有限な余核へ同じ局所環上で
+Nakayama を適用している。
+\end{proof}
+
+\begin{proposition}[全十一枝の通常の三次元 tails]
+\label{prop:all-eleven-ordinary-tails}
+本稿の任意の局所代数的族について
+$G=\bigoplus_{i=0}^5L_i$、
+$\Theta=\mathbb S_{\Lambda_R}^{-1}[3]$ と置き、
+\[
+ C_\Theta=\bigoplus_{n\ge0}\operatorname{Hom}(G,\Theta^nG)
+\]
+を取る。任意の体ファイバー $K=\kappa(\mathfrak p)$ 上で
+\[
+ D^b(\operatorname{qgr}_{\ell}(C_\Theta)_K)
+ \simeq\operatorname{Perf}_{\ell}(\Lambda_K)
+\]
+が成立し、次数移動 $(1)$ は $\Theta_K$ に対応する。
+従って左辺の Serre 関手は $(-1)[3]$ であり、
+$\operatorname{qgr}_{\ell}(C_\Theta)_K$ のホモロジー次元は正確に三である。
+六周期の $\mathbb Z$ 代数による tails でも同じ結論を得る。
+\end{proposition}
+\begin{proof}
+六項 helix の消滅により
+$\operatorname{RHom}(G,\Theta^nG)$ は全ての $n\ge0$ で有限自由な次数零の
+$R$ 加群である。$\theta_\Theta$ を $\Theta$ の有限 perfect
+$\Lambda_R$ 双加群核とすれば、導来 Morita により
+\[
+ \theta_\Theta^{\otimes_{\Lambda_R}^{\mathbf L}n}
+ \simeq\operatorname{RHom}(G,\Theta^nG).
+\]
+従って導来 tensor algebra $T_{\Lambda_R}(\theta_\Theta)$ は、
+内部次数ごとに通常の代数 $C_\Theta$ と擬同型である。
+$\Lambda_R$ の相対 smoothness と $\theta_\Theta$ の perfectness から、
+$C_\Theta$ も相対的に homologically smooth である。
+例えば tensor algebra の対角分解
+\[
+ C_\Theta\otimes_{\Lambda_R}^{\mathbf L}\theta_\Theta
+       \otimes_{\Lambda_R}^{\mathbf L}C_\Theta
+ \longrightarrow C_\Theta\otimes_{\Lambda_R}^{\mathbf L}C_\Theta
+ \longrightarrow C_\Theta
+\]
+と、二つの入力の有限双加群分解を使えばよい。
+
+既証の局所次数付き Noether 補題により $C_\Theta$ は左右 Noether であり、
+全ての体ファイバーも左右 Noether である。
+体上での上の有限対角分解は通常の有限大域次元を与える。
+従って通常の導来 tails 局所化の補題
+\ref{lem:ordinary-tails-derived-localization}を反対環に適用すると、
+\[
+ D^b(\operatorname{qgr}_{\ell}(C_\Theta)_K)
+ =\operatorname{per}^{\mathrm{gr}}_{\ell}(C_\Theta)_K/
+   \operatorname{per}^{\mathrm{gr}}_{\ell,\mathrm{tors}}(C_\Theta)_K.
+\]
+Okawa--Ueda \cite[Proposition~2]{OU2020} を
+$\Lambda_K^{\mathrm{op}}$ の右加群模型へ適用すれば、右辺は
+$\operatorname{Perf}_{\ell}(\Lambda_K)$ となる。
+ここでは右 $\Lambda_K^{\mathrm{op}}$ 加群と左 $\Lambda_K$ 加群を
+同じ圏として扱っており、三角圏自体を反対圏にしているわけではない。
+切断加群 $\bigoplus_n\operatorname{RHom}(G,\Theta^nM)$ により、
+次数移動 $(1)$ が $\Theta$ に対応することも確かめられる。
+
+$\Theta=\mathbb S^{-1}[3]$ なので Serre 関手は $(-1)[3]$ である。
+心の対象 $M,N$ と $i>3$ に対し Serre 双対性は
+\[
+ \operatorname{Ext}^i(M,N)
+ \simeq\operatorname{Hom}(N,M(-1)[3-i])^*=0
+\]
+を与える。一方、零でない $M$ について
+$\operatorname{Ext}^3(M,M(-1))\simeq\operatorname{End}(M(-1))^*\ne0$ である。
+六周期 cover と matrix orbit の次数付き加群の同値は内部次数有界性を保つので、
+$\mathbb Z$ 代数の tails にも同じ結論が従う。
+\end{proof}
+
+\begin{proposition}[八変数中央拡大の ambient 圏]
+\label{prop:halfanti-ambient-tails}
+八変数鉛筆枝の局所基底 $R$ と、既に代数化した
+$T=K^{-1}$、$V$、$B=\bigoplus_{n\ge0}\operatorname{Hom}(V,T^nV)$ を用いる。
+このとき次数移動と両立する同値
+\[
+ \operatorname{qgr}_{\ell}B\simeq
+ \operatorname{qgr}_{\ell}C_T,\qquad
+ C_T=\bigoplus_{n\ge0}\operatorname{Hom}(G,T^nG)
+\]
+が成立する。さらに
+\[
+ D^b(\operatorname{qgr}_{\ell}B)
+ \simeq\operatorname{Perf}_{\ell}(\Lambda_R),
+ \qquad (1)\longleftrightarrow T.
+\]
+任意の体ファイバーの Serre 関手は $(-2)[3]$ であり、
+ホモロジー次元は三である。
+\end{proposition}
+\begin{proof}
+三段移動 $TL_i\simeq L_{i+3}$ と六周期 helix の消滅から
+$\operatorname{RHom}(G,T^nG)$ は全ての $n\ge0$ で次数零に集中する。
+従って前の命題と同様に $C_T$ は通常の tensor algebra の模型であり、
+相対的に homologically smooth である。
+
+$E=G\oplus V$ として
+$A_E=\bigoplus_{n\ge0}\operatorname{Hom}(E,T^nE)$ を取る。
+この代数の全次数が有限自由であり、任意の基底変換と可換であることを先に確認する。
+$L_i\to T^nV$ は全ての $n\ge0$ で高次消滅を満たす。
+逆向きの古典差は
+\[
+ T^nL_i-V=L_i+(n-3)h+(n-2)f.
+\]
+$n=0,1$ では全て $H^0=0$ であり、非零高次コホモロジーだけを列挙すると
+\[
+\begin{array}{c|c|c|c}
+ n&i&(a,b)&\text{非零コホモロジー}\\\hline
+ 0&0&(-3,-2)&H^3=k^4\\
+ 0&1&(-3,-1)&H^3=k\\
+ 0&5&(-2,1)&H^1=k\\
+ 1&2&(-2,1)&H^1=k
+\end{array}
+\]
+となる。これ以外の低次数 corner は acyclic である。
+$n\ge2$ では全て高次が零となる。
+この表は射影束の直線束コホモロジー公式から直ちに従う。
+局所環上の有限 perfect complex の極小模型を使うと、
+古典で正次数だけにコホモロジーを持つ corner は全基底上で $H^0=0$ であり、
+古典で次数零に集中する corner は有限自由な次数零の加群となる。
+従って $A_E$ の通常の Hom は全て必要な flatness と基底変換性を満たす。
+ここでは $E$ 自体が strong な生成対象であるとは主張していない。
+
+特殊ファイバーは
+$\bigoplus_nH^0(X,\mathcal E nd(E)\otimes\OO_X(ns))$ であり、
+可換切断環 $\bigoplus_nH^0(X,\OO_X(ns))$ 上有限なので左右 Noether である。
+局所次数付き Noether 補題により $A_E$ も左右 Noether となる。
+$e$ を $V$、$f$ を $G$ に対応する冪等元とすれば
+$eA_Ee=B$、$fA_Ef=C_T$ である。
+補題\ref{lem:classical-evaluation-tail}をそれぞれ $V$ と $L_0$ に適用し、
+補題\ref{lem:tails-full-idempotent}を使えば
+\[
+ \operatorname{qgr}_{\ell}B\simeq
+ \operatorname{qgr}_{\ell}A_E\simeq
+ \operatorname{qgr}_{\ell}C_T
+\]
+を得る。
+
+この枝の $R$ は滑らかな八次元空間の pointed \'etale neighborhood の局所環なので、
+正則で有限大域次元を持つ。
+相対的な有限対角分解に $R$ 上の有限射影分解を合わせると、
+$C_T$ の通常の大域次元も有限である。
+より具体的には、任意の加群へ対角分解を tensor して生じる項は
+$C_T\otimes_R N$ の直和因子であり、その射影次元は
+$\operatorname{gldim}R$ 以下だからである。
+従って通常の導来 tails 局所化と Okawa--Ueda の同じ証明を $R$ 上で用いて
+$D^b(\operatorname{qgr}_{\ell}C_T)\simeq\operatorname{Perf}_{\ell}(\Lambda_R)$
+を得る。後者の証明に使う内部次数ごとの半直交分解と、
+tensor algebra の正部分からの三角は $R$ 上でもそのまま成立する。
+各有界次数の $\Lambda_R$ 加群が perfect である箇所には
+$R$ の正則性と directed algebra の有限相対分解を用いている。
+
+体ファイバーでは $T^2=\mathbb S^{-1}[3]$ により Serre 関手は $(-2)[3]$ となる。
+前の命題と同じ双対性の議論でホモロジー次元は三である。
+正次元基底 $R$ 上の絶対ホモロジー次元を三とは主張しない。
+\end{proof}
+
+\begin{remark}[六周期の heart との比較]
+$C_T$ は次数零と一次で生成される通常の tensor algebra であり、
+その二次 Veronese は $C_T^{(2)}=C_\Theta$ である。
+一次生成の非負次数付き Noether 環に対する Veronese 関手は tails 同値を与える。
+実際、$C=C_T$ と書き、二つの次数剰余類からなる行列代数
+\[
+ Q_n=(C_{2n+i-j})_{0\le i,j\le1},\qquad C_r=0\ (r<0)
+\]
+を用いれば、$M$ を $(M_{2n},M_{2n+1})$ に分けることで
+$\operatorname{Gr}_{\ell}C\simeq\operatorname{Gr}_{\ell}Q$ を得る。
+偶数頂点 $e$ の corner は $C^{(2)}$ である。
+一次生成性から $C_{2n}=C_1C_{2n-1}$ が $n\ge1$ で成立するので、
+$Q/QeQ$ は次数零に集中する。
+また $C_{2n+1}=C_1C_{2n}=C_{2n}C_1$ から両側 corner 加群の有限生成性を得る。
+従って補題\ref{lem:tails-full-idempotent}を適用できる。
+従って上で得た $\operatorname{qgr}_{\ell}B$ は、既存の六周期 AS 代数の
+通常の tails の heart とも一致する。ここで次数移動の二乗が六段移動に対応する。
+\end{remark}
+
+\begin{proposition}[有限球面対と coherent Cartier 包含の一致]
+\label{prop:finite-pair-is-coherent-cartier}
+八変数中央拡大 $B\twoheadrightarrow D=B/gB$ に対する完全関手
+\[
+ i_*:\operatorname{qgr}_{\ell}D\longrightarrow\operatorname{qgr}_{\ell}B
+\]
+の導来関手は、上の同値の下で既存の有限球面関手
+$F:\operatorname{Perf}_{\ell}\Gamma_R\to\operatorname{Perf}_{\ell}\Lambda_R$
+に一致する。
+曲面側についても
+\[
+ D^b(\operatorname{qgr}_{\ell}D)\simeq
+ \operatorname{Perf}_{\ell}\Gamma_R,
+ \qquad (1)\longleftrightarrow U=\mathbb S_\Gamma^{-1}[2]
+\]
+が成立する。
+各体ファイバーの曲面のホモロジー次元は二、Serre 関手は $(-1)[2]$ である。
+\end{proposition}
+\begin{proof}
+曲面の五項生成列の和を $G_S$、最後の項 $W=LV$ とする。
+$\bigoplus_n\operatorname{Hom}(G_S,U^nG_S)$ は五周期 helix の通常の tensor
+algebra 模型であり、$D$ はその $W$ corner である。
+古典の反標準直線束は豊富なので、同じ評価補題と tails Morita を適用できる。
+これにより曲面側の同値を得る。Serre 関手と次元二は ambient と同様である。
+
+同値を切断加群によって実現すると、有限 perfect 対象 $M,N$ はそれぞれ
+\[
+ \pi\bigoplus_{n\ge0}\operatorname{RHom}(V,T^nM),\qquad
+ \pi\bigoplus_{n\ge0}\operatorname{RHom}(W,U^nN)
+\]
+へ送られる。有限生成性と有界性は、有限生成対象からの cone 表示と
+上の有限 corner 加群により従う。
+この記述は $A_E$ の導来端同型環を通常の代数と同一視しているのではない。
+厳密には ambient 側の実現を、OU の
+$C_T\otimes_{\Lambda_R}^{\mathbf L}M$ に tails Morita を適用した
+\[
+ \pi(eA_Ef)\otimes_{\Lambda_R}^{\mathbf L}M
+\]
+として定める。$M$ を有限 $\Lambda_R$ 射影複体で表せば、各項は
+$\bigoplus_n\operatorname{Hom}(V,T^nL_i)$ の有限直和である。
+$n\ge2$ では対応する derived Hom が次数零に集中するため、
+上の切断複体の式と tails で自然に一致する。
+曲面側も同じ方法で、五項窓の最後の corner を用いて定義する。
+元の同型 $LT\simeq UL$ の右 mate とその反復は
+$T^nF\simeq FU^n$ を与え、随伴により
+\[
+ \operatorname{RHom}(V,T^nFN)
+ \simeq\operatorname{RHom}(V,FU^nN)
+ \simeq\operatorname{RHom}(LV,U^nN)
+\]
+となる。この同型は $LT^n\simeq U^nL$ の反復による coherence と自然性から、
+既に定義した $\rho:B\to D$ に沿う左 $B$ 作用と両立する。
+従って $F$ の切断複体は $D$ の切断複体を $B$ 加群とみなしたものに一致する。
+これは完全な商環の押し出し $i_*$ を複体に適用した関手であり、結論を得る。
+
+包含の ideal は中央非零因子 $g$ による $B(-1)$ である。
+従ってその二乗は $(-2)$ で、ambient の $R$ 線形相対 Serre 関手の
+$[-3]$ 移動に一致する。体ファイバーでは通常の Serre 関手との同定である。
+これにより半反標準関係は通常の coherent Cartier 包含の上でも成立する。
+導来押し出しの完全忠実性は主張していない。
+\end{proof}
+
+\begin{remark}[実際の楕円環との左右]
+Van den Bergh の曲面を通常の右加群規約で
+$Y=\operatorname{qgr}_r R_{\mathrm{ell}}$ と書く場合、
+$W=\OO_Y$ と $U=(1)$ の幾何的認識から得る同定は
+$D\simeq R_{\mathrm{ell}}^{\mathrm{op}}$ である。
+ここで切断環の saturation は直接確認できる。
+五項 strong 列の最後の対象から $H^{>0}(Y,\OO_Y)=0$ であり、
+反標準楕円曲線の正規切断に対する完全列
+\[
+ 0\to\OO_Y(n-1)\to\OO_Y(n)\to j_*\mathcal N_n\to0,
+ \qquad \deg\mathcal N_n=7n
+\]
+により、帰納的に $H^{>0}(Y,\OO_Y(n))=0$ が $n\ge0$ で従う。
+$R_{\mathrm{ell}}/(g)$ はこの楕円曲線の twisted homogeneous coordinate ring なので、
+$R_0=k=H^0(Y,\OO_Y)$ から始めて
+\[
+\begin{array}{ccccccccc}
+0&\to&R_{n-1}&\to&R_n&\to&H^0(E,\mathcal N_n)&\to&0\\
+ &&\downarrow&&\downarrow&&\Vert&&\\
+0&\to&H^0(Y,\OO_Y(n-1))&\to&H^0(Y,\OO_Y(n))&\to&H^0(E,\mathcal N_n)&\to&0
+\end{array}
+\]
+を用いれば、全ての $n$ で自然写像 $R_n\to H^0(Y,\OO_Y(n))$ が同型となる。
+この比較は切断積と両立する。したがって無限位数や追加の depth 条件を
+saturation の入力とする必要はない。
+従って
+$\operatorname{qgr}_{\ell}D\simeq\operatorname{qgr}_r R_{\mathrm{ell}}$
+が正確な比較である。Serre 関手の cohomological shift を反転する操作ではない。
+\end{remark}
+
+\begin{lemma}[有限二次表示]
+\label{lem:abstract-central-quadratic-presentation}
+上の $B_R$ は九生成元・五十個の二次関係、$D_R$ は八生成元・四十二個の二次関係で
+表示できる。生成元と関係の係数は $R$ に属する。
+\end{lemma}
+\begin{proof}
+古典の $B$ は $\PP^3$ の二次単項式のうち $x_0^2$ を除いた九個で生成される。
+同じ $2n$ 個の変数の多重集合を二つずつ組に分ける二通りの分解を考える。
+目標の一組 $(a,b)$ が現在は $(a,c),(b,d)$ に分かれていれば、
+$(a,c)(b,d)\mapsto(a,b)(c,d)$ という二次交換でその組を作れる。
+禁止された組が生じる唯一の場合は $c=d=x_0$ であり、このとき $a,b\ne x_0$ である。
+目標に $(a,b)$ があるので残りの多重集合中の $x_0$ の個数は組数より小さく、
+現在の分解にも $x_0$ を含まない別の組 $(e,f)$ が存在する。
+この場合は二つの許された交換
+\[
+ (a,x_0)(e,f)\mapsto(a,e)(x_0,f),\qquad
+ (a,e)(b,x_0)\mapsto(a,b)(e,x_0)
+\]
+を使う。目標の組を一つずつ固定する帰納法により、任意の二分解が二次交換で結ばれる。
+同じ変数の複数の出現を区別して議論すれば重複も問題にならない。
+従って可換トーリックの核は二次生成である。
+非可換自由代数からの核には可換子も加えればよい。
+古典 $D$ の八生成元によるトーリック表示も既証の通り二次生成である。
+
+各次数の有限自由性と Nakayama により、$B_R,D_R$ はそれぞれの一次部分で生成される。
+$F=T_R(B_1)\twoheadrightarrow B$ の核を $J$ とすると、
+各 $B_n$ が自由なので $J_n$ も有限自由であり、核は基底変換と可換する。
+$J_2$ の基底から生成されるイデアルを $J'$ と置く。
+古典核が二次生成なので、各有限 $R$ 加群 $(J/J')_n$ の閉ファイバーは零となる。
+Nakayama により $J=J'$ である。
+$\operatorname{rank}J_2=9^2-31=50$、
+曲面側も同様に $8^2-22=42$ である。
+\end{proof}

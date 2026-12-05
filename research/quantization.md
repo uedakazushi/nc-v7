@@ -1,6 +1,6 @@
 # V7 の代数的量子化
 
-2026-12-06 / v0.5
+2026-12-06 / v0.6
 
 正本の証明は `papers/sections/quantization.tex`。固定生成列、最小箙、AS の定義と解消は `papers/sections/as-algebra.tex`（統合時の節名 `sec:as-algebra`）を参照する。このノートは仮定・文献の適用範囲と、明示族に関する追加情報を記す。
 
@@ -119,4 +119,10 @@ Picard 次数から直接作る三周期 PBW Z 代数 B と、その六頂点窓
 
 8枝ではK²=Serre[-3]、cotwist=Serre_Γ^-1、κK=Kκの一つのchain homotopyを有限Artin方程式へ加える。V=O(h+2s)の有限加群も加えると、B_n=Hom(V,T^nV)、D_n=Hom(Γe4,U^nΓe4)に対して中央exact sequence 0→B(-1)→B→D→0を得る。Vの古典6corner次元は(52,34,20,19,10,4)、計139。LV=Γe4を使い、曲面の構造層を頂点0と取り違えない。
 
-次はV-orbitと6対象のmatrix orbitをtailsで比較し、ordinary qgrとOUのdg quotientを同定する。各体ファイバーのsmoothnessと、明示Sklyanin環のcanonical twistが核心である。全ASモジュライの同型分類は残る。本文と計算の照合は外部査読や形式証明器による確認とは区別する。
+`ordinary-tails.tex` では有限図式を高次数で厳密化して通常のDb(qgr)と導来tails商を同定した。C_Θは導来tensor algebraの次数零模型であり、有限対角分解とNoether性から、全11枝の各体ファイバーでOUのgraded-perfect商を通常のDb(qgr)へ接続できる。Serre=(-1)[3]、heartのhd=3。特異な全基底上の絶対Db=Perfは主張しない。
+
+8枝ではG6⊕Vのorbitの二つのcornerを、古典の固定次数のevaluationとdegreewise Nakayamaで比較する。mixed Homの低次数には高次成分があるが、H0と同居しないため通常のorbitの各次数は自由で基底変換と可換。G6⊕Vをstrongと仮定しない。両側cornerの有限生成性とtorsionへのTor1を確認し、qgr B=qgr C_T、C_T^(2)=C_Θから六周期ASのheartと一致する。R8は正則なので基底全体でDb(qgr B)=PerfΛ_R、体ファイバーのSerre=(-2)[3]・hd=3。
+
+曲面もΓの最後のcornerからDb(qgr D)=PerfΓ_R、Serre=(-1)[2]・hd=2。LT=ULのmateによる切断加群の比較がB作用と両立し、Fは中央商の完全な押し出しの導来関手である。ideal B(-1)の平方がR-linear相対Serre[-3]となる。forward積では左qgrを使い、VdBの通常の右環との比較はD=R_ell^op。B自体をAS正則と呼ばない。
+
+残る核心は、この構成済みの対と明示Sklyanin環の同定、および明示環のcanonical twistである。全ASモジュライの同型分類も残る。本文と計算の照合は外部査読や形式証明器による確認とは区別する。

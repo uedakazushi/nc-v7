@@ -1,6 +1,6 @@
 # AS 正則 Z 代数の二型比較
 
-2026-12-06 / v0.2。証明の正本は `papers/sections/as-algebra.tex`。
+2026-12-06 / v0.3。証明の正本は `papers/sections/as-algebra.tex`。
 計算は `scripts/helix_algebra.py` で正確に再現する。
 
 ## 決定
@@ -85,4 +85,4 @@ Cox環は `k[x0,x1,x2,u,v]`、次数は `deg x_a=f`, `deg u=h`, `deg v=h-f`。
 
 ## 次の研究
 
-型 II の有限threadの変形を逆Serreで延長する局所代数的AS族は構成済み。次は各枝の小さい関係式表示と幾何を求める。全AS正則Z代数の大域分類、noetherian性、量子化同士の同型判定、3周期性を保つ部分族の分類は別の課題として扱う。
+型 II の有限threadの変形を逆Serreで延長する局所代数的AS族は構成済み。次は各枝の小さい関係式表示と幾何を求める。全局所11枝の左右局所Noether性とgraded coherence、および各体ファイバーの通常のtailsのhd=3は証明済み。8次元鉛筆枝では3段移動・Serre平方根・実際の半反標準包含も得た。全AS正則Z代数の大域分類、量子化同士の同型判定、全体での3周期性を保つ部分族の分類は別の課題として扱う。

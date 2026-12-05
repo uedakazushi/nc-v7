@@ -3,7 +3,8 @@
 
 Centrality itself uses Smith--Stafford (1992), Corollary 3.9; this
 certificate checks substitution, the distinct point-curve formulas,
-the point section, the smooth special pencil, and Hilbert identities.
+the point section, the smooth special pencil, Hilbert identities,
+and the six semiclassical Jacobian brackets.
 """
 import sympy as s
 
@@ -50,4 +51,37 @@ equal(h_N, (q*s.diff(1/(1-q), q))/(1-q)**2)
 assert s.expand(s.series(h_B, q, 0, 3).removeO()).coeff(q, 1) == 9
 assert s.expand(s.series(h_B, q, 0, 3).removeO()).coeff(q, 2) == 31
 assert 9**2-31 == 15+35 == 50
-print("Exact trait, point-curve, pencil, and Hilbert identities verified.")
+
+# Semiclassical bracket [f,g]/t modulo t, with fixed volume orientation.
+z, x1, x2, x3 = coordinates = s.symbols("z x1 x2 x3")
+Q0 = x1**2+x2**2+x3**2
+Q1 = z**2+(a+b)*x2**2+b*x3**2
+expected = {(0, 1): 2*a*x2*x3,
+            (0, 2): 2*b*x3*x1,
+            (0, 3): -2*(a+b)*x1*x2,
+            (1, 2): 2*z*x3,
+            (1, 3): -2*z*x2,
+            (2, 3): 2*z*x1}
+poisson = s.zeros(4)
+for (i, j), value in expected.items():
+    jacobian = s.Matrix([[s.diff(f, x) for x in coordinates]
+                         for f in (Q0, Q1, coordinates[i], coordinates[j])])
+    equal(-jacobian.det()/2, value)
+    poisson[i, j], poisson[j, i] = value, -value
+for casimir in (Q0, Q1):
+    for value in poisson*s.Matrix([s.diff(casimir, x) for x in coordinates]):
+        equal(value)
+
+# The explicit marked point for a=2,b=1: [i:i:0:1].
+# On x3=1, the linear jet is -4*(Z*partial_Z+X*partial_X) wedge partial_Y.
+point0 = {z: s.I, x1: s.I, x2: 0}
+Z, X, Y = local = s.symbols("Z X Y")
+local_expected = {(0, 1): 0, (0, 2): -4*Z, (1, 2): -4*X}
+for i, j in local_expected:
+    affine = (poisson[i, j]-coordinates[j]*poisson[i, 3]
+              +coordinates[i]*poisson[j, 3]).subs({x3: 1, a: 2, b: 1})
+    equal(affine.subs(point0))
+    linear = sum(s.diff(affine, coordinates[k]).subs(point0)*local[k]
+                 for k in range(3))
+    equal(linear, local_expected[i, j])
+print("Exact trait, point curve, pencil, Hilbert, and semiclassical identities verified.")

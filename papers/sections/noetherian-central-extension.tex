@@ -84,6 +84,8 @@ $\mathbb Z$ 代数に対する左右の局所 Noether 性の主張である。
 \label{subsec:spherical-central-extension}
 
 固定した $S$ の八変数鉛筆族を用いる。
+この節の forward 積で定義する切断環については、有限生成次数付き左加群の商圏
+$\operatorname{qgr}_{\ell}$ を用いる。後述する通常の右加群による楕円環との比較では反対環を取る。
 $F:\operatorname{Perf}(\Gamma_R)\to\operatorname{Perf}(\Lambda_R)$ の左随伴を $L$、
 右随伴を $R_F$、inverse twist を $K$、標準 twist を $T=K^{-1}$ とする。
 cotwist を
@@ -205,12 +207,14 @@ $T\eta=\eta T$ と $\eta$ の自然性から $g$ は中心的で、表示した�
  \end{gathered}
 \]
 である。Noether な同次商から、通常の coherent quotient category について
-完全忠実な完全関手 $\operatorname{qgr}D\to\operatorname{qgr}B$ を得る。
-曲面側で頂点四を $\OO_Y$、$U$ を次数移動 $(1)$ とする既存の幾何的認識が成立すれば、
-$D$ は $\bigoplus_nH^0(Y,\OO_Y(n))$ である。
-その認識で用いる楕円環が depth 二以上なら saturation により元の楕円環に一致する。
+完全忠実な完全関手 $\operatorname{qgr}_{\ell}D\to\operatorname{qgr}_{\ell}B$ を得る。
+曲面側で頂点四を $\OO_Y$、$U$ を次数移動 $(1)$ とする幾何的認識が成立すれば、
+$D$ はその前向き切断代数である。
+通常の右加群で書かれた楕円環を $R_{\mathrm{ell}}$ とすると、
+正確には $D\simeq R_{\mathrm{ell}}^{\mathrm{op}}$ となる。
+この左右および全次数の切断の比較は第\ref{sec:ordinary-tails}節で行う。
 
-この構成は $\operatorname{qgr}B$ と既存の ambient $\operatorname{Perf}(\Lambda_R)$ の
-導来同値をまだ証明していない。
-また Noether 性だけから $\operatorname{qgr}B$ のホモロジー次元三を推論しない。
-最後の比較には $V$ の $T$-orbit と六項 helix の間の tails での生成性を確認する必要がある。
+同節では局所 Noether 性、古典の有限個の評価写像、通常の導来 tails の局所化を使って、
+$\operatorname{qgr}_{\ell}B$ と六周期 AS 代数の heart を同定する。
+その結果、各体ファイバーのホモロジー次元三と、coherent Cartier 包含としての
+半反標準関係も得られる。これは Hilbert 級数だけからの推論ではない。

@@ -5,12 +5,22 @@ No bounded search is used for the infinitely many anticanonical twists:
 the relevant inequalities are affine in m with positive slope, so their
 minimum on m >= 1 is attained at m = 1. The manuscript supplies the
 cohomology, Orlov fullness, formality and algebraization arguments.
+
+The ambient orbit check also records the four low-degree higher Hom
+groups and the finite boundaries n=2,3. The argument for all n>=3 is in
+papers/nc-v7.tex, "通常の tails と有限変形圏の同定", the proposition
+"八変数中央拡大の ambient 圏"; it is not replaced by a bounded search.
 """
 from fractions import Fraction
 
 # (A,B,r) denotes O_S(A*a+B*b-r*e).
 G = ((0,0,0),(1,0,0),(0,1,0),(1,1,1),(1,1,0))
 D = ((0,0,0),(1,1,1),(2,2,2),(2,2,1),(3,3,2),(4,4,3))
+
+# Ambient type-II collection O_X(a*h+b*f); T is tensoring by O_X(h+f)
+# on the classical fibre, and V=O_X(3*h+2*f).
+AMBIENT_COLLECTION = ((0,0),(0,1),(0,2),(1,1),(1,2),(1,3))
+AMBIENT_V = (3,2)
 
 
 def difference(x,y):
@@ -63,6 +73,65 @@ def mixed_matrix():
     return result
 
 
+def p2_line_cohomology(d):
+    """Exact (h^0,h^1,h^2) of O_{P^2}(d)."""
+    if d >= 0:
+        return ((d+1)*(d+2)//2,0,0)
+    if d <= -3:
+        return (0,0,(-d-1)*(-d-2)//2)
+    return (0,0,0)
+
+
+def ambient_line_cohomology(a,b):
+    """Exact (h^0,...,h^3) of O_X(a*h+b*f), via the P^1 bundle.
+
+    For a>=0, q_* is the sum of O_{P^2}(b+j), 0<=j<=a.
+    For a=-1, both direct images vanish.
+    For a<=-2, only R^1 q_* survives, with summands
+    O_{P^2}(b-1-j), 0<=j<=-a-2, by relative Serre duality.
+    In either nonzero case the Leray spectral sequence has one row.
+    """
+    result=[0,0,0,0]
+    if a == -1:
+        return tuple(result)
+    degrees=range(b,b+a+1) if a >= 0 else range(b-1,b+a,-1)
+    offset=0 if a >= 0 else 1
+    for d in degrees:
+        for q,dimension in enumerate(p2_line_cohomology(d)):
+            result[q+offset] += dimension
+    return tuple(result)
+
+
+def verify_ambient_orbit_cohomology():
+    """Finite certificate for RHom(V,T^n L_i), including its boundary."""
+    table={}
+    for n in (0,1,2,3):
+        table[n]=tuple(ambient_line_cohomology(a+n-AMBIENT_V[0],
+                                             b+n-AMBIENT_V[1])
+                       for a,b in AMBIENT_COLLECTION)
+    exceptions=tuple((n,i,q,dimension)
+                     for n in (0,1,2,3)
+                     for i,cohomology in enumerate(table[n])
+                     for q,dimension in enumerate(cohomology)
+                     if q > 0 and dimension)
+    assert exceptions == ((0,0,3,4),(0,1,3,1),(0,5,1,1),(1,2,1,1))
+    assert all(cohomology[0] == 0
+               for n in (0,1) for cohomology in table[n])
+    assert tuple(c[0] for c in table[2]) == (0,0,0,3,6,10)
+    assert tuple(c[0] for c in table[3]) == (3,6,10,16,25,36)
+    assert all(c[1:] == (0,0,0) for n in (2,3) for c in table[n])
+
+    # n=2 is the only boundary with negative h-coefficient; its a=-1
+    # corners are acyclic. For n>=3, both a(n),b(n) have slope +1.
+    # These exact minima certify the hypotheses used in the manuscript's
+    # general argument; no finite range of n is used to infer vanishing.
+    minima=tuple((a+3-AMBIENT_V[0],b+3-AMBIENT_V[1])
+                 for a,b in AMBIENT_COLLECTION)
+    assert minima == ((0,1),(0,2),(0,3),(1,2),(1,3),(1,4))
+    assert all(a >= 0 and b >= 0 for a,b in minima)
+    return exceptions,tuple(c[0] for c in table[2]),tuple(c[0] for c in table[3])
+
+
 def main():
     gamma=gamma_matrix()
     assert gamma == [[1,2,2,3,4],[0,1,0,1,2],[0,0,1,1,2],
@@ -77,11 +146,16 @@ def main():
     # (2n+1)^2 - n(n+1)/2 = 7n(n+1)/2 + 1, coefficientwise.
     coefficients=(Fraction(4)-Fraction(1,2),Fraction(4)-Fraction(1,2),Fraction(1))
     assert coefficients == (Fraction(7,2),Fraction(7,2),Fraction(1))
+    exceptions,boundary2,boundary3=verify_ambient_orbit_cohomology()
     print('Five-term collection: Gamma dimension 23')
     print('All anticanonical twist inequalities proved by affine minima')
     print('Mixed Hom matrix:',mixed)
     print('Bimodule dimension 406; triangular algebra dimension 552')
     print('Anticanonical Hilbert polynomial: 1 + 7*n*(n+1)/2')
+    print('Ambient higher Hom exceptions (n,i,q,dimension):',exceptions)
+    print('Ambient H0 boundary n=2:',boundary2,'; n=3:',boundary3)
+    print('Higher Hom vanishes at n=2,3; affine minima for n>=3 checked')
+    print('General ambient vanishing argument: papers/nc-v7.tex, tails comparison')
 
 
 if __name__=='__main__':

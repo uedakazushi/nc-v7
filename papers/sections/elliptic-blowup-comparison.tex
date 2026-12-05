@@ -1,0 +1,640 @@
+% !TeX root = ../nc-v7.tex
+\section{楕円データからの二次曲面の一点爆発}
+\label{sec:elliptic-blowup-comparison}
+
+以下では $k$ を標数 $0$ の代数閉体とする．
+曲線上の線束の積はテンソル積を表す．
+曲線 $E$ は滑らかな楕円曲線，$A,B$ は次数 $2$ の相異なる線束，
+$M\in\operatorname{Pic}^0(E)$ とし，
+\begin{equation}\label{eq:elliptic-admissible-hyp}
+ M\ne\mathcal O_E,\qquad AM\ne B
+\end{equation}
+を仮定する．$H=ABM$ とおく．さらに $F$ を次数 $3$ の線束とし，
+$q\in E$ を $H F^{-1}\simeq\mathcal O_E(q)$ で定まる点とする．
+次数 $1$ の線束の有効因子は一意である．
+次の五つの線束を使う：
+\[
+ (L_0,L_1,L_2,L_3,L_4)=(\mathcal O_E,A,B,F,H).
+\]
+前向きの積を合成として，有限次元代数
+\begin{equation}\label{eq:elliptic-gamma-23}
+ \Gamma(E;A,B,F,H)_{ij}=
+ \begin{cases}
+ k&i=j,\\
+ H^0(E,L_jL_i^{-1})&i<j,\\
+ 0&i>j
+ \end{cases}
+\end{equation}
+を定める．$A\ne B$ なので $(1,2)$ 成分は零であり，
+各列の次数を計算すると $\dim\Gamma=23$ である．
+
+\subsection{二次曲面の認識と有限窓}
+
+\begin{proposition}\label{prop:elliptic-quadric-recognition}
+四つ組
+\[
+ \mathcal U=(E,AM,B,A)
+\]
+は Van den Bergh の admissible quadruple である．
+対応する cubic AS-regular $\mathbb Z$-代数 $\mathcal A(\mathcal U)$ は
+noetherian であり，$X=\operatorname{qgr}\mathcal A(\mathcal U)$ は
+Ext-finite な非可換二次曲面である．$X$ は完全強例外集
+\[
+ (D_0,D_1,D_2,D_4)
+\]
+を持ち，$D_4=\mathcal O_X$ と正規化したとき，
+埋め込まれた楕円曲線への制限は
+\begin{equation}\label{eq:quadric-square-restrictions}
+ (D_0|_E,D_1|_E,D_2|_E,D_4|_E)
+ =(H^{-1},AH^{-1},BH^{-1},\mathcal O_E)
+\end{equation}
+となる．前向きの全 Hom と積はこれらの制限線束の切断と積で与えられ，
+その次元は
+\[
+ \begin{pmatrix}
+ 1&2&2&4\\
+ 0&1&0&2\\
+ 0&0&1&2\\
+ 0&0&0&1
+ \end{pmatrix}
+\]
+である．各 $D_i$ は $E$ の近傍の線束，すなわち
+$D_i(-E)\to D_i$ は単射で，余核は $E$ 上の線束である．
+\end{proposition}
+
+\begin{proof}
+滑らかな楕円曲線上の次数 $2$ の相異なる二線束は
+$E\hookrightarrow\mathbb P^1\times\mathbb P^1$ を与える．
+従って $AM\ne B$ と $B\ne A$ は二つの隣接対の埋込み条件である．
+regularity の次数条件は自動であり，$AM\ne A$ は prelinear でない条件である．
+これが \eqref{eq:elliptic-admissible-hyp} に一致する．
+Van den Bergh \cite[\S5.4, Theorems~5.5.6--5.5.7, Corollary~5.5.8,
+Corollary~5.5.9]{VdBQuadric2011} により対応する代数と楕円因子を得る．
+
+右射影加群の線型例外集を $(P_3,P_2,P_1,P_0)$ とする．
+その制限は
+\[
+ ((AH)^{-1},H^{-1},(AM)^{-1},\mathcal O_E).
+\]
+最初の二対象を右変異すると
+\[
+ 0\longrightarrow P_3\longrightarrow
+ H^0(E,A)^*\otimes P_2\longrightarrow D_1\longrightarrow0
+\]
+となる．$D_0=P_2,D_2=P_1,D_4=P_0$ とおけば
+\eqref{eq:quadric-square-restrictions} を得る．
+強例外性と全性は Belmans--Raedschelders
+\cite[Proposition~3.12]{BR2020} による．
+この変異列を $E$ に制限した列は pencil の評価列であり完全なので，
+$D_1$ も $E$ の近傍の線束である．
+線型例外集の Hom は長さ $4$ 未満の成分なので楕円因子への写像は同型であり，
+変異後の Hom も評価列から切断の積に一致する．
+\end{proof}
+
+\begin{remark}
+四角形の両方の二段合成を $2\times2\to4$ の同型として使う場合には
+$M\ne AB^{-1}$ も課す．これは $H\ne A^2$ に等しい．
+この追加条件は cubic quadric の存在条件には含まれない．
+また $\mathcal U$ の順序を $(E,A,B,AM)$ と書き換えると
+左・右および opposite の規約が変わる．上記の順序は
+右射影加群 $(P_3,P_2,P_1,P_0)$ と前向き Hom に合わせたものである．
+\end{remark}
+
+\subsection{カテゴリー的爆発と二つの例外集}
+
+楕円因子の正規双加群を $N_\tau$ と書く．ここでは
+\[
+ \mathcal F\otimes N_\tau=\tau_*(\mathcal F\otimes N)
+\]
+という Van den Bergh の規約を用いる．従って
+$\mathcal O_r(E)\simeq\mathcal O_{\tau r}$ である．
+\begin{equation}\label{eq:blowup-center-safe}
+ p=\tau^{-1}q
+\end{equation}
+における Van den Bergh のカテゴリー的爆発を
+$\alpha:\widetilde X\to X$ とする．
+その例外曲線の対象を $C=\mathcal O_L$ と書く．
+相対 Rees 次数のシフト $(1)$ は厳密変換 $\widetilde E$ によるシフトである．
+
+\begin{theorem}\label{thm:elliptic-actual-five-collection}
+$\widetilde X$ は noetherian であり，次の対象はその coherent sheaf である：
+\[
+ P_i=\alpha^*D_i\quad(i=0,1,2,4),\qquad
+ K=\alpha^*(D_4(-E))(1).
+\]
+このとき
+\begin{align*}
+ &(P_0,P_1,P_2,P_4,C),\\
+ &(P_0,P_1,P_2,K,P_4)
+\end{align*}
+はいずれも完全強例外集である．第一の全 Hom 代数は
+二次曲面の $16$ 次元代数に点 $q$ の評価加群を付加した
+$21$ 次元 one-point extension である．第二の全 Hom 代数は
+\eqref{eq:elliptic-gamma-23} の $23$ 次元代数に同型である．
+特に
+\[
+ D^b(\operatorname{coh}\widetilde X)
+ \simeq D^b(\operatorname{mod}\Gamma(E;A,B,F,H))
+\]
+を得る．加群の左右は前向き Hom の規約に合わせて統一する．
+\end{theorem}
+
+\begin{proof}
+滑らかな $E$ について Van den Bergh の Hypothesis~(*) は
+\cite[Lemma~5.1.1]{VdBBlowup2001} により成立する．
+標準射影加群のシフトは $E$ の近傍の線束であり任意の対象を生成するので
+同書 \S8.2 の Hypothesis~(**) も成立する．
+爆発の noetherian 性は \cite[Theorems~6.2.2,~6.3.1]{VdBBlowup2001}，
+各 $D_i$ の $\alpha^*$-acyclicity は同書 Lemma~8.2.1 による．
+
+Proposition~8.3.1 と Lemma~8.3.3 から
+\begin{align*}
+ R\alpha_*C&=\mathcal O_q,&
+ \operatorname{RHom}(C,C)&=k,\\
+ R\alpha_*P_i&=D_i,&
+ R\alpha_*(P_i(-1))&=D_i(-E).
+\end{align*}
+Lemma~8.3.3(2) の自然な三角形を $P_i$ に適用すると，
+その第二，第三項を結ぶ写像は
+$D_i\to D_i(-E)(E)$ の自然な同型である．従って
+\[
+ \operatorname{RHom}(C,P_i)=0.
+\]
+随伴により
+\[
+ \operatorname{RHom}(P_i,C)
+ =\operatorname{RHom}(D_i,\mathcal O_q)
+ =D_i(q)^*
+\]
+は次数 $0$ に集中し一次元である．
+合成は $D_i$ 間の射を $q$ で評価した写像である．
+これは第一の例外集の強例外性と one-point extension の同定を与える．
+
+全性には \cite[Theorem~8.4.1]{VdBBlowup2001} の Orlov 型分解を使う．
+その例外項は $\mathcal O_L(-1)$ だが，同書 Proposition~8.3.2 により
+$L\alpha^*\mathcal O_q$ の二つのコホモロジーは
+$\mathcal O_L$ と $\mathcal O_L(-1)$ である．
+従って $P_i$ と $C$ は Orlov 型分解の両成分を生成する．
+
+同書の式 (8.3) は，$D_4(q)$ の基底を選べば
+\begin{equation}\label{eq:actual-kernel-sequence}
+ 0\longrightarrow K\longrightarrow P_4\longrightarrow C\longrightarrow0
+\end{equation}
+を与える．$K$ は完全忠実な $\alpha^*$ と可逆シフトによる
+例外対象の像なので例外的である．さらに
+\begin{align*}
+ \operatorname{RHom}(K,P_i)
+ &=\operatorname{RHom}(\alpha^*(D_4(-E)),P_i(-1))\\
+ &=\operatorname{RHom}(D_4(-E),D_i(-E))
+ =\operatorname{RHom}(D_4,D_i).
+\end{align*}
+これは $i=0,1,2$ で零，$i=4$ で $k$ である．
+一方 $\operatorname{Hom}(P_i,K)$ は
+$\operatorname{Hom}(D_i,D_4)\to D_i(q)^*\otimes D_4(q)$ の核である．
+この評価写像は次数 $4,2,2$ の線束の評価であるため全射であり，核の次元は
+順に $3,1,1$ となる．$i=4$ では $k\to k$ は同型である．
+これで第二の例外集の全ての高次 Ext の消滅が従う．
+全性は \eqref{eq:actual-kernel-sequence} と第一の全性から従う．
+
+曲線への制限では $\mathcal O_L(-1)|_{\widetilde E}=\mathcal O_p$，
+$C|_{\widetilde E}=\mathcal O_q$ であり，いずれも余分な Tor はない．
+従って $K|_{\widetilde E}=\mathcal O_E(-q)=FH^{-1}$ である．
+他の四対象の制限は \eqref{eq:quadric-square-restrictions} であるから，
+共通因子 $H^{-1}$ を除いた制限は $(\mathcal O,A,B,F,H)$ になる．
+核への射は曲線上でも評価写像の核であり，すべての積が一致する．
+これが $\Gamma$ の同定を与える．
+\end{proof}
+
+\begin{remark}[点の位置と周期性]
+式 \eqref{eq:blowup-center-safe} は正規双加群を用いるため規約による曖昧さがない．
+$F=AB(-p_0)$，$M=\mathcal O_E(m-0)$ なら $q=p_0+m$ である．
+別に証明する正規平行移動補題 \ref{lem:quadric-normal-translation} により
+$\tau=t_m$ であるから，爆発中心は $p=p_0$ と明示できる．
+この同定は $M=\mathcal O_E$ を含む regular normal family を用いて証明し，
+Sklyanin 表示との識別を仮定しない．
+なお非 torsion 条件は very general または幾何学的一般点で満たされる条件であり，
+Zariski 開条件ではない．上のカテゴリー的爆発と例外集の構成は
+$\tau$ の無限位数を必要としない．
+\end{remark}
+
+\subsection{正規自己同型と爆発点}
+
+\begin{lemma}[正規自己同型の平行移動量]
+\label{lem:quadric-normal-translation}
+滑らかな楕円曲線 $E$ と相異なる次数 $2$ の線束 $A,B$ を固定する．
+$M\in\operatorname{Pic}^0(E)\setminus\{\mathcal O_E,BA^{-1}\}$ に対する
+四つ組 $(E,AM,B,A)$ の楕円因子の正規双加群を $N_\tau$ と書く．
+$M=\mathcal O_E(m-0)$ と同一視すれば，Van den Bergh の規約
+$\mathcal O_p(E)=\mathcal O_{\tau p}$ の下で
+\[
+ \tau=t_m
+\]
+である．従って $F=AB(-p_0)$ と $HF^{-1}=\mathcal O_E(q)$ に対し，
+$q=\tau p_0$ であり，$\Gamma(E;A,B,F,H)$ に対応する爆発中心は $p_0$ である．
+\end{lemma}
+
+\begin{proof}
+標準 cubic 射影対象を $\mathsf P_i$ と書く．
+正規因子のイデアルの第 $i$ 行が $\mathsf P_{i+4}$ であることから
+$\mathsf P_i(-E)=\mathsf P_{i+4}$ を得る．$\mathsf P_i|_E=\mathcal P_i$ と書けば
+\[
+ \mathcal P_{i+4}=\tau^*\mathcal P_i\otimes N^{-1}.
+\]
+従って $\mathcal L_i=\mathcal P_i\mathcal P_{i+1}^{-1}$ に対して
+\begin{equation}\label{eq:normal-translation-pullback}
+ \tau^*\mathcal L_i=\mathcal L_{i+4}
+ =\mathcal L_iM^{-2}
+\end{equation}
+となる．この式だけでは位数 $2$ の平行移動の曖昧さが残るので，以下で除く．
+
+$U=\operatorname{Pic}^0(E)\setminus\{BA^{-1}\}$ と置き，Poincar\'e 線束を用いて
+$E\times U$ 上の線束列
+\[
+ \mathcal L_0=AM,\quad\mathcal L_1=B,\quad\mathcal L_2=A,
+ \qquad\mathcal L_{i+2}=\mathcal L_iM^{-1}
+\]
+を作る．ここでは $M=\mathcal O_E$ も含める．
+各隣接対は相異なるので，次数 $3$ の積写像の核
+\[
+ \mathcal R_i=\ker\left(
+ H^0(\mathcal L_i)\otimes H^0(\mathcal L_{i+1})\otimes H^0(\mathcal L_{i+2})
+ \longrightarrow H^0(\mathcal L_i\mathcal L_{i+1}\mathcal L_{i+2})
+ \right)
+\]
+は階数 $2$ のベクトル束をなす．この核を関係として相対 $\mathbb Z$-代数を定める．
+$M\ne\mathcal O_E$ のファイバーは既知の admissible cubic quadric である．
+$M=\mathcal O_E$ では関係は，偶数行で
+$H^0(B)\otimes\bigwedge^2H^0(A)$，奇数行で
+$H^0(A)\otimes\bigwedge^2H^0(B)$ に対応する．
+従ってこのファイバーは linear quadric，すなわち可換 $\mathbb P^1\times\mathbb P^1$
+の標準 cubic $\mathbb Z$-代数である．
+
+ここで $E$ は忘れない．特殊ファイバーでも $E$ への制限写像を使い，
+次数 $4$ の核 $\mathcal K_i$ を取る．linear quadric の次数 $4$ 成分の次元は $9$，
+曲線の対応する次数 $8$ の切断空間の次元は $8$ なので，$\mathcal K_i$ の階数は $1$ である．
+これは $E\subset\mathbb P^1\times\mathbb P^1$ の $(2,2)$ 方程式の直線であり，
+その元は regular である．次数 $5$ の対応する核 $\mathcal J_i$ は
+$12-10=2$ 次元である．他のファイバーでも同じ次元であり，
+各次数成分は滑らかな一次元基底上の有限表示加群で全ファイバーの次元が一定なので
+局所自由である．従って $\mathcal K_i,\mathcal J_i$ はベクトル束である．
+
+正規性と regularity により二つの乗法写像
+\[
+ \mathcal K_i\otimes H^0(\mathcal L_{i+4})
+ \longrightarrow\mathcal J_i
+ \longleftarrow H^0(\mathcal L_i)\otimes\mathcal K_{i+1}
+\]
+は各ファイバーで同型であり，従ってベクトル束の同型である．
+$\mathcal K_i$ の局所生成元を選んで両写像を比較すれば，正規自己同型の
+各矢印空間への作用が代数的に得られる．生成元の変更は射影作用に影響しない．
+隣接する二本の pencil は $E$ を埋め込むので，この射影作用は貼り合い，
+$U\to\operatorname{Aut}(E)$ という正規自己同型の代数族を定める．
+
+基底 $U$ は連結であり，$M=\mathcal O_E$ のファイバーでは通常の可換因子なので
+$\tau=\mathrm{id}_E$ である．従って全ファイバーで $\tau$ は
+$\operatorname{Aut}(E)$ の単位成分，すなわち平行移動群に属する．
+$\tau=t_u$ と書くと \eqref{eq:normal-translation-pullback} より $2u=2m$ である．
+ゆえに $u-m$ は有限群 $E[2]$ に値を持つ代数写像であり，連結性から定数である．
+$M=\mathcal O_E$ でその値は零なので，全体で $u=m$ となる．
+\end{proof}
+
+\subsection{反標準収縮の核を消す補題}
+
+\begin{lemma}\label{lem:quadric-normal-ample}
+楕円因子 $E\subset X$ の正規シフト $\mathcal O_X(E)$ は ample であり，
+その正規双加群の線束成分の次数は $8$ である．
+\end{lemma}
+
+\begin{proof}
+標準 cubic 射影対象を $\mathsf P_i=\pi(e_i\mathcal A)$ と書き，
+$\mathsf P_0=\mathcal O_X$ とする．
+\cite[Theorem~5.5.6(1),(3)]{VdBQuadric2011} より，因子イデアル $\mathcal I$ は
+正規元 $g_i\in\mathcal A_{i,i+4}$ により左右から生成される．
+左右非零因子性から $g_i a=b g_j$ の $b$ は一意であり，
+これが添字を $4$ 移動する代数同型と可逆双加群 $\mathcal I$ を与える．
+その第 $i$ 行は $\mathsf P_{i+4}$ に同型である．
+従って Cartier シフトは $\mathsf P_i(-E)\simeq\mathsf P_{i+4}$ を満たし，
+$\mathcal O_X(-nE)=\mathsf P_{4n}$ となる．
+これは標準 ample projective sequence の cofinal な部分列なので，
+$(\mathcal O_X,\mathcal O_X(E))$ は ample pair である．
+四個の隣接線束はすべて次数 $2$ であるから $\mathsf P_4|_E$ の次数は $-8$ であり，
+正規双加群の線束成分の次数は $8$ となる．
+\end{proof}
+
+\begin{lemma}\label{lem:quadric-one-point-vanishing}
+命題 \ref{prop:elliptic-quadric-recognition} の二次曲面 $X$ において，
+$Q\in D^b(\operatorname{coh}X)$ が
+\[
+ R\Gamma(X,Q)=0
+\]
+を満たすとする．さらに $Li^*Q$ の全コホモロジー層が，
+ある一点 $p\in E$ の摩天楼層 $k(p)$ の有限直和ならば，$Q=0$ である．
+\end{lemma}
+
+\begin{proof}
+完全強例外集 $(D_0,D_1,D_2,\mathcal O_X)$ より
+$\ker R\Gamma=\langle D_0,D_1,D_2\rangle$ である．
+この三対象の全 Hom 代数は $D_0$ から $D_1,D_2$ へ各二本の矢を持つ
+star quiver の道代数であり，hereditary である．
+従って任意の対象は，加群の最小射影分解
+\[
+ D_0^{\oplus c}\longrightarrow
+ D_1^{\oplus a}\oplus D_2^{\oplus b}
+\]
+と孤立射影対象のシフトの直和として表される．孤立項も同じ形で一方の指数を
+零としシフトすることで扱える．
+各直和因子を $E$ へ制限すると
+\begin{equation}\label{eq:star-restriction}
+ (H^{-1})^{\oplus c}\longrightarrow
+ (AH^{-1})^{\oplus a}\oplus(BH^{-1})^{\oplus b}
+\end{equation}
+となる．その二つのコホモロジーも $k(p)$ の直和である．
+kernel はベクトル束の部分層かつ torsion なので零である．
+cokernel が torsion なので $c=a+b$ である．
+次数差よりその長さは
+\[
+ -2(a+b)+4c=2c.
+\]
+しかし $k(p)^{\oplus 2c}$ は局所環 $\mathcal O_{E,p}$ 上で $2c$ 個の生成元を
+必要とし，\eqref{eq:star-restriction} の標的の階数は $a+b=c$ である．
+従って $2c\le c$ となり $c=a=b=0$ である．
+\end{proof}
+
+\begin{remark}
+補題では ``一点に支持を持つ'' より強い仮定を置いている．
+厚みを持つ点の層では，階数 $1$ の束間の写像の余核に長さ $2$ が現れ得る．
+爆発への適用で必要な $k(p)$ の直和という条件は，
+一つの例外対象 $\mathcal O_L(-1)$ から得る．
+\end{remark}
+
+\begin{proposition}[反標準 section ring との導来比較]
+\label{prop:quadric-anticanonical-contraction}
+上記の $X,E,p$ を考える．
+Van den Bergh の \S9.2 により反標準 section ring $R$ と自然な射
+\[
+ \delta:\widetilde X\longrightarrow Y=\operatorname{qgr}R
+\]
+を作る．
+このとき $R\delta_*$ と $L\delta^*$ は導来同値を与える．
+定理 \ref{thm:elliptic-actual-five-collection} の五対象は
+$\delta_*$-acyclic であり，$Y$ の coherent sheaf に移る．
+その像は全 Hom 代数 $\Gamma$ を持つ完全強例外集である．
+\end{proposition}
+
+\begin{proof}
+補題 \ref{lem:quadric-normal-ample} により $E$ の正規双加群は ample で次数 $8$ であり，
+一点を除いた次数 $7$ の双加群も
+楕円曲線上で ample である．
+$R\Gamma(X,\mathcal O_X)=k$ と正次数線束の $H^1$ の消滅により
+\cite[Proposition~9.2.3]{VdBBlowup2001} の仮定を満たす．
+従って $R\delta_*L\delta^*=\mathrm{id}$ である．
+逆向きの同一性は核が零であることから示す．
+
+$R\delta_*Z=0$ とし，$Q=R\alpha_*Z$ と置く．
+Orlov 型分解によりある有限次元複体 $V$ について
+\[
+ L\alpha^*Q\longrightarrow Z\longrightarrow
+ V\otimes\mathcal O_L(-1)\longrightarrow
+\]
+という三角形を得る．$R\Gamma(X,Q)=R\Gamma(\widetilde X,Z)=0$ である．
+また \cite[Proposition~9.1.8, (9.11)]{VdBBlowup2001} と
+$\delta|_E=\mathrm{id}$ から $L\widetilde i^*Z=0$ である．
+三角形を $E$ に制限すれば $Li^*Q$ の全コホモロジーは $k(p)$ の直和になる．
+補題 \ref{lem:quadric-one-point-vanishing} より $Q=0$，従って
+$Z\simeq V\otimes\mathcal O_L(-1)$ である．
+再度 $E$ に制限すると $V=0$ となる．
+これで bounded coherent derived category 上の核は零である．
+ここから $L\delta^*$ の有限コホモロジー次元を，その有界性を先に仮定せずに得る．
+既知の \cite[Proposition~9.2.2]{VdBBlowup2001} より $\operatorname{cd}\delta_*\le1$ である．
+$F\in\operatorname{coh}Y$ に対し $N=L\delta^*F\in D_f^-(\widetilde X)$ と置く．
+$L\delta^*$ はこの段階で上に有界な複体の間では定義されており，
+Proposition~9.2.3 は既に $R\delta_*N=F$ を与える．
+$R\delta_*$ の幅が $[0,1]$ であるため，コホモロジーのスペクトル系列は
+下方に有界か否かによらず各総次数で有限であり，
+\[
+ 0\longrightarrow R^1\delta_*H^{i-1}(N)
+ \longrightarrow H^i(F)\longrightarrow\delta_*H^i(N)\longrightarrow0
+\]
+を与える．$i<0$ で中項は零なので，$j<-1$ に対し
+$\delta_*H^j(N)=R^1\delta_*H^j(N)=0$ となる．
+$H^j(N)$ は coherent sheaf であるから，先に示した bounded category の核の消滅を
+この sheaf に適用して $H^j(N)=0$ を得る．
+従って $L\delta^*F$ の幅は $[-1,0]$ であり，$\operatorname{cd}\delta^*\le1$ である．
+いまや両関手は bounded coherent category を保つ．
+随伴の counit $L\delta^*R\delta_*Z\to Z$ の cone は bounded で
+$R\delta_*$ により零へ移るので，核の消滅からこの counit も同型である．
+これで循環なく導来同値が得られた．
+
+最後に五対象を $G_i$ と書く．$\mathcal O_{\widetilde X}=P_4$ と
+強例外性から $H^{>0}(\widetilde X,G_i)=0$ である．
+制限 $G_i|_E$ の次数は順に $-4,-2,-2,-1,0$ である．
+したがって $n\ge1$ では $G_i(n\widetilde E)|_E$ は正次数を持つ．
+因子の完全列を使う帰納法により
+$H^{>0}(\widetilde X,G_i(n\widetilde E))=0$ が全 $n\ge0$ で成り立つ．
+\cite[式 (9.5)]{VdBBlowup2001} により $R^{>0}\delta_*G_i=0$ である．
+曲線への制限との可換性から，像は $g$-torsionfree で同じ制限線束を持つ．
+saturated section module を十分高い次数で切れば，その $g$-torsionfree な有限生成代表を得る．
+導来同値により全性，強例外性，全 Hom と積が保存される．
+\end{proof}
+
+\subsection{次数七の環と very strong 性}
+
+前命題の仮定を置く。ここでは $\tau$ の位数を制限しない。
+反標準 section ring は中央元 $g\in R_1$ を持ち，
+\[
+ 0\longrightarrow R(-1)\xrightarrow{g}R\longrightarrow
+ B(E,\mathcal N,\tau)\longrightarrow0,
+ \qquad \deg\mathcal N=7
+\]
+となる．従って
+\begin{equation}\label{eq:elliptic-dp7-hilbert}
+ h_R(t)=\frac{1+5t+t^2}{(1-t)^3},\qquad \dim R_1=8.
+\end{equation}
+この式は曲線の Riemann--Roch と上の完全列から直接従う．
+次数 $7$ の twisted homogeneous coordinate ring の通常の積の全射性と
+$g\in R_1$ により $R$ は次数 $1$ で生成される．
+まず $R$ は domain である．実際 $g$ は regular，$R/gR$ は domain であり，
+連結非負次数付き環は $g$-adic に separated なので，最低 $g$-進次数を比較すればよい．
+環 $R$ は \cite[Proposition~9.1.3(5), Section~9.2]{VdBBlowup2001} により noetherian である。
+さらに $\tau$ が無限位数なら、楕円環の一般論
+\cite[Proposition~2.4, Theorem~5.3]{RSSBlowup2015} により
+$R$ は strongly noetherian、Auslander--Gorenstein、Cohen--Macaulay で、
+balanced dualizing complex を持つ。
+滑らかさを有限 homological dimension と定義すれば，前命題の導来同値と
+Van den Bergh の有限コホモロジー次元の評価から $Y$ は滑らかである．
+中央 Sklyanin quadric の場合の一点爆発の滑らかさは，独立に
+\cite[刊行版 Lemma~7.8, pp.~1082--1083]{RSS2023} でも証明されており，
+点を一般位置に制限する必要はない．arXiv 版によっては同結果の番号は Lemma~7.9 である．
+
+五対象の像を再び $G_i$ と書く。
+
+\begin{proposition}[楕円制限からの Serre functor の同定]
+\label{prop:elliptic-restriction-serre}
+上記の反標準 section ring $R$ と $Y=\operatorname{qgr}R$ に対して，
+五対象 $(G_0,G_1,G_2,G_3,G_4)$ を取る．
+$M$ の非 torsion 性を仮定する必要はない．このとき
+\[
+ S_{D^b(Y)}\simeq(-1)[2].
+\]
+従って $Y$ の homological dimension はちょうど $2$ であり，
+$Y$ は ample な逆 Serre シフトを持つ次数 $7$ の非可換 del Pezzo 曲面である．
+五対象はこのシフトに関して full very strong である．
+\end{proposition}
+
+\begin{proof}
+ここでは RSS の一般的な $g$-torsionfree 対象の双対性を用いず，
+有限窓の制限写像から双加群を直接同定する．
+$\overline G_i=Li^*G_i$ は楕円曲線上の線束である．
+構成によって全ての $i,j$ について
+\begin{equation}\label{eq:all-pairs-restriction-iso}
+ \operatorname{Hom}_Y(G_i,G_j)
+ \xrightarrow{\sim}H^0(E,\overline G_i^{-1}\overline G_j)
+\end{equation}
+である．前向きの対については $\Gamma$ の切断による同定であり，
+対角では $k\to k$，逆向きでは負次数のため両辺とも零である．
+同次数の二対象についても $A\ne B$ により両辺は零である．
+
+中央 Cartier divisor の完全列
+\[
+ 0\longrightarrow G_j(-1)\longrightarrow G_j
+ \longrightarrow i_*\overline G_j\longrightarrow0
+\]
+に $\operatorname{RHom}(G_i,-)$ を適用する．
+強例外性と \eqref{eq:all-pairs-restriction-iso} により
+\begin{align*}
+ \operatorname{Ext}^r_Y(G_i,G_j(-1))&=0\quad(r\ne2),\\
+ \partial_{ij}:H^1(E,\overline G_i^{-1}\overline G_j)
+ &\xrightarrow{\sim}\operatorname{Ext}^2_Y(G_i,G_j(-1)).
+\end{align*}
+ここで $G_i$ が $g$-torsionfree であるため，曲線への導来制限には余分な Tor がない．
+楕円曲線の Serre 双対性を使うと
+\[
+ \operatorname{Ext}^2_Y(G_i,G_j(-1))
+ \simeq\operatorname{Hom}_Y(G_j,G_i)^*.
+\]
+
+この同型の合成に関する整合性も直接確認できる．
+$\operatorname{Ext}^2(G_i,G_i(-1))$ 上の trace を
+\[
+ \operatorname{tr}_i=
+ \operatorname{tr}_E\circ\partial_{ii}^{-1}
+ :\operatorname{Ext}^2(G_i,G_i(-1))\longrightarrow H^1(E,\mathcal O_E)
+ \longrightarrow k
+\]
+で定める．境界写像は両変数の射に自然であり，制限後の合成は線束の切断の積である．
+従って $f:G_i\to G_j$ と $\eta:G_j\to G_i(-1)[2]$ について
+\[
+ \operatorname{tr}_i(\eta f)
+ =\operatorname{tr}_j(f(-1)[2]\,\eta)
+\]
+が楕円曲線の通常の Serre pairing から従う．
+
+$G=\bigoplus_iG_i$，$\Lambda=\operatorname{End}_Y(G)$ と置く．
+以上は $\operatorname{RHom}(G,G(-1)[2])$ が次数 $0$ に集中し，
+そのコホモロジーが $\Lambda$-双加群として $D\Lambda$ に同型であることを示す．
+有限次元 directed algebra $\Lambda$ は有限 global dimension を持つので，
+tilting Morita 同値の下で $D\Lambda$ は Serre functor を表す．
+これにより $S\simeq(-1)[2]$ を得る．
+次数シフト $(-1)$ はアーベル圏で exact なので，この双対性から coherent objects の
+$\operatorname{Ext}^{>2}$ は零となる．さらに
+$\operatorname{Ext}^2(G_4,G_4(-1))\simeq k$ なので homological dimension は $2$ である．
+
+最後に $\deg\overline G_i\in\{-4,-2,-2,-1,0\}$ であり，
+$n\ge1$ では曲線上の対応する Hom 線束の次数は少なくとも $7n-4>0$ である．
+因子の完全列と楕円曲線上の $H^1$ の消滅を使い，$n=0$ の強例外性から帰納して
+\[
+ \operatorname{Ext}^{>0}_Y(G_i,G_j(n))=0\qquad(i,j\in\{0,\ldots,4\},\ n\ge0)
+\]
+を得る．$\mathcal O_Y(1)$ は section ring の ample シフトであるから，
+これは逆 Serre シフトについての full very strong 性である．
+\end{proof}
+
+\begin{remark}[有限位数の場合も含む範囲]
+VdB のカテゴリー的爆発，反標準 section ring への $\delta$ 比較，
+中央完全列 $R/gR=B(E,\mathcal N,\tau)$，および上の有限窓の証明は，
+$\tau$ の無限位数を必要としない．従って
+$A\ne B$，$M\ne\mathcal O_E$，$AM\ne B$ を満たす全 admissible data に対して，
+noetherian な smooth nc del Pezzo 曲面と $23$ 次元 $\Gamma$ の同定が成立する．
+RSS2015 を引用して strongly noetherian，Auslander--Gorenstein，Cohen--Macaulay
+などの環の性質を述べる際には，その原典の $\tau$ 無限位数の仮定を別に課す．
+本命題はその仮定を経由していない．
+\end{remark}
+
+\subsection{明示的八変数族への適用}
+
+\begin{proposition}\label{prop:elliptic-gamma-admissibility}
+第\ref{sec:elliptic-geometry}節の開近傍をさらに $1+\alpha\ne0$ へ縮める。
+滑らかな曲線 $E_\lambda$ に対応する $\Gamma_\lambda$ は、
+本節の次数七の非可換曲面の完全強例外集の代数である。
+その幾何的爆発点は $p_0=E_\lambda\cap e$ である。
+曲面は上の意味の smooth del Pezzo であり、
+例外集は反標準シフトについて very strong である。
+\end{proposition}
+\begin{proof}
+$A=\OO_S(a)|_E$、$B=\OO_S(b)|_E$、$F=\OO_S(a+b-e)|_E$、
+$H=\mathcal L_4$ と置く。
+$E\subset\mathbb P^1\times\mathbb P^1$ が埋込みなので $A\ne B$ である。
+$M=H(AB)^{-1}\ne\OO_E$ と $M=\OO_E(q-p_0)$ は
+定理\ref{thm:elliptic-window-reconstruction}で証明した。
+残る admissibility $AM\ne B$ は関係式から自動的に従う。
+実際、$Q$ の $0\to4$ 成分の基底を $(C,E_0,F_0,G)$ とすると、
+頂点二を通る四つの積は
+\[
+ C,\quad G,\quad E_0+\delta_0C+\delta_1F_0+\delta_2G,\quad F_0
+\]
+であり、行列式は $1$ である。
+曲線上でこれは $H^0(B)\otimes H^0(HB^{-1})\to H^0(H)$ の同型を意味する。
+次数二の線束 $B$ の pencil の評価列から、この写像の核は
+$H^0(HB^{-2})$ である。従って $H\ne B^2$、すなわち $AM\ne B$ となる。
+頂点一を通る同じ積の行列式は $-(1+\alpha)$ なので、
+必要なら $H\ne A^2$ も成立する。
+定理\ref{thm:elliptic-actual-five-collection}と
+命題\ref{prop:quadric-anticanonical-contraction}を適用すれば曲面を得る。
+正規自己同型は補題\ref{lem:quadric-normal-translation}の $\tau=t_m$ なので
+爆発中心は $p_0$ である。Serre と very strong 性には
+命題\ref{prop:elliptic-restriction-serre}を用いる。
+非 torsion なら、さらに RSS の環の性質についての仮定も満たす。
+\end{proof}
+
+\begin{proposition}[楕円 Poisson 方向の一般ファイバー]
+\label{prop:elliptic-direction-nontorsion}
+$\lambda(t)=t\lambda_1+O(t^2)$、$\lambda_1\ne0$ とし、
+$s_{\lambda(t)}/t$ の特殊零因子 $E_0\subset S$ が滑らかであるとする。
+この trait の幾何学的一般点では $\mathcal M$ は非 torsion である。
+従って、任意の滑らかな反標準零因子を持つ曲面 Poisson 方向について、
+その局所代数化の一般ファイバーを本節の非可換 del Pezzo 曲面として実現できる。
+\end{proposition}
+\begin{proof}
+$\mathcal E=(s_{\lambda(t)}/t=0)$ は滑らかな楕円曲線族である。
+階数二の $K_\lambda|_{\mathcal E}$ の余核は直線束 $\mathcal L_4$ であり、
+古典 adjugate の式から特殊ファイバーは $\OO_S(a+b)|_{E_0}$ である。
+従って $\mathcal M=\mathcal L_4\otimes\OO_S(-a-b)|_{\mathcal E}$ は
+相対 $\operatorname{Pic}^0$ の section で、特殊点で零である。
+一方、一般ファイバーでは定理\ref{thm:elliptic-window-reconstruction}により非自明である。
+もし一般点で $N\mathcal M=0$ なら、分離性により trait 全体で同じ等式が成立する。
+標数零では $\operatorname{Pic}^0[N]$ は有限 \'etale である。
+零 section とこの section の一致集合は開かつ閉で、特殊点を含むため trait 全体である。
+これは一般点の非自明性に反する。
+ここで非 torsion 性は幾何学的一般点での結論であり、Zariski 開条件とはしていない。
+\end{proof}
+
+\subsection{三次元 ambient との比較}
+
+Van den Bergh \cite[Corollaries~6.3,~6.7]{VdBQuadric2011} は
+任意の cubic quadric が四次元 AS-regular algebra の正規二次式による因子として
+実現されることを示す．しかしその hull が中央二次式を持つ四次元 Sklyanin algebra
+であること，およびその一点爆発から得た三次元 ambient に上の曲面が閉部分圏として
+埋め込まれることは別の問題である．
+有限次元の tilting algebra の導来同定だけから abelian closed embedding は従わない．
+
+中央 Sklyanin 表示 $Q=\mathcal S/(\Omega)$ が与えられた場合には，
+点の二次消滅空間で生成される $\mathcal B\subset\mathcal S^{(2)}$ に対して，
+中央 pencil の自由性判定により全次数の飽和
+\[
+ \mathcal B\cap\Omega\mathcal S^{(2)}=\Omega\mathcal B
+\]
+が成り立つ（定理 \ref{thm:central-pencil-saturation}）．
+従ってこの場合には Cartier 閉埋め込み が得られる．
+また第\ref{sec:noetherian-central-extension}節では有限球面対から中央拡大を構成する。
+残る問題はこの二つの構成の比較，ambient の smoothness，
+canonical bimodule の捩り，および第二型 AS-regular 窓との同定である．

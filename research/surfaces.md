@@ -1,12 +1,12 @@
 # 非可換 V7 の del Pezzo 曲面
 
-2026-12-06 / v0.4
+2026-12-06 / v0.5
 
 ## 研究の焦点
 
 `s=h+f=2h-E` と置くと `-K_X=2s`、`s^3=7` である。滑らかな `S∈|s|` は、爆発点を通る滑らかな二次曲面の一点爆発であり、随伴公式から `-K_S=s|S` の次数7 del Pezzo 曲面になる。Cox 方程式は `g=wℓ(x)+e q(x)`、P3 上では `G=wℓ(y)+q(y)` である。
 
-曲面を保つ問題を優先する理由は、非可換三様体の抽象的存在だけでなく、曲面の変形・正規元・Serre 関手の平方根を同じ具体例で比較できるためである。一般の AS 代数の noetherian 性や全同型分類とは別の問題として管理する。
+曲面を保つ問題を優先する理由は、非可換三様体の抽象的存在だけでなく、曲面の変形・正規元・Serre 関手の平方根を同じ具体例で比較できるためである。全局所AS族のNoether/coherenceは証明できたが、全ASモジュライの同型分類とは別の問題として管理する。
 
 ## 固定した曲面上の全 Poisson 構造を延長する
 
@@ -107,11 +107,49 @@ x3 w  = q^(-1) w x3,
 
 滑らかなEでは `0→O³→O(a)⊕O(b)⊕O(a+b−e)→j_*L4→0` から次数4のL4を得る。Γは五直線束 `(O,a,b,a+b−e,L4)` の順方向切断代数である。`M=L4⊗O(−a−b)|E` は非自明なPic0の元。`p0=E∩e`、矢印tの零点をqとすると `M=O_E(q−p0)`。miniversal性とこの幾何表示は証明済みだが、全パラメータの大域同型類分類とは異なる。
 
-`cone(G3→G4)` は例外対象であり、mutation後の列はfull strong。その代数は16次元二次曲面ブロックQと4次元点加群Mqによる21次元一頂点拡大。点加群の矢印係数を明示した。次はこのQをadmissible cubic quadricで実現し、qと幾何的爆発中心の関係を確認する。
+`cone(G3→G4)` は例外対象であり、mutation後の列はfull strong。その代数は16次元二次曲面ブロックQと4次元点加群Mqによる21次元一頂点拡大。点加群の矢印係数を明示した。このQは `(E,AM,B,A)` のadmissible cubic quadricで実現でき、正規自己同型が `τ=t_m` であるため幾何的爆発中心は `τ^-1q=p0` となる。
 
-核心は曲面爆発を非可換三様体の内部へ埋めることであり、既知の曲面爆発の存在では未解決のままである。ambient の候補には点の自己同型軌道と Cartier bimodule の捩りを組み込んだ Rees/Cox 表示を使い、二次式の狭義変換の normality、平坦商、noetherian 性、双対化 bimodule を同時に追跡する。通常の ideal powers をそのまま使う naive Rees algebra は信用しない。Van den Bergh の §1.1 では `yx-xy-y=0` の点 ideal について冪が `(x^n,y)` となり、期待する例外曲線を失う例がある。
+## 実際の楕円型曲面とvery strong列
 
-中央正則二次式による商であることも smoothness の十分条件ではない。Smith–Van den Bergh の Sklyanin quadric pencil には4つの特異メンバーがある。現在のトーリック族では chart から独立に滑らかさを証明済みであり、楕円型でも対応する判定を別途用意する。量子的半反標準性は次数の一致ではなく、例外因子の捩りを含めて正規化自己同型と canonical bimodule を比較する。
+`elliptic-blowup-comparison.tex` の認識で使うquadrupleは **(E,AM,B,A)** であり、(E,A,B,AM)へ無断で順序を変えない。AとBは次数2で相異なり、H=ABM、F=AB(-p0)、HF^-1=O(q)。9矢印の関係から、頂点2を通る四つの積は行列式1、頂点1を通る積は−(1+α)。よってrank≥2の近傍を1+α≠0へ縮めれば必要なadmissibilityは自動的に成立する。
+
+quadricのsquare collectionの制限は(H^-1,AH^-1,BH^-1,O)。点爆発αの例外対象C=O_Lに対して0→K→α*O→C→0を使い、(P0,P1,P2,P4,C)の21次元one-point extensionと、(P0,P1,P2,K,P4)の23次元Γをcoherent sheafで実現する。
+
+正規シフトの量を求めるには、M=Oを含むPic0の連結族でdegree4のnormal kernelとdegree5のkernelを比較する。τ*L_i=L_{i+4}=L_i M^-2は2-torsionの曖昧さを残すが、古典点でτ=idであることと連結性がそれを除く。従ってτ=t_m、爆発点p0を得る。
+
+反標準収縮δのkernelは有限star quiverの補題で消す。RΓ(Q)=0ならQは3頂点のhereditary blockに属する。Eへの制限が一点の半単純層k(p)の直和であれば、二項複体のrankはc=a+b、cokernel長は2c、しかし必要生成元は高々cなのでc=0。**一点支持だけでは不十分**で、長さ2の厚い点が反例となる。bounded kernelを消した後、cd Rδ*≤1のspectral sequenceとcoherent cohomologyを使ってLδ*の幅[-1,0]を証明し、循環を避ける。
+
+五対象G_iはδ-acyclicでactual qgrのcoherent sheafに移る。Homの曲線への制限が全て同型であるため、0→G_j(-1)→G_j→i_*L_j→0のboundaryから
+`Ext²(G_i,G_j(-1))=H¹(E,L_i^-1 L_j)=D Hom(G_j,G_i)`、他のExtは零。
+両変数自然性と楕円曲線の積によりDΓの**双加群**同型になり、Serre=(-1)[2]を得る。degree≥7n−4>0の消滅からvery strong性、t-exactな次数シフトからheartのhomological dimension 2も従う。単なるfinite algebraのgldimからheartの次元を推論していない。
+
+滑らかなPoisson方向λ=tλ1+…、λ1≠0では、s_λ/tの滑らかな曲線族上でMは特殊点でO、一般点で非自明になる。有限étale群Pic0[N]のsectionの一致集合が開閉であることから、一般点のMは非torsionである。これはZariski開条件ではない。
+
+## 形式半反標準同型と有限球面対
+
+`formal-half-anticanonical.tex` ではcanonical方向のDQ双加群をSpencer分解で直接構成する。最高次形式θに対し左作用aθ=θR_a、右作用θa=θL_aとし、標準表示変更φでθφ^-1として貼る。半古典差はLie微分L_Xaθ。inverse dualizing Ext^d(A,A^e)と向きを混同しない。
+
+固定Sの一般鉛筆Πのglobal Poisson centralizerは零である。唯一の一次元零点成分が非退化な楕円曲線Eであり、Aut(E,O_E(1))は有限だからである。明示例G=wx+yz、F=wy+x²+z²ではpencil determinant λ⁴−4、判別式−16384、放物作用のrank12をコードで確認する。普遍8変数に恒等を法とする形式自己同型の最初の項を取れば、多項式係数のPoisson vector fieldが一般点で零になり消える。H¹(O_X)=0で左自明化したI^-2⊗Ωの右作用はこの自己同型なので、自明となる。
+
+従って固定SのPoisson方向が量子的半反標準Cartier対を持つ必要十分条件は8次元鉛筆枝に属すること。特殊な一変数量子化を任意に選んだ場合の一意性までは主張しない。一般自己同型が残る場合、I^-2⊗Ωの右作用σが障害であり、H¹(O)=0だけではσを消せない。
+
+有限ambient Λでは恒等を法とする自己同型を**内部**自己同型まで消す。logσの導分、HH/Gerstenhaber比較、同じcentralizer消滅で証明する。これによりinverse twist Kの平方をDΛ[-3]へ同定し、そのchain equivalenceを有限Artin方程式へ加えて代数化する。T=K^-1は3段移動、T²=Serre^-1[3]。曲面側cotwistも同様にSerre^-1である。
+
+局所Noether性と中央section ring拡大の詳細は `quantization.md` と `noetherian-central-extension.tex`。κK=Kκの一つのhomotopyを保持し、V=O(h+2s)からB/gB=Dを作る。選んだ無限形式層全体、cyclic trace、無限個のhigher coherenceをArtinで代数化したとはしない。
+
+## Sklyanin鉛筆による三次元環
+
+`central-pencil-saturation.tex` は次の直接構成を与える。Sを4次元Sklyanin、T=S^(2)、Z=k[Ω0,Ω1]とし、W⊂T1をH0(E,N(-p))の逆像（dim9）とする。B=k〈W〉。
+
+全次数で **T/B=⊕_{n≥1}Z(-n)^n**。証明はN=T/BのN/Z_+Nの次数n次元nを先に計算し、各中央方向ΩではRSS一点爆発のHilbert関数からdim(N/ΩN)_n=binom(n+1,2)を使う。free cover F→Nのkernelが無限個のΩFに含まれるため零。最初からB/Z_+Bの単射を仮定していない。従ってB∩ΩT=ΩB、B/ΩB=(T/ΩT)(p)、B/Z_+B=THCR(E,N(-p),τ)。
+
+Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二次関係。15個の中央性の関係と35個の曲線二次関係のliftで足り、Z-flat性で高次関係を消す。滑らかな中央quadric方向の商はsmoothなdp7で、qgrへの実際の中央Cartier包含を得る。特異な4方向もdomainとRSS Hyp2.2を満たし、Hilbert計算は適用可能。
+
+可換特殊化にはΛ=k[t]_(t)、c=−(a+b)/(1+abt⁴)、ab(a+b)≠0を用い、巡回(i,j,k)について
+`[z,xi]=t ai{xj,xk}, [xj,xk]=t{z,xi}`
+を課す。一般点はx0=tzで通常のSklyanin、特殊点は可換多項式環。中央式U,Vとpoint curve P0,P1は**別の式**であり、本文に全係数を載せる。各次数のgeneric rankとclosed dimensionが一致して自由、σ0=idとgeneric非自明性から一般点のσは無限位数。点のsectionはétaleに取れる。生成環Bの特殊像のHilbert数を比較すると、Bは可換V7の2H−E切断環へ平坦特殊化する。
+
+残る核心は二つのambient構成と第二型AS窓のtails比較、各体ファイバーのhomological dimension3、双加群Ω_Bのcentral shearである。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
 
 ## 一次文献との比較
 
@@ -121,9 +159,16 @@ x3 w  = q^(-1) w x3,
 - de Naeghel–Van den Bergh, *Ideal classes of three-dimensional Sklyanin algebras*, J. Algebra 276(2) (2004), 515–551, DOI 10.1016/j.jalgebra.2003.09.023, [arXiv:math/0503729](https://arxiv.org/abs/math/0503729), Appendix A, Theorem A.4 / Corollary A.5。有限ホモロジー次元を先に証明した上で、二対象の Serre 双対性へ進む。
 - Dolgushev, *The Van den Bergh duality and the modular symmetry of a Poisson variety*, Selecta Math. 14 (2009), 199–228, DOI 10.1007/s00029-008-0062-z, [arXiv:math/0612288v3](https://arxiv.org/abs/math/0612288v3), Proposition 2 / Theorem 2。smooth affine・canonical 自明の仮定を持つ。同論文の Ext^d(A,A^e) は inverse dualizing bimodule であり、canonical bimodule には逆を取る。
 - Smith–Van den Bergh, *Noncommutative quadric surfaces*, J. Noncommut. Geom. 7 (2013), 817–856, DOI 10.4171/JNCG/136。4次元 Sklyanin 代数内の中心二次曲面鉛筆が既知である。本稿の V7 への一点爆発や曲面の同時変形がこの結果だけで従うとはしない。
-- Rogalski–Sierra–Stafford, *Ring-theoretic blowing down II*, J. Noncommut. Geom. 17 (2023), 1045–1097, DOI 10.4171/JNCG/510。非可換二次曲面と非可換平面の爆発・収縮による比較が既知である。明示楕円型を構成するときの比較対象とし、未確認の同一視に使わない。
-- Van den Bergh, *Blowing up non-commutative smooth surfaces*, Mem. AMS 154(734) (2001), DOI 10.1090/memo/0734, [arXiv:math/9809116](https://arxiv.org/abs/math/9809116)。非可換 del Pezzo の曲面爆発の基礎。§1.1 の naive Rees algebra の障害、§5.1、§6、Theorem 8.4.1 / Corollary 8.4.3 を比較対象とする。三様体の一点爆発への直接適用はしない。
+- Rogalski–Sierra–Stafford, *Ring-theoretic blowing down II*, J. Noncommut. Geom. 17 (2023), 1045–1097, DOI 10.4171/JNCG/510。非可換二次曲面と非可換平面の爆発・収縮による比較が既知である。刊行版Lemma7.8（arXivでは7.9）でSklyanin quadricの任意点の一点爆発のsmoothnessを確認。Prop2.12のg-torsionfree双対性は参考になるが、本稿のSerre同型は有限tilting窓と曲線のboundaryから直接証明する。
+- Van den Bergh, *Blowing up non-commutative smooth surfaces*, Mem. AMS 154(734) (2001), DOI 10.1090/memo/0734, [arXiv:math/9809116](https://arxiv.org/abs/math/9809116)。非可換 del Pezzo の曲面爆発の基礎。§1.1 の naive Rees algebra の障害、§5.1、§6、Propositions 8.3.1–8.3.3、Theorem 8.4.1、Propositions 9.1.8 / 9.2.3と式(9.11)を使用する。三様体の一点爆発への直接適用はしない。
 - Rains, *The noncommutative geometry of elliptic difference equations*, [arXiv:1607.08876v4](https://arxiv.org/abs/1607.08876v4) (2019)。滑らかな反標準曲線を持つ有理曲面の1パラメータ非可換変形が既知である。今回の有限対や非可換 V7 内の包含との同一視は未証明。
 - Pym, *Constructions and classifications of projective Poisson varieties*, [arXiv:1701.08852](https://arxiv.org/abs/1701.08852), §3.2.2 / Example 3.8。二次曲面鉛筆と楕円 (2,2) 基底曲線による Poisson 構成の文献上の位置づけ。
+
+- Van den Bergh, *Noncommutative quadrics*, IMRN 2011(17), 3983–4026, DOI 10.1093/imrn/rnq234, [arXiv:0807.3753](https://arxiv.org/abs/0807.3753), §5.4、Theorems5.5.6–5.5.7、Corollaries5.5.8–5.5.9。admissible quadruple、normal elliptic divisor、noether性を入力とする。
+- Belmans–Raedschelders, *Derived categories of noncommutative quadrics and Hilbert squares*, IMRN2020(19), 6042–6069, DOI10.1093/imrn/rny192, [arXiv:1605.02795](https://arxiv.org/abs/1605.02795), Proposition3.12。cubicのlinear collectionをsquareへmutationする箇所。
+- Rogalski–Sierra–Stafford, *Noncommutative blowups of elliptic algebras*, Algebr. Represent. Theory18(2)(2015),491–529, DOI10.1007/s10468-014-9506-7, [arXiv:1308.2216](https://arxiv.org/abs/1308.2216), Hyp2.2、Prop2.4/5.2、Thm5.3。infinite translationを仮定するがquadric smoothnessは仮定しない。中央pencilの全方向に対するHilbert計算の入力。
+- Smith–Stafford, *Regularity of the four dimensional Sklyanin algebra*, Compositio Math.83(3)(1992),259–289, [原文](https://www.numdam.org/item/CM_1992__83_3_259_0/), Thm0.3、Prop2.4(p267)、Thm3.4(iv)(p274)、Cor3.9(p276)。scaled traitの中央式とpoint curveを別々に原典照合した。
+- Kashiwara–Schapira, *Deformation quantization modules*, Astérisque345(2012), [arXiv:1003.3304](https://arxiv.org/abs/1003.3304), §2.5、Lemmas2.5.3–2.5.4。多変数の代数的Spencer構成は本文で直接展開。2026-08-21の著者errataはThm1.6.6の補完であり、ここで使う補題に訂正はない。
+- Anno–Logvinenko, *Spherical DG-functors*, JEMS19(9)(2017),2577–2656, DOI10.4171/JEMS/724, [arXiv:1309.5035](https://arxiv.org/abs/1309.5035), Definitions5.1–5.2、Proposition5.3。twist/cotwistの向きと随伴比較を使用する。
 
 曲面の一般形式量子化や toric twist の理論自体を新結果とはしない。固定 V7 の成分分類、全曲面 Poisson の延長、明示 AS 族内の正規因子と結びつけた具体的主張の新規性は未確定である。

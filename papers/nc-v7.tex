@@ -41,7 +41,7 @@
 \newcommand{\Lc}{L_{112}^{\mathrm{cone}}}
 \title{デル・ペッツォ三様体 $V_7$ の非可換変形\\Poisson 構造、例外列と半反標準曲面}
 \author{}
-\date{2026年12月6日\quad v0.4}
+\date{2026年12月6日\quad v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,7 +80,15 @@ Poisson 加群としての半反標準条件は正確にこの滑らかな枝を
 有限窓の点表現は明示的な三次行列式で定まる反標準曲線をなし、
 滑らかな場合には楕円曲線と非自明な次数零直線束から代数を再構成できる。
 例外対象の mutation により、十六次元の二次曲面ブロックと点加群を持つ
-二十一次元の一頂点拡大も得る。
+二十一次元の一頂点拡大も得る。これを admissible cubic quadric の一点爆発と同定し、
+反標準 section ring の coherent sheaf からなる五項 very strong 列を構成する。
+普遍鉛筆族の自己同型剛性により、形式 Cartier イデアルの平方を canonical 双加群と同定し、
+有限球面対の Serre 平方根を代数化する。これにより三段移動と中央 section ring 拡大を得る。
+また、固定内部次数での Krull 交叉を用いて、全十一枝の局所 AS 族の左右局所 Noether 性を証明する。
+四次元 Sklyanin 代数の点で消える二次式から生成される環には、
+九生成元・五十個の二次関係の表示と二つの中央一次元を与える。
+中央鉛筆に関する全次数の飽和により、その各中央商を楕円曲面の一点爆発と同定する。
+さらに可換な $V_7$ の半反標準切断環へ特殊化する明示的な平坦代数族を構成する。
 明示的な skew Cox 族ではさらに、正規二項式による商が
 ホモロジー次元二の非可換 del Pezzo 曲面となることを示す。
 この閉埋め込みは双対化双加群に関する半反標準関係を保ち、
@@ -104,7 +112,12 @@ Poisson 加群としての半反標準条件は正確にこの滑らかな枝を
 \input{sections/surface-quantization}
 \input{sections/gamma-eight}
 \input{sections/elliptic-geometry}
+\input{sections/elliptic-blowup-comparison}
+\input{sections/formal-half-anticanonical}
+\input{sections/spherical-algebraization}
+\input{sections/noetherian-central-extension}
 \input{sections/normal-divisor}
+\input{sections/central-pencil-saturation}
 \section{分類の射程と次の問題}
 本稿は固定した可換三様体の Poisson スキームと、選んだ例外列を標識とする
 非可換変形の形式的・局所代数的構造を扱う。
@@ -113,17 +126,19 @@ Poisson 加群としての半反標準条件は正確にこの滑らかな枝を
 十一という数は Poisson 空間と可換点における miniversal hull の被約成分数であり、
 任意の AS 正則代数を含む大域モジュライ全体の成分数を主張するものではない。
 
-次の中心課題は、楕円反標準曲線を持つ次数七の曲面を、
-代数的な非可換 $V_7$ の半反標準因子として明示することである。
-固定した曲面の全八 Poisson 方向が二次曲面鉛筆へ延長し、
-Poisson 加群の半反標準条件がこの枝を選ぶことは、その出発点を限定する。
-形式的な Cartier 対と有限圏の対の代数化は成立したが、
-一般の代数化後の coherent heart における閉埋め込みは未解決である。
-正規二項式族では閉埋め込み・ホモロジー次元・半反標準双加群同型まで成立するが、
-その幾何学的 Poisson 像は一次元であり、一般の楕円型を尽くさない。
+楕円型については、有限窓の明示的 miniversal 族、曲面爆発との導来比較、
+coherent sheaf による五項 very strong 列、形式的な半反標準平方、
+球面対と中央拡大の局所代数化が得られた。
+四次元 Sklyanin 代数からは、楕円曲面を中央 Cartier 因子として含む
+九生成元・五十個の二次関係の環と、可換 $V_7$ への平坦特殊化を得た。
+この二つの三次元模型と第二型の六対象 helix の関係を明らかにすることが次の中心課題である。
+特に、次数付き環の平坦性および実際の曲面包含と、ambient の各体ファイバーの
+ホモロジー次元三および canonical 双加群の同定は区別する。
+後者を Hilbert 級数だけから推論しない。
 
-他の枝に沿う小さい関係式表示、一般ファイバーの noetherian 性・coherence、
-各族の同型類と三様体としての幾何も課題として残る。
+全十一枝の局所 AS 族は左右局所 Noether かつ graded coherent である。
+一方、標識を外した大域モジュライ、各枝の小さい明示関係式、
+非被約方向を含む成分交叉の全構造は課題として残る。
 中心固定成分の横断長さ四の構造は hull に保持されるため、
 枝の被約パラメータだけでなく交叉や非被約方向も扱う必要がある。
 古典第二型にある三周期性の変形は、逆 Serre 関手の平方根を変形する追加の問題として分ける。

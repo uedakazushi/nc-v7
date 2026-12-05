@@ -99,7 +99,7 @@ $f$ を $X\to\PP^2$ の超平面の引き戻しとすると $-K_X=2h+2f$ であ�
 $s=h+f$ と置く。滑らかな $S\in|s|$ は、滑らかな二次曲面の一点爆発であり、
 $-K_S=s|_S$、$K_S^2=7$ を満たす。
 そのイデアルを保つ Poisson テンソルのスキームを $\mathfrak P_S$ と書く。
-本稿の曲面に関する結果は、次の三段階に分かれる。
+本稿ではまず固定因子の Poisson スキームを決定し、その後に量子化と曲面の実現を行う。
 
 \begin{theorem}[曲面を保つ Poisson 構造]
 固定した $S$ に対して $\mathfrak P_S$ は十一変数・八双線形式で記述され、
@@ -137,6 +137,52 @@ $\det K_\lambda=0$ という反標準曲線として記述する。
 $\mathcal M=\OO_{E_\lambda}(q-p_0)$ で結ばれる。
 さらに例外対象を収縮すると、十六次元の二次曲面代数と明示的な点加群による
 二十一次元の一頂点拡大が得られる。
+
+第\ref{sec:elliptic-blowup-comparison}節では、この有限窓を
+admissible quadruple $(E,AM,B,A)$ の二次曲面の一点爆発で実現する。
+正規自己同型が $M$ の平行移動であることを示すと、評価点 $q$ のずれが補正され、
+幾何的爆発中心は正確に $p_0$ となる。
+反標準収縮の導来核を有限 star quiver の補題で消すことにより、
+反標準 section ring の coherent sheaf からなる五項の full very strong 列を得る。
+
+\begin{theorem}[半反標準平方と Noether 性]
+固定した滑らかな $S$ の普遍八変数鉛筆族上で、形式 Cartier イデアルは
+$\mathcal I^{\otimes2}\simeq\Omega_{\mathcal A}$ を満たす。
+有限対の inverse spherical twist $K$ に対する
+$K^2\simeq\mathbb S_\Lambda[-3]$ も、曲面代数を $\Gamma_\lambda$ に固定して
+pointed \'etale 局所基底上へ代数化できる。
+標準 twist $T=K^{-1}$ は第二型 helix の三段移動を与える。
+さらに、全十一枝の局所 AS $\mathbb Z$ 代数は左右局所 Noether かつ graded coherent である。
+八変数鉛筆族では中央 regular 元 $g\in B_1$ を持つ次数付き環の局所族を作れ、
+$B/gB=D$ の曲面側は上の幾何的認識と整合する。
+\end{theorem}
+
+前半は第\ref{sec:formal-half-anticanonical}、\ref{sec:spherical-algebraization}節で、
+一般の Poisson テンソルの centralizer が零であることから証明する。
+Noether 性と中央拡大は第\ref{sec:noetherian-central-extension}節にある。
+局所基底上の結論を、任意の大域 AS モジュライに関する主張とはしない。
+
+\begin{theorem}[Sklyanin 鉛筆による明示的三次元族]
+四次元 Sklyanin 代数 $\mathcal S(E,\mathcal L,\sigma)$ において、
+$\sigma$ を無限位数の平行移動、$p\in E$ とする。
+$T=\mathcal S^{(2)}$ 内で $p$ で消える二次式から生成される環 $B$ は、
+九生成元・五十個の二次関係を持つ strongly noetherian な domain である。
+中央二次式の基底 $\Omega_0,\Omega_1$ は $B$ では次数一であり、
+\[
+ T/B\simeq\bigoplus_{n\ge1}k[\Omega_0,\Omega_1](-n)^n,
+ \qquad B/(\Omega)\simeq(T/(\Omega))(p)
+\]
+が成立する。
+従って滑らかな中央 quadric の一点爆発を、中央 Cartier 因子として含む。
+その Hilbert 級数は $(1+5t+t^2)/(1-t)^4$ である。
+さらに、可換 $\operatorname{Bl}_p\mathbb P^3$ の $2H-E$ 切断環へ特殊化する
+明示的な代数的平坦族が存在する。
+\end{theorem}
+
+第\ref{sec:central-pencil-saturation}節で全次数の飽和と平坦性を証明する。
+この結論と、ambient のホモロジー次元三・双加群としての canonical 等式・
+第二型 AS 窓との同定は別であり、これらの最後の比較には未解決部分がある。
+以下の toric 族では、その三つも直接証明できる。
 
 \begin{theorem}[明示的な非可換 del Pezzo 因子]
 skew Cox 環において $x_1w-\zeta x_2x_3e$ が正規となるパラメータは
@@ -202,8 +248,23 @@ Dolgushev \cite{Dolgushev2009} の量子双対性は滑らかな affine variety 
 滑らかな反標準曲線を備える有理曲面の変形は Rains \cite{Rains2019} により構成されている。
 Smith--Van den Bergh \cite{SVdB2013} の Sklyanin 二次曲面鉛筆、
 Rogalski--Sierra--Stafford \cite{RSS2023} の爆発・収縮による双有理変換も関連する。
-これらは曲面の構成であり、選んだ非可換三様体内での包含や
-双加群としての半反標準関係までを自動的に与えるものではない。
+Van den Bergh の cubic quadric の分類 \cite{VdBQuadric2011} と
+Belmans--Raedschelders の四項列の mutation \cite[Proposition 3.12]{BR2020} を、
+本稿の九矢印表示と明示的点加群へ適用する。
+曲面爆発の既知の存在に対し、本稿では有限窓の同定、反標準収縮の核の消滅、
+正規平行移動と爆発中心、および中央鉛筆の全次数の飽和を証明する。
+Sklyanin 代数の regularity・中央元・point curve の原式は
+Smith--Stafford \cite[Theorem 0.3, Proposition 2.4, Corollary 3.9]{SS1992}、
+一点爆発環の Hilbert 関数と次数一生成は
+Rogalski--Sierra--Stafford \cite[Proposition 5.2, Theorem 5.3]{RSSBlowup2015} に依存する。
+中央式と point curve の可換方程式は一般には異なり、平坦族の構成では両者を区別する。
+
+canonical 双加群の局所構成には
+Kashiwara--Schapira \cite[Section 2.5]{KS2012} の Spencer 分解を使い、
+有限個の形式変数への拡張を直接記述する。
+球面性については Anno--Logvinenko \cite{AL2017} の定義と kernel を用いる。
+双加群の平方同型の存在は本稿の普遍鉛筆の自己同型剛性から得るもので、
+一般の曲面爆発の定理からは推論しない。
 本稿の明示族では、Rigal--Zadunaisky の twisted 半群環の双対性 \cite{RZ2014} と
 射影的 Serre 双対性 \cite{YZ1997,dNVdB2004} を、Ore chart による有限ホモロジー次元の証明と組み合わせる。
 正規正則元による商だけから滑らかさを推論することはしない。

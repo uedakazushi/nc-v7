@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-06 / v0.4
+2026-12-06 / v0.5
 
 ## 1. 研究固有の目標と採用する模型
 
@@ -8,7 +8,7 @@
 
 h を P3 の超平面の引き戻し、f を P2 への射影の超平面とする。採用する列は **第二型 `(O,O(f),O(2f),O(h+f),O(h+2f),O(h+3f))`**。全 Hom 空間は第一型より大きいが、極小矢印・関係式が少なく、単純加群の Betti 形を局所変形で固定できるため、生成元・関係式による分類に適する。
 
-AS 正則性は、添字差一の生成を要求しない、連結・局所有限な正の Z 代数について、次元4・Gorenstein 添字移動6・多項式増大を意味する。一般の変形では逆 Serre による6周期を用い、古典模型の3周期性は追加構造として扱う。
+AS 正則性は、添字差一の生成を要求しない、連結・局所有限な正の Z 代数について、次元4・Gorenstein 添字移動6・多項式増大を意味する。一般の変形では逆 Serre による6周期を用いる。固定半反標準曲面の8次元鉛筆枝では、球面関手の twist による3段移動とその平方を代数化できる。
 
 現在は **滑らかな半反標準 del Pezzo 曲面を含む変形** を優先する。`s=h+f` に対する滑らかな `S∈|s|` は次数7の曲面であり、その全 Poisson 構造を二次曲面鉛筆から延長できる。これにより曲面の変形、三様体の成分、正規元、Serre の平方根を同じ問題で比較できる。全十一枝の存在と二型の比較は保持し、一般 AS 代数の全分類とは区別する。具体的な入口は `research/surfaces.md`。
 
@@ -25,30 +25,35 @@ AS 正則性は、添字差一の生成を要求しない、連結・局所有�
 | 全枝を載せる有限方程式の代数的局所族 | `algebraic-base.tex`。結合積の8268変数・13698二次式から gauge 接方向1504を除く切片を構成。全残留体ファイバーで AS4 と Betti 形を保持。切片の完成環は Jacobi 錐の完成環。共通 étale 近傍の局所環では11の代数的既約成分を持つ |
 | 明示的な二成分の族 | `quantization.tex`。S_p 全体には15次元アフィン空間上の大域 Ore AS 族を構成し、全剰余体ファイバーの AS4 と Betti 形を証明。L1111^tr 一般元には skew Cox 表示を与える。skew Cox の全非零パラメータでの AS4 は `normal-divisor.tex` で細格子 twist により証明。半古典式・PBW・有限窓は正確な計算でも確認 |
 | 滑らかな半反標準曲面を保つ Poisson 構造 | `poisson-surfaces.tex`。固定 S で11変数・8双線形式、被約成分は8次元の鉛筆型と6次元の対数型。交叉は5次元。直線上に支えを持つ非零平方零 nilradical も決定。全曲面 Poisson を R22,p から延長でき、楕円零因子の場合は延長が一意。滑らかな因子を持つテンソルは R22,p と L112^tr の合併に入り、非零 S_p には存在しない |
-| Poisson 加群としての半反標準条件 | 同節末。`I_S²≅ω_X` が自然な Poisson 加群構造を保つ条件は、スキームとして正確に8次元の滑らかな鉛筆枝を選ぶ。量子 canonical bimodule の半古典同定が成立するときの必要条件であり、一般の量子平方根の十分性は未証明 |
-| 因子を保つ形式量子化と有限対の代数化 | `surface-quantization.tex`。形式的な二側 Cartier ideal と商の閉埋め込みを構成。曲面の五項 very strong 列（端同型代数23次元）と406次元の混合 bimodule で552次元の有限三角代数へ符号化。固定Sの全Jacobiスキームのétale局所基底上へ代数化し、AS4/AS3の対を得る。8次元鉛筆への制限は曲面側の形式miniversal族。一般の代数的coherent閉埋め込みはこの定理の結論に含めない |
+| Poisson 加群としての半反標準条件 | 同節末。`I_S²≅ω_X` が自然な Poisson 加群構造を保つ条件は、スキームとして正確に8次元の滑らかな鉛筆枝を選ぶ。`formal-half-anticanonical.tex` の Spencer 構成で canonical 半古典極限を同定し、普遍鉛筆の自己同型剛性により形式的十分性も証明。全8方向へ特殊化できる |
+| 因子を保つ形式量子化と有限対の代数化 | `surface-quantization.tex`。形式的な二側 Cartier ideal と商の閉埋め込みを構成。曲面の五項 very strong 列（端同型代数23次元）と406次元の混合 bimodule で552次元の有限三角代数へ符号化。固定Sの全Jacobiスキームのétale局所基底上へ代数化し、AS4/AS3の対を得る。8次元鉛筆への制限は曲面側の形式miniversal族。この有限対そのものを一般のcoherent閉埋め込みと同一視しない。8枝上の中央section ring拡大は別に構成する |
 | 曲面の明示的8変数miniversal族 | `gamma-eight.tex`。9矢印・4関係、全A8上自由階数23、大域次元2。Artin基底上の有理gauge正規化と接空間の独立性でminiversal性を証明。16次元二次曲面ブロックと点加群の21次元一頂点拡大に導来同値 |
 | 楕円曲線とPic0による表示 | `elliptic-geometry.tex`。有限窓の点表現を反標準行列式で表し、係数写像のétale性とKS写像の符号を計算。滑らかなE上の五直線束でΓを再構成し、M≠OとM=O(q−p0)を証明。無限AS代数の全点加群の分類は主張しない |
+| 楕円曲面の実現と五項 very strong 列 | `elliptic-blowup-comparison.tex`。admissible quadruple `(E,AM,B,A)` の一点爆発とΓ23を同定。有限star quiverの消滅で反標準収縮の導来核を消し、qgrのcoherent sheafによる列を得る。正規自己同型は `τ=t_m`、爆発点はp0。Serreは曲線の境界写像から `(-1)[2]`。無限位数の場合の環の追加性質にはRSSの仮定を明記 |
+| 球面対と三段移動 | `spherical-algebraization.tex`。全固定S局所族で球面性、8次元枝で `K²=S_Λ[-3]`。有限chain homotopyをArtin系へ加えて代数化し、`T=K^-1` による三段移動を回復。曲面側のcotwistも逆Serreに同定 |
+| 全局所AS族のNoether性と8枝の中央拡大 | `noetherian-central-extension.tex`。各内部次数の有限flat性とKrull交叉から全11枝の左右局所Noether・graded coherence。8枝で中央regular元gを持つ `B/gB=D` を構成し、通常のqgrのCartier包含を得る。ambientのheartと元の有限Λの同定は別問題 |
+| 明示Sklyanin–V7平坦族 | `central-pencil-saturation.tex`。点で消える二次式からB⊂S^(2)を構成。`S^(2)/B=⊕_{n≥1}k[Ω0,Ω1](-n)^n` を全次数で証明し、全中央商をRSSの一点爆発環と同定。9生成元・50二次関係、Hilbert `(1+5t+t²)/(1-t)^4`、strongly noetherian。明示DVR族は可換V7の2H−E環へ平坦特殊化。一般ファイバーには楕円型dp7をCartier因子として含む |
 | 実際の非可換 del Pezzo 因子と逆 Serre の平方根 | `normal-divisor.tex`。正規二項式の6次元パラメータトーラス上で平坦商と `qgr D→qgr A_II` の Cartier 閉埋め込みを構成。5個の量子平面 chart と双対性から曲面圏のホモロジー次元2、反標準 ampleness、次数7を証明。8生成元・42二次関係。有効曲面パラメータは1個で、半古典像も1次元。`I²≅Ω_B`、`I/I²≅Ω_D` と逆 Serre 平方根は正規化自己同型を含む双加群同型として成立 |
-| 検証の範囲 | 主要な証明を別担当でも点検。再現コードは15本。実行・組版の確認済み状態は `research/reproduction.md`。形式証明器、外部査読、包括的な優先権確認は未実施 |
+| 検証の範囲 | 主要な証明を別担当でも点検。再現コードは17本。実行・組版の確認済み状態は `research/reproduction.md`。形式証明器、外部査読、包括的な優先権確認は未実施 |
 
 詳細な仮定・原典・計算範囲は `research/reproduction.md` と主題別ノートを参照する。Poisson テンソルの成分、標識付き変形の hull、全 AS 代数の大域モジュライは同じ対象ではない。
 
 ## 3. 次の課題と具体的な着手順序
 
-1. **楕円型の実際の曲面と包含。** 23次元の8変数miniversal族と楕円データ `(E,M,p0)`、16次元二次曲面ブロック・点加群が得られた。次にVan den Berghのadmissible quadrupleと一点爆発を対応させ、既知のnoetherianな曲面のheartとの同定を証明する。評価点qと幾何的爆発点p0の自己同型によるずれを追う。曲面の実現と三様体内のcoherent閉埋め込みは分ける。
-2. **八次元枝上の量子的半反標準関係。** Poisson 加群の条件で枝は選べたが、一般の形式 Cartier ideal に対する `I²≅Ω` の十分性は残る。まず formal dualizing bimodule の半古典構造と正規化自己同型を追跡する。証明済みの skew Cox 族を整合性の検査例とする。逆 Serre の平方根には自己同型の捩りを含め、単なる3周期への置換をしない。一般の有限対の代数化から coherent heart の閉埋め込みへ進むための追加データも特定する。
-3. **非被約方向と成分交叉。** S_p の長さ4の横断方向を有限関係式の変形へ具体的に移し、被約族だけでは見えない障害と他枝との交叉を調べる。大域的な自己同型商や全 AS モジュライの成分数は未決定。
-4. **公表前の監査と文献比較。** Poisson 完全性の要所（階数一冪零型の gcd 層、核束閉包、非被約極型）、very strong の同値関係、形式性の opposite 規約、局所性を精読する。十一成分・横断長さ四の優先権と、有限窓変形・helix 変形に関する既存結果を照合する。
-5. **残る枝と3周期性。** R13,out を含む各枝の小さい表示は継続課題とする。一般6周期 AS 族と、正規因子から逆 Serre の平方根を明示できる部分族を分ける。一般 noetherian/coherence、全体の同型分類は未解決である。
+1. **二つの三次元模型と第二型helixの比較。** 有限球面対からの中央section ringと、Sklyaninの9生成元・50関係の環を得た。V=O(h+2s)のorbitと6対象のmatrix orbitを、有限個のevaluation mapと大次数でのNakayamaを使ってtailsで比較する。ordinary qgrとOUのdg quotientの橋渡しを明示し、各体ファイバーのhomological dimension 3を証明する。正次元基底上の絶対次元を3とは書かない。
+2. **明示Sklyanin環のcanonical双加群。** 中央商とHilbert級数は証明済みだが、`Ω_B≅B(-2)` の両側同型は残る。Nakayama自己同型の中央方向のshearを除く必要があり、片側a-invariantだけで結論しない。球面対の有限平方同型を明示環へ運べる比較を優先する。
+3. **楕円データによるモジュライ。** Γの8係数と `(E,M,p0)`、二つのrulingの対応は得た。自己同型・ruling交換・helix標識の同値関係を計算し、標識付き局所変形から大域同型類への差を整理する。Mの非torsion性はZariski開ではなく、滑らかなPoisson方向の幾何学的一般点で証明済み。
+4. **非被約方向と他の枝。** S_pの長さ4の横断方向を有限関係式に移し、成分交叉を調べる。R13,outを含む他枝の小さい表示も継続課題。全11局所枝のNoether/coherenceは解決したが、全AS代数の大域分類は未解決。
+5. **公表前の監査と新規性。** Poisson完全性、境界と非被約極型、curve-to-quadricの左右規約、反標準収縮の有界性、有限homotopyの代数化を精読する。原典を確認した一般定理と、本稿で証明した具体的比較・飽和定理を区別し、同じ具体的主張の優先権を調べる。
 
-Poisson 側の分類と全枝の局所代数的存在を踏まえ、曲面を含む具体的な非可換幾何へ重点を置く。半反標準 Poisson 条件による8次元枝の選択と、トーリック部分族での実際の閉埋め込みが、この優先順位の根拠である。Ore 成分の非零構造には滑らかな半反標準因子がないため、楕円包含の第一候補にはしない。元の分類成果と必要な証明は主原稿に保持する。論文としての独立性が高まった場合のみ、同じ repo 内で分稿を検討する。
+重点は、楕円型曲面を含む三次元変形の実際の環が得られたことを踏まえ、その滑らかさとcanonical構造を確定することにある。元の11成分分類・very strong二型・全枝の局所AS族・トーリック族の有効な証明は主原稿に保持する。Ore成分の非零構造には滑らかな半反標準因子がないため、楕円包含は鉛筆成分R22,pを中心に進める。独立論文として分ける場合も、証明や再現資産の複製を避ける。
 
 ## 4. 既知結果と本研究の関係
 
 - P3 の葉層分類 CLN/LPT と点爆発の基礎を背景とするが、V7 の被覆の完全性は直接のジェット・Jordan 解析で証明する。2026年の例外型境界論文を入力にはしない。
 - Liu–Yang–Yu の full exceptional line-bundle collection 分類は既知。ここでは very strong 消滅の有限部分と正確な同値関係、AS 代数の比較を取り出す。
 - Fujino の toric Bott 消滅、Van den Bergh の大域形式性、Lowen–Van den Bergh と Keller の Hochschild 比較、Artin の近似、Okawa–Ueda の helix/AS と Reyes–Rogalski の大域次元判定を使う。適用箇所は主原稿と `research/quantization.md` に明記する。
+- Kashiwara–Schapiraのcanonical DQ双加群、Anno–Logvinenkoの球面kernel、Van den Berghのcubic quadricと曲面爆発、Belmans–Raedscheldersの例外列mutation、Smith–StaffordのSklyanin原式、Rogalski–Sierra–Staffordの一点爆発環を入力とする。具体的な定理番号と適用範囲はIntroductionと`research/surfaces.md`に置く。
 - 新しい一般量子化定理を主張するのではなく、これらの入力を V7 の11成分・非被約構造・指定生成列・代数表示へ具体化する。同じ具体的結論の新規性は未確定。他研究の未公表結果に依存しない。
 - 曲面を保つ形式量子化には Calaque–Halbout の Lie algebroid 形式性と actual quantization の十分条件を用いる。正規な toric 商には Rigal–Zadunaisky の半群 twist、Yekutieli–Zhang と de Naeghel–Van den Bergh の射影的双対性を用いる。非可換 del Pezzo 曲面の存在そのものや Sklyanin の二次曲面鉛筆は既知であり、本研究では固定 V7 の成分・対の変形・半反標準包含との関係を扱う。
 

@@ -1,0 +1,250 @@
+% !TeX root = ../nc-v7.tex
+\section{八変数鉛筆族の形式的半反標準同型}
+\label{sec:formal-half-anticanonical}
+
+本節では $X=\operatorname{Bl}_p\mathbb P^3$ と滑らかな
+$S\in|s|$、$s=h+f$ を固定する。
+$V=H^0(X,\mathcal O_X(s))/\mathbb C g$ と置くと $\dim V=8$ である。
+基底 $\pi_1,\ldots,\pi_8$ を、$g$ を一方の生成元とする二次曲面鉛筆の
+Poisson テンソルとして選び、
+\[
+ R=\mathbb C[[t_1,\ldots,t_8]],\quad
+ \mathfrak m=(t_1,\ldots,t_8),\quad
+ \Pi_1=\sum_{i=1}^8t_i\pi_i
+\]
+と書く。
+以下の議論は、既に構成した形式 Cartier 対 $(\mathcal A,\mathcal I)$ の
+一次括弧が $\Pi_1$ であることだけを使う。
+構造層の積や Cartier イデアルについて、特定の高次係数を仮定しない。
+
+\subsection{形式 DQ 層の canonical 双加群}
+
+用いる双対化双加群は、逆 canonical に対応する
+$\operatorname{Ext}^{\dim X}_{A^e}(A,A^e)$ ではなく、canonical に対応する向きで取る。
+Kashiwara--Schapira\cite[Section 2.5, Lemmas 2.5.3--2.5.4]{KS2012} の記法では
+$\Omega^{\mathcal A}_X$ である。
+
+この構成は、有限個の形式変数の基底でも次のように直接行える。
+局所標準表示 $\mathcal A|_U\simeq(\mathcal O_U\widehat\otimes R,\star)$ を取り、
+左積と右積による微分作用素を $L_a,R_a$ と書く。
+正則最高次形式には標準の右 $\mathcal D_U$ 加群構造があり、
+\[
+ \theta\cdot f=f\theta,\qquad
+ \theta\cdot Z=-\mathcal L_Z\theta
+\]
+である。この右作用を形式係数へ連続に延長して
+\begin{equation}\label{eq:canonical-local-actions}
+ a\cdot\theta=\theta\cdot R_a,\qquad
+ \theta\cdot a=\theta\cdot L_a
+\end{equation}
+とする。
+二つの積の作用素が可換であることから、これは
+$\mathcal A$--$\mathcal A$ 双加群となる。
+標準表示の変更が微分作用素 $\varphi\equiv1\pmod{\mathfrak m}$ なら、
+形式の変更は $\theta\mapsto\theta\cdot\varphi^{-1}$ とする。
+作用素の共役変換とこの写像は整合し、cocycle 条件も満たす。
+従って局所双加群が大域的な $\Omega_{\mathcal A}$ に貼り合う。
+
+この構成は、量子化した微分作用素の層 $\mathcal D_{\mathcal A}$ に対する
+\[
+ \Omega_{\mathcal A}
+ =\mathcal E xt^{\dim X}_{\mathcal D_{\mathcal A}}
+      (\mathcal A,\mathcal D_{\mathcal A})
+\]
+と一致する。
+局所的には $\mathcal D_{\mathcal A}$ と $\mathcal A$ が
+$\mathcal D_U\widehat\otimes R$ と $\mathcal O_U\widehat\otimes R$ に移り、
+有限 Spencer 分解が使える。
+したがって Ext はこの次数に集中し、構成は形式基底変換と可換である。
+特に $\Omega_{\mathcal A}$ は $R$ 平坦で、古典還元は $\omega_X$ である。
+局所体積形式を一つ取ったとき、左右の積による
+$\mathcal A\to\Omega_{\mathcal A}$ は古典還元で同型であり、
+形式次数ごとの逆写像の構成によって両方とも同型となる。
+従って $\Omega_{\mathcal A}$ は左右で局所自由階数一の可逆双加群である。
+これらの議論は代数的な微分作用素と Spencer 分解だけを使い、
+解析的 Poincar\'e 補題を使わない。
+
+なお \eqref{eq:canonical-local-actions} は半古典構造も直接与える。
+一次括弧について $R_a-L_a=-X_a$ なので、
+\[
+ a\cdot\theta-\theta\cdot a
+ =\mathcal L_{X_a}\theta\pmod{\mathfrak m^2}.
+\]
+右辺は $\mathfrak m/\mathfrak m^2$ に値を取る式として解釈する。
+よって $\Omega_{\mathcal A}$ の半古典極限は、Hamilton ベクトル場の
+Lie 微分による標準の Poisson canonical 加群である。
+
+\subsection{普遍鉛筆族の自己同型の剛性}
+
+\begin{lemma}\label{lem:generic-pencil-centralizer}
+一般の $\pi\in V$ について
+\[
+ \{Z\in H^0(X,T_X):[Z,\pi]=0\}=0
+\]
+である。
+\end{lemma}
+\begin{proof}
+$\mathbb P^3$ 上の鉛筆を $\langle G,F\rangle$ と書く。
+一般には基底曲線 $E=(G=F=0)$ が滑らかな $(2,2)$ 楕円曲線であり、
+鉛筆は四つの相異なる特異メンバーを持つ。
+$G\,dF-F\,dG$ の零点は $E$ と、それら四メンバーの頂点である。
+実際 $G\ne0$ では零点条件が $d(F/G)=0$ であり、
+$G=0$ かつ $F\ne0$ では滑らかな $G$ の微分が零になることはない。
+従って $E$ が零点集合の唯一の一次元成分である。
+
+$X$ の大域ベクトル場は $\mathbb P^3\setminus\{p\}$ 上へ押し出せ、
+接束が局所自由なので $\mathbb P^3$ 全体へ一意に延長する。
+$\pi$ と可換なものは $E$ を保存する。
+しかし非退化埋込み $E\subset\mathbb P^3$ を保存する射影線形変換群は有限である。
+実際、制限は $\operatorname{Aut}(E,\mathcal O_E(1))$ へ単射であり、
+後者では平行移動部分が $E[4]$、原点を固定する部分も有限である。
+制限の単射性は、$E$ を点ごとに固定する射影線形変換の固有空間の一つに
+既約曲線 $E$ が含まれ、$E$ が $\mathbb P^3$ を張ることから従う。
+従って無限小自己同型は零である。
+
+この一般条件が空でないことは、$p=[1:0:0:0]$ として
+\[
+ G=wx+yz,\qquad F=wy+x^2+z^2
+\]
+で確認できる。
+二倍の対称行列による鉛筆の行列式は $\lambda^4-4$ で、
+その判別式は $-16384\ne0$ である。
+従って四つの相異なる特異メンバーを持ち、基底曲線も滑らかである。
+\end{proof}
+
+\begin{lemma}[形式的恒等自己同型の消滅]\label{lem:universal-dq-automorphism-rigidity}
+$\mathcal A$ を上の $R$ 上の形式 DQ 層とし、一次括弧を $\Pi_1$ とする。
+$R$ 線形な層代数自己同型 $\sigma$ が
+$\sigma\equiv\operatorname{id}\pmod{\mathfrak m}$ を満たすなら、
+$\sigma=\operatorname{id}$ である。
+\end{lemma}
+\begin{proof}
+$\sigma$ の最初の非零項の次数を $n$ とする。
+古典積との可換性から、この項は
+\[
+ Z_n\in H^0(X,T_X)\otimes\operatorname{Sym}^n(V^*)
+\]
+である。局所標準表示の変更は恒等を法とするので、
+この最初の項は大域的に貼り合う。
+自己同型条件を次数 $n+1$ まで展開して反対称部分を取ると
+\[
+ [Z_n,\Pi_1]=0
+\]
+を得る。
+$Z_n$ を $V$ 上の多項式係数のベクトル場として評価すると、
+補題\ref{lem:generic-pencil-centralizer} により一般点で零となる。
+よって $Z_n=0$ であり、最初の非零項という仮定に反する。
+\end{proof}
+
+\subsection{可逆双加群の一意性と半反標準同型}
+
+\begin{lemma}\label{lem:unique-bimodule-lift}
+$H^1(X,\mathcal O_X)=0$ とし、補題
+\ref{lem:universal-dq-automorphism-rigidity} の結論を仮定する。
+可逆 $\mathcal A$ 双加群 $P,Q$ の古典還元が同じ直線束なら、
+$P\simeq Q$ が双加群として成立する。
+\end{lemma}
+\begin{proof}
+$D=P^{\otimes-1}\otimes_{\mathcal A}Q$ と置く。
+$D/\mathfrak mD\simeq\mathcal O_X$ である。
+各有限次数で
+\[
+ 0\to\mathcal O_X\otimes
+      \mathfrak m^n/\mathfrak m^{n+1}
+ \to D/\mathfrak m^{n+1}D
+ \to D/\mathfrak m^nD\to0
+\]
+を使うと、$H^1(\mathcal O_X)=0$ より切断 $1$ を互換的に持ち上げられる。
+極限切断 $u$ による左加群写像
+$\mathcal A\to D$、$a\mapsto au$ は古典還元で同型であり、
+完備性から同型である。
+
+この左自明化で右作用は $u a=\sigma(a)u$ と表される。
+左右の局所自由階数一性から $\sigma$ は層代数の自己同型であり、
+古典還元は恒等である。
+補題\ref{lem:universal-dq-automorphism-rigidity} により $\sigma=1$ となる。
+従って $D\simeq\mathcal A$ は双加群の同型である。
+\end{proof}
+
+\begin{theorem}[普遍八変数族における十分性]\label{thm:universal-half-anticanonical}
+固定した滑らかな半反標準因子 $S$ の八次元鉛筆部分に対して、
+形式 Cartier 対 $(\mathcal A,\mathcal I)$ を $R$ 上に構成する。
+このとき、canonical 双加群との同型
+\[
+ \mathcal I\otimes_{\mathcal A}\mathcal I
+ \simeq\Omega_{\mathcal A}
+\]
+が存在する。
+従って、任意の形式基底変換で得られる鉛筆族についても
+同じ半反標準同型が成立する。
+特に全ての $\pi\in V$ について、一次括弧が $\pi$ である一変数形式 Cartier 対を、
+この同型を保つように構成できる。
+\end{theorem}
+\begin{proof}
+形式 Cartier 対の存在は命題\ref{prop:formal-cartier-pair}の構成を使う。
+$\mathcal I^{\otimes2}$ と $\Omega_{\mathcal A}$ は可逆双加群であり、
+古典還元は $\mathcal I_S^2\simeq\omega_X$ によって一致する。
+普遍八変数基底での自己同型剛性と
+補題\ref{lem:unique-bimodule-lift} を適用すればよい。
+基底変換については、完成 tensor product を用いる。
+$\mathcal I$ と $\Omega_{\mathcal A}$ は局所的に有限自由であり、
+canonical 構成は有限 Spencer 分解によって基底変換と可換である。
+最後の主張には $t_i\mapsto\hbar a_i$ を用いる。
+\end{proof}
+
+この定理は形式量子化についての結論である。
+第\ref{sec:spherical-algebraization}節では、有限代数の自己同型の剛性から
+Serre kernel に関する平方同型を独立に示し、その有限データを代数化する。
+ここで用いた無限の層構造全体の代数化までは結論しない。
+また一般点で自己同型のない一変数鉛筆なら任意の形式 Cartier 量子化で同型が強制されるが、
+特殊なテンソルについて任意に選んだ形式量子化の同型まで証明したわけではない。
+ここで全ての特殊点を含めた存在は、普遍八変数基底上で同型を構成してから特殊化することで得る。
+
+\begin{corollary}[固定因子についての必要十分条件]
+固定した滑らかな $S$ に接する Poisson テンソル $\pi$ に対し、
+次の二条件は同値である。
+\begin{enumerate}
+\item 一次括弧が $\pi$ である微分的な形式 Cartier 量子化
+$(\mathcal A,\mathcal I)$ で、
+$\mathcal I^{\otimes2}\simeq\Omega_{\mathcal A}$ を満たすものが存在する。
+\item $\pi$ は固定 $S$ の八次元鉛筆部分に属する。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+十分性は前定理から従う。
+逆に双加群同型を一次まで還元すると、$\mathcal I_S^2\simeq\omega_X$ が
+Poisson 加群同型でなければならない。
+\eqref{eq:canonical-local-actions} により canonical 側の半古典構造は
+Hamilton ベクトル場の Lie 微分である。
+命題\ref{prop:poisson-half-anticanonical}により
+$d(\widehat\alpha/G^2)=0$、すなわち $\omega=0$ を得る。
+\end{proof}
+
+\subsection{自己同型が残る場合の障害}
+
+任意の一変数形式 Cartier 対においても、
+$D=\mathcal I^{\otimes-2}\otimes\Omega_{\mathcal A}$ は左加群として大域自明である。
+従ってその差は大域形式自己同型 $\sigma\equiv1\pmod\hbar$ によって表される。
+最初の非零係数は $\pi$ と可換な大域ベクトル場に属する。
+$H^0(X,\mathcal A)=\mathbb C[[\hbar]]$ なので、
+左自明化の変更による大域的内部自己同型は自明である。
+この $\sigma$ が、$H^1(\mathcal O_X)=0$ だけでは消えない具体的な障害である。
+
+規約 $u a=\sigma(a)u$ では、$\sigma$ の一次係数は
+体積形式 $\eta=\Omega/g^2$ の modular ベクトル場の負であり、
+既に求めた $d(\widehat\alpha/G^2)$ によって測られる。
+例えば $G=wx+yz$、$v=(a,b,c)$、
+$\omega=\iota_R\iota_v(dx\wedge dy\wedge dz)$ とすると、
+modular 射影ベクトル場は、縮約の符号を一度固定して、
+\[
+ \begin{pmatrix}
+ -a&0&-c&-b\\
+ 0&a&0&0\\
+ 0&b&0&0\\
+ 0&c&0&0
+ \end{pmatrix}
+\]
+で表される。
+これは $G$ と $p$ を保存し、$v\ne0$ なら零でない。
+従って対数六次元枝の canonical 差を消すために
+$H^1(\mathcal O_X)=0$ のみを使うことはできない。

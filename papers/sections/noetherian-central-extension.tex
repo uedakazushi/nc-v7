@@ -1,0 +1,216 @@
+% !TEX root = ../nc-v7.tex
+\section{局所 Noether 性と中央拡大}\label{sec:noetherian-central-extension}
+
+\subsection{局所次数付き変形の Noether 性}
+\label{subsec:local-graded-noetherian}
+
+\begin{lemma}\label{lem:local-graded-noetherian}
+$(R,\mathfrak m,k)$ を Noether 局所環、
+$A=\bigoplus_{d\ge0}A_d$ を $R$ が中心に作用する次数付き代数とする。
+各 $A_d$ は有限 flat $R$ 加群と仮定する。
+特殊ファイバー $A_k$ が右 Noether なら $A$ は右 Noether である。
+左側にも同じことが成り立つ。$R$ の完備性は要しない。
+\end{lemma}
+\begin{proof}
+flatness により
+\[
+ \operatorname{gr}_{\mathfrak m}A
+ \simeq\operatorname{gr}_{\mathfrak m}R\otimes_k A_k.
+\]
+$\operatorname{gr}_{\mathfrak m}R$ は有限生成可換 $k$ 代数なので、右辺は
+右 Noether 代数 $A_k$ に有限個の中心変数を添加した代数の商であり、右 Noether である。
+
+まず内部次数について斉次な右イデアル $I\subset A$ を取る。
+$I\cap\mathfrak m^rA$ による随伴次数加群は
+$\operatorname{gr}_{\mathfrak m}A$ の二重次数付き右イデアルである。
+その有限個の二重斉次生成元を、内部次数斉次な $x_1,\ldots,x_q\in I$ へ持ち上げ、
+$I_0=\sum_i x_iA$ と置く。
+随伴次数での生成性により、固定した内部次数 $d$ の元を
+$\mathfrak m$ の次数ごとに補正して、全ての $N$ について
+\[
+ I_d\subset (I_0)_d+\mathfrak m^N A_d
+\]
+を得る。
+$A_d/(I_0)_d$ は有限 $R$ 加群であるから、Krull の交叉定理により
+\[
+ \bigcap_N\mathfrak m^N\bigl(A_d/(I_0)_d\bigr)=0.
+\]
+従って $I_d=(I_0)_d$、すなわち $I=I_0$ である。
+一般の右イデアルには内部次数による増大 filtration を入れる。
+その随伴次数イデアルの有限斉次生成元を持ち上げ、最高次数から引いていけば、
+通常のイデアルも有限生成となる。左側の証明も同じである。
+\end{proof}
+
+\begin{corollary}[全局所 AS 族の Noether 性]
+\label{cor:all-local-helix-noetherian}
+本稿で構成した局所基底上の六周期 helix の $\mathbb Z$ 代数は、
+左右の各 representable module が Noether であり、左右 graded coherent である。
+この結論は被約な枝に限らず、全 Jacobi 基底上の局所族に適用できる。
+\end{corollary}
+\begin{proof}
+六対象の和を $T_R$、反標準移動を
+$\Theta_R=\mathbb S_{\Lambda_R}^{-1}[3]$ とし、matrix orbit algebra
+\[
+ C_R=\bigoplus_{n\ge0}\operatorname{Hom}(T_R,\Theta_R^nT_R)
+\]
+を取る。各次数は既存の helix 消滅と perfectness により有限自由 $R$ 加群である。
+特殊ファイバーは、積の向きの規約を除いて
+\[
+ \bigoplus_{n\ge0}H^0\bigl(X,\mathcal E nd(T)\otimes\OO_X(-nK_X)\bigr)
+\]
+である。これは可換反標準切断環
+$S=\bigoplus_{n\ge0}H^0(X,\OO_X(-nK_X))$ 上の有限 graded module である。
+ここでは $-K_X$ の ampleness と coherent sheaf の切断加群に関する Serre の定理を使う。
+$S$ は有限生成可換代数で、その作用は中心に入るため、特殊ファイバーは左右 Noether である。
+補題\ref{lem:local-graded-noetherian}から $C_R$ も左右 Noether となる。
+
+六周期 $\mathbb Z$ 代数を $A$ と書けば、
+\[
+ e_i(C_R)_n e_j=A_{i,j+6n}\qquad(0\le i,j\le5,\ n\ge0).
+\]
+次数付き右 $C_R$ 加群 $M$ を
+$N_{6m+i}=M_m e_i$ と分けることで、$\operatorname{Gr}(C_R)$ と
+$A$ の右加群の圏は同値になる。
+$n<0$ では添字差も必ず負となり、$n=0,i>j$ の corner は例外性により零なので、
+余分な射は生じない。
+この同値は有限生成加群と representable module を保つ。
+従って $A$ の各右 representable は Noether であり、左も同様である。
+有限生成射影の部分加群が有限生成になるため、graded coherence も従う。
+これは無限個の冪等元を持つ非単位的な総和環全体を通常の意味で Noether と呼ぶ主張ではなく、
+$\mathbb Z$ 代数に対する左右の局所 Noether 性の主張である。
+\end{proof}
+
+\subsection{八変数球面対からの中央拡大}
+\label{subsec:spherical-central-extension}
+
+固定した $S$ の八変数鉛筆族を用いる。
+$F:\operatorname{Perf}(\Gamma_R)\to\operatorname{Perf}(\Lambda_R)$ の左随伴を $L$、
+右随伴を $R_F$、inverse twist を $K$、標準 twist を $T=K^{-1}$ とする。
+cotwist を
+\[
+ C=\operatorname{Cone}(\operatorname{Id}\to R_FF)[-1]
+\]
+と書く。
+
+\begin{lemma}[曲面側の反標準移動]\label{lem:surface-cotwist-anticanonical}
+普遍八変数の形式的な有限対について
+$C\simeq\mathbb S_\Gamma^{-1}$ が成立する。
+この同型を有限 Artin 方程式へ追加すれば、局所代数的基底上でも保持できる。
+\end{lemma}
+\begin{proof}
+古典ファイバーでは $N_{S/X}=\omega_S^{-1}$ なので
+$C_0=(-)\otimes N_{S/X}[-2]=\mathbb S_S^{-1}$ である。
+一般の曲面 Poisson テンソルの centralizer は零である。
+実際、その零因子が滑らかな反標準楕円曲線 $E$ なら、それを保存するベクトル場は
+$\operatorname{Aut}(E,\OO_E(E))$ へ制限される。
+$\deg\OO_E(E)=7$ なのでこの群は有限である。
+制限の核も
+$H^0(S,T_S(-E))=H^0(S,\Omega^1_S)=0$ である。
+従って ambient 側と同じ有限自己同型剛性を $\Gamma$ へ適用できる。
+$D_R\widehat\Gamma\otimes_{\widehat\Gamma}^{\mathbf L}C$ の古典還元は恒等核なので、
+その右作用を内部自己同型で自明化すれば結論を得る。
+同型の有限符号化は平方 kernel の場合と同じである。
+\end{proof}
+
+$U=C[2]\simeq\mathbb S_\Gamma^{-1}[2]$ と置く。
+球面性の随伴比較から $LT\simeq UL$ が得られる。
+一つの自然同型 $\phi_1:LT\to UL$ を選び、反復によって
+$\phi_n:LT^n\to U^nL$ を定める。
+すると
+\begin{equation}\label{eq:restriction-iterate-coherence}
+ \phi_{m+n}=U^m\phi_n\circ\phi_mT^n
+\end{equation}
+が成立する。
+
+\begin{proposition}[中央拡大の同時代数化]
+\label{prop:central-section-extension}
+八変数鉛筆族の pointed \'etale neighborhood の局所環 $R$ 上で、
+既存の有限球面対とともに、非負次数付きの左右 Noether 代数 $B,D$ と
+中心的な両側非零因子 $g\in B_1$ を構成でき、
+\[
+ 0\longrightarrow B(-1)\xrightarrow{\ g\ }B
+ \longrightarrow D\longrightarrow0
+\]
+が次数付き代数の商を与える。
+各次数は有限自由 $R$ 加群であり、特殊ファイバーは
+\[
+ B_0^{\mathrm{cl}}=\bigoplus_{n\ge0}H^0(X,\OO_X(ns)),\qquad
+ D_0^{\mathrm{cl}}=\bigoplus_{n\ge0}H^0(S,\OO_S(nk))
+\]
+である。ただし $s=h+f$、$k=-K_S$ である。
+\end{proposition}
+\begin{proof}
+形式 Cartier 対から出発し、$\kappa:K\to\operatorname{Id}$ を
+$K\to\operatorname{Id}\to FL$ の第一写像とする。
+形式的には $K=\mathcal I$ で $\kappa$ は包含なので、
+\begin{equation}\label{eq:central-ideal-homotopy}
+ \kappa\otimes\operatorname{Id}_K
+ =\operatorname{Id}_K\otimes\kappa:K\otimes K\longrightarrow K
+\end{equation}
+である。両辺は同じイデアルの積だからである。
+有限射影 bimodule complex の上で、この等式を一つの chain homotopy によって符号化する。
+その homotopy の有限個の係数を Artin の変数へ加える。
+従って補題\ref{lem:surface-cotwist-anticanonical}の同型と
+\eqref{eq:central-ideal-homotopy}を同時に代数化できる。
+可逆 kernel $K$ の逆を使って $\kappa$ を
+$\eta:\operatorname{Id}\to T$ に移すと、この等式は $T\eta=\eta T$ を意味する。
+
+さらに $V_0=\OO_X(h+2s)=\OO_X(3h+2f)$ を形式量子化上の直線束加群へ持ち上げる。
+第二型の $T$ に対し $\operatorname{RHom}(T,V_0)$ は次数零に集中し、
+その六つの corner の次元は
+\[
+ (52,34,20,19,10,4),\qquad\text{総和 }139
+\]
+である。実際、六つの差は
+$(3,2),(3,1),(3,0),(2,1),(2,0),(2,-1)$ であり、射影束のコホモロジー公式から従う。
+従って通常の百三十九次元左 $\Lambda$ 加群の作用行列を Artin 系へ追加すればよい。
+その有限 perfect model $V$ は相対 bar 分解により得られる。
+$V_0|_S=\OO_S(H+2k)=U_4$ なので、
+閉ファイバーの同型と perfect complex の Nakayama により
+$LV\simeq\Gamma_Re_4$ を選べる。
+\[
+ B_n=\operatorname{Hom}(V,T^nV),\qquad
+ D_n=\operatorname{Hom}(LV,U^nLV)\qquad(n\ge0)
+\]
+と置き、積を $f\cdot g=T^m(g)\circ f$ $(f\in B_m)$ によって定める。
+$D$ 側も同様に定める。
+写像 $\rho_n(f)=\phi_n\circ L(f)$ は、
+\eqref{eq:restriction-iterate-coherence}と自然性により次数付き代数準同型を与える。
+
+古典ファイバーでの $H^{>0}(X,\OO_X(ns))=0$、
+$H^{>0}(S,\OO_S(nk))=0$ と perfectness により、これらの Hom は有限自由で次数零に集中する。
+また $H^\bullet(X,\OO_X(-s))=0$ から
+$\operatorname{RHom}(V,T^{-1}V)=0$ である。
+$K\to\operatorname{Id}\to FL$ を $T^nV$ に適用し、$L\dashv F$ を使えば
+\[
+ 0\to B_{n-1}\to B_n\xrightarrow{\rho_n}D_n\to0
+ \qquad(n\ge0),\qquad B_{-1}=0
+\]
+を得る。
+最初の写像は $g=\eta_V$ による積である。
+$T\eta=\eta T$ と $\eta$ の自然性から $g$ は中心的で、表示した単射性から非零因子である。
+従って $B/gB\simeq D$ はベクトル空間だけでなく次数付き代数の同型である。
+
+特殊ファイバーの切断環はいずれも可換有限生成代数である。
+補題\ref{lem:local-graded-noetherian}により、$B,D$ は左右 Noether となる。
+\end{proof}
+
+各次数の階数と Hilbert 級数は
+\[
+ \begin{gathered}
+ \operatorname{rank}B_n=\binom{2n+3}{3}-\binom{n+2}{3},\qquad
+ \operatorname{rank}D_n=1+\frac72n(n+1),\\
+ H_B(z)=\frac{1+5z+z^2}{(1-z)^4},\qquad
+ H_D(z)=\frac{1+5z+z^2}{(1-z)^3}
+ \end{gathered}
+\]
+である。Noether な同次商から、通常の coherent quotient category について
+完全忠実な完全関手 $\operatorname{qgr}D\to\operatorname{qgr}B$ を得る。
+曲面側で頂点四を $\OO_Y$、$U$ を次数移動 $(1)$ とする既存の幾何的認識が成立すれば、
+$D$ は $\bigoplus_nH^0(Y,\OO_Y(n))$ である。
+その認識で用いる楕円環が depth 二以上なら saturation により元の楕円環に一致する。
+
+この構成は $\operatorname{qgr}B$ と既存の ambient $\operatorname{Perf}(\Lambda_R)$ の
+導来同値をまだ証明していない。
+また Noether 性だけから $\operatorname{qgr}B$ のホモロジー次元三を推論しない。
+最後の比較には $V$ の $T$-orbit と六項 helix の間の tails での生成性を確認する必要がある。

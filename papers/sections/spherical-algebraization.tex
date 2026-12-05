@@ -1,0 +1,256 @@
+% !TeX root = ../nc-v7.tex
+\section{半反標準な球面対と三段移動}
+\label{sec:spherical-algebraization}
+\subsection{球面性の局所保持}
+
+ここでは $F:\operatorname{Perf}(\Gamma)\to\operatorname{Perf}(\Lambda)$ の
+左随伴を $L$、右随伴を $R_F$ と書く。
+Anno--Logvinenko\cite[Definition 5.1]{AL2017} の規約に合わせ、
+標準 twist と dual twist を
+\[
+ T=\operatorname{Cone}(FR_F\to\operatorname{Id}),\qquad
+ K=\operatorname{Cone}(\operatorname{Id}\to FL)[-1]
+\]
+と定める。球面関手の場合は $K=T^{-1}$ である。
+
+Cartier 包含 $i:S\hookrightarrow X$ の押し出し $F=i_*$ については
+\begin{equation}\label{eq:cartier-twist-sign}
+ T=(-)\otimes\OO_X(S),\qquad K=(-)\otimes\OO_X(-S).
+\end{equation}
+実際、$L=Li^*$、$R_F=i^!=Li^*(-)\otimes N_{S/X}[-1]$ と
+$0\to\OO_X\to\OO_X(S)\to i_*N_{S/X}\to0$ が最初の同型を与え、
+$0\to\OO_X(-S)\to\OO_X\to i_*\OO_S\to0$ が二番目を与える。
+従って半反標準等式に対応するのは
+\[
+ K^2\simeq\mathbb S_X[-3],\qquad
+ \text{同値に}\quad T^2\simeq\mathbb S_X^{-1}[3]
+\]
+であり、二つの twist の符号を交換してはならない。
+
+\begin{lemma}[局所変形における球面性]\label{lem:spherical-local-persistence}
+$(B,\mathfrak n)$ を Noether 局所環とし、$\Lambda_B,\Gamma_B$ を
+$B$ 上 smooth proper な代数、$M_B$ を perfect
+$\Lambda_B$--$\Gamma_B$ bimodule とする。
+両端の代数と全ての表示 complex は $B$ 上 perfect であるとする。
+$M_B$ の誘導する関手の閉ファイバーが球面関手なら、
+元の $B$ 線形関手も球面関手である。
+この結論は基底の正則性・被約性・完備性を要しない。
+\end{lemma}
+\begin{proof}
+smooth proper 性から左右随伴が存在し、perfect bimodule によって表される。
+随伴の単位・余単位、およびそれらから得られる twist、dual twist、cotwist、
+dual cotwist の構成は導来基底変換と可換である。
+これらは全て perfect bimodule であり、基底への忘却後も perfect complex である。
+
+dual twist は twist の左随伴であり、dual cotwist は cotwist の左随伴である
+\cite[Proposition 5.3]{AL2017}。
+それぞれの随伴単位・余単位の cone は、閉ファイバーでは零となる。
+局所環上の perfect complex に対する導来 Nakayama により、元の cone も零である。
+従って twist と dual twist、および cotwist と dual cotwist は互いに逆である。
+同じ議論を随伴比較
+\[
+ LT[-1]\longrightarrow R_F,\qquad
+ R_F\longrightarrow CL[1],\qquad
+ C=\operatorname{Cone}(\operatorname{Id}\to R_FF)[-1]
+\]
+へ適用すると、その両方も同型となる。
+これは \cite[Definition 5.2]{AL2017} の四条件そのものである。
+ここでは基底環版の一般定理を追加引用せず、perfect kernel と単位・余単位の
+有限な構成に同じ議論を直接適用している。
+\end{proof}
+
+既存の五百五十二次元の局所代数的 diagram はこの補題の仮定を満たす。
+閉ファイバーの Cartier 関手は球面的であり、その cotwist は
+$(-)\otimes N_{S/X}[-2]$ である。
+従って固定因子の全 Poisson 基底上の局所族に、球面関手の構造を与えられる。
+これは代数的な coherent heart の閉埋め込みをまだ必要としない、
+有限圏の対についての追加の結論である。
+
+\subsection{双加群同型の有限方程式}
+
+\begin{proposition}[一つの bimodule 同型の有限符号化]
+\label{prop:finite-square-encoding}
+有限自由な directed 代数 $\Lambda_B,\Gamma_B$ と有限自由な bimodule $M_B$ を考える。
+その積と作用の構造定数を変数とし、対応する inverse twist kernel を $K_B$ とする。
+\[
+ K_B\otimes_{\Lambda_B}^{\mathbf L}K_B
+       \simeq D_B\Lambda_B[-3],\qquad
+ D_B\Lambda_B=\operatorname{Hom}_B(\Lambda_B,B)
+\]
+という一つの導来 bimodule 同型の存在は、有限個の追加変数と多項式方程式により
+符号化できる。指定された形式同型が存在すれば、これらの方程式は対応する形式解を持つ。
+\end{proposition}
+\begin{proof}
+まずすべての核に、有限個の射影項からなるモデルを選ぶ。
+directed 代数の対角部分を $E=\bigoplus B e_i$、狭義上三角部分を $J$ とすれば、
+正規化相対 bar complex は $J^{\otimes_E n}=0$ となる次数で終わる。
+各 corner が $B$ 自由なので、その各項は有限生成射影加群の固定した直和である。
+同じことが $\Lambda_B\otimes_B\Lambda_B^{\mathrm{op}}$ および
+$\Lambda_B\otimes_B\Gamma_B^{\mathrm{op}}$ に成立する。
+これらも二つの頂点順序の積を全順序へ細分することで directed となる。
+
+左随伴 kernel は、$M_B$ の右 $\Gamma_B$ 加群としての有限相対 bar 分解を双対化して作る。
+その双対基底を使う coevaluation と augmentation が単位
+$\Lambda_B\to M_B\otimes_{\Gamma_B}^{\mathbf L}L_B$ を表す。
+cone を取ると $K_B$ の有界な $B$ 自由モデルを得る。
+さらに相対 bar を使って $K_B^{\otimes^{\mathbf L}2}$ と
+$D_B\Lambda_B[-3]$ の有界射影 $\Lambda_B^e$ モデル $P_B,Q_B$ を得る。
+これらの項の型は有限で固定でき、その微分・作用は元の構造定数の多項式である。
+
+有界射影 complex 間の導来同型は chain homotopy equivalence で表せる。
+従って有限個の行列
+\[
+ \phi:P_B\to Q_B,\qquad \psi:Q_B\to P_B,\qquad
+ h:P_B\to P_B[-1],\qquad k:Q_B\to Q_B[-1]
+\]
+を変数として、chain map 条件と
+\[
+ \psi\phi-\operatorname{Id}=d_Ph+hd_P,\qquad
+ \phi\psi-\operatorname{Id}=d_Qk+kd_Q
+\]
+を課せばよい。行列の成分は適切な $\Lambda_B^e$ の corner に取るので、
+bimodule 線形性も有限に表される。
+これらは有限個の多項式方程式であり、形式同型からその形式解が得られる。
+\end{proof}
+
+この命題が符号化するのは、指定した一つの自然な平方同型である。
+cyclic trace、Calabi--Yau 構造、別途指定した無限個の higher coherence を
+同時に代数化するという主張は含まない。
+必要な関手の合成は bimodule の導来 tensor 積として既に定義されているため、
+平方同型と以下の helix の構成にその追加データは要らない。
+
+\subsection{有限代数だけを用いた平方同型の存在}
+
+以下は DQ の canonical 双加群と Serre kernel の比較を使わずに、
+必要な形式的平方同型を直接証明する方法である。
+$R=\kk[[t_1,\ldots,t_8]]$、$\mathfrak m=(t_1,\ldots,t_8)$ とし、
+$\widehat\Lambda$ を既存の形式的な有限 ambient 代数とする。
+その一次 Hochschild 類は、固定因子の普遍鉛筆テンソル
+$\Pi_1=\sum_i t_i\pi_i$ に対応する。
+ここでは、一般の $\pi\in\langle\pi_1,\ldots,\pi_8\rangle$ の
+$H^0(X,T_X)$ 内の centralizer が零である補題\ref{lem:generic-pencil-centralizer}を用いる。
+
+\begin{lemma}[形式自己同型は内部的である]
+\label{lem:finite-universal-inner-rigidity}
+$\widehat\Lambda$ の $R$ 線形代数自己同型 $\sigma$ が
+$\sigma\equiv\operatorname{Id}\pmod{\mathfrak m}$ を満たすなら、
+ある $g\in1+\mathfrak m\widehat\Lambda$ について $\sigma=\operatorname{Ad}(g)$ となる。
+\end{lemma}
+\begin{proof}
+$\log\sigma$ は収束する $R$ 線形作用素であり、導分である。
+最後の点を確認するには、各有限 Artin 商上で
+$\exp(z\log\sigma)$ を $z$ に関する多項式として見る。
+全ての非負整数 $z$ でこれは $\sigma^z$ となり乗法的なので、
+乗法性は多項式恒等式として成立する。
+$z=0$ で微分すると導分性を得る。逆極限によって完備環上でも成立する。
+
+$\log\sigma$ の最初の非零項の次数を $n$、その項を $D_n$ とする。
+古典積を $\mu_0$、一次項を $\mu_1$ とすると、導分条件の次数 $n$ と $n+1$ は
+\[
+ [\mu_0,D_n]=0,\qquad
+ [\mu_1,D_n]+[\mu_0,D_{n+1}]=0
+\]
+である。従って $D_n$ は古典代数の導分であり、
+\[
+ \bigl[[\mu_1],[D_n]\bigr]=0
+ \quad\text{in }HH^2(\Lambda)\otimes\operatorname{Sym}^{n+1}(\mathfrak m/\mathfrak m^2).
+\]
+Hochschild と幾何の Gerstenhaber 括弧を保つ比較により、$[D_n]$ は
+\[
+ Z_n\in H^0(X,T_X)\otimes\operatorname{Sym}^{n}(\mathfrak m/\mathfrak m^2),
+ \qquad[\Pi_1,Z_n]=0
+\]
+に対応する。係数を八次元空間の一般点で評価し、centralizer が零であることを使えば
+$Z_n=0$ となる。したがって $D_n$ は内部導分である。
+
+$D_n=\operatorname{ad}(a_n)$ を満たす斉次係数 $a_n$ を取り、
+$\mathfrak m^n\widehat\Lambda$ へ持ち上げる。
+$\operatorname{Ad}(\exp(-a_n))\circ\sigma$ は次数 $n$ の項を消す。
+これを帰納的に行うと、補正単元の積は $\mathfrak m$ 進位相で収束し、
+$\sigma$ を一つの内部自己同型として表す。
+\end{proof}
+
+\begin{proposition}[有限 kernel の半反標準平方]
+\label{prop:finite-half-anticanonical-square}
+普遍八変数鉛筆の形式的な有限対の inverse twist kernel を $\widehat K$ とする。
+このとき
+\[
+ \widehat K\otimes_{\widehat\Lambda}^{\mathbf L}\widehat K
+       \simeq D_R\widehat\Lambda[-3]
+\]
+が perfect bimodule の圏で成立する。
+\end{proposition}
+\begin{proof}
+球面性の保持により $\widehat K$ は可逆である。
+相対 smooth proper 性により $D_R\widehat\Lambda$ も可逆な Serre kernel である。
+\[
+ P=\widehat K^{-2}\otimes_{\widehat\Lambda}^{\mathbf L}
+                        D_R\widehat\Lambda[-3]
+\]
+と置く。これは $R$ 上 perfect で、古典還元は
+$\OO_X(2S)\otimes\omega_X\simeq\OO_X$ に対応する恒等 bimodule $\Lambda[0]$ である。
+従って局所環上の最小有限自由 complex の議論により、
+$P$ のコホモロジーは次数零に集中し、$H^0(P)$ は $R$ 上有限自由である。
+$P$ は通常の bimodule $H^0(P)$ と同一視できる。
+
+$1\in\Lambda$ を $u\in H^0(P)$ へ持ち上げると、
+$\widehat\Lambda\to H^0(P)$、$a\mapsto au$ は古典還元で同型になる。
+両辺は同じ階数の $R$ 自由加群なので、これは左 $\widehat\Lambda$ 加群の同型である。
+右作用を $ua=\sigma(a)u$ と書けば、$\sigma$ は
+$\operatorname{Id}$ を法 $\mathfrak m$ とする代数自己同型である。
+補題\ref{lem:finite-universal-inner-rigidity} により $\sigma=\operatorname{Ad}(g)$。
+生成元を $g^{-1}u$ に変えると右作用も通常の積になり、$P\simeq\widehat\Lambda$ を得る。
+両辺に $\widehat K^2$ を tensor すれば結論が従う。
+\end{proof}
+
+\subsection{明示的曲面族を固定した代数化}
+
+\begin{corollary}[半反標準な球面対の局所代数化]
+\label{cor:half-anticanonical-spherical-pair}
+八変数鉛筆の既存の形式的な有限対を用いる。
+このとき $(\AA^8,0)$ の pointed \'etale neighborhood の局所環上で、
+曲面代数を明示族\eqref{eq:gamma-eight-relations}に固定した、
+有限自由な ambient 代数と mixed bimodule を構成できる。
+誘導される関手は球面的であり、inverse twist は
+\[
+ K^2\simeq\mathbb S_\Lambda[-3]
+\]
+を満たす。一次類は対応する Poisson 対の一次類である。
+\end{corollary}
+\begin{proof}
+まず既存の形式 Cartier 対から有限図式を取る。
+その曲面代数を補題\ref{lem:gamma-rational-gauge}で八変数表示へ移す。
+得られる八係数の、元の八つの Poisson パラメータに関する接写像は同型である。
+従って形式座標の逆写像定理によって、係数環を改めれば曲面代数を
+表示式\eqref{eq:gamma-eight-relations}と同一にできる。
+
+命題\ref{prop:finite-half-anticanonical-square}から
+$K^2\simeq D\widehat\Lambda[-3]$ を得る。
+命題\ref{prop:finite-square-encoding}の有限方程式を、
+積・mixed bimodule・単位についての既存の有限方程式へ追加する。
+曲面側の構造定数は既に八変数の多項式なので、それを固定した式を課す。
+この有限系に Artin 近似を適用し、所定の有限 jet を保って
+八次元アフィン空間の henselization、従ってある pointed \'etale neighborhood へ降下する。
+球面性は補題\ref{lem:spherical-local-persistence}から従い、
+平方同型は追加した chain maps と homotopies によって保証される。
+\end{proof}
+
+\begin{corollary}[三段移動の回復]\label{cor:three-step-from-spherical}
+前の系の ambient 代数に対し、第二型の六対象の helix は
+標準 twist $T=K^{-1}$ による三段移動で表示できる。
+特に
+\[
+ L_{i+3}=T(L_i),\qquad T^2\simeq\mathbb S_\Lambda^{-1}[3]
+\]
+と整合する同型を選べる。
+\end{corollary}
+\begin{proof}
+$i=0,1,2$ に対して $\operatorname{RHom}(T(L_i),L_{i+3})$ は基底上 perfect であり、
+閉ファイバーでは $\kk[0]$ に一致する。
+従って元の complex は $B[0]$ である。
+特殊ファイバーの同型を持ち上げ、その cone に導来 Nakayama を適用すれば
+$T(L_i)\simeq L_{i+3}$ を得る。
+この三つの同型と $T^2\simeq\mathbb S_\Lambda^{-1}[3]$ を用いて両側無限列を定める。
+既存の六周期の helix と一致するので、acyclic 性と AS 四次元性を保つ。
+\end{proof}
+

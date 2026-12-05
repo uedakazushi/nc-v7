@@ -1,6 +1,6 @@
 # 再現方法と検証範囲
 
-2026-12-06 / v0.4
+2026-12-06 / v0.5
 
 ## 数学的な範囲
 
@@ -23,9 +23,10 @@
 | `poisson_surfaces.py` | 固定滑らかな半反標準Sに接する11変数、8個のJacobi式、非零v上の3次元核束、ε=bmの非零性・平方零・annihilator、S_p障害 | 成分の既約性・被覆・nilradicalの全体像・Poisson半反標準加群条件は本文の証明と併せる |
 | `surface_pair.py` | 曲面5項列の23次元代数、全反標準twistの消滅に使うアフィン不等式、406次元混合Hom、552次元三角代数、次数7 Hilbert多項式 | 有限個のtwistだけを試さず、全mの不等式を確認。形式性・貼合せ・Artin代数化・AS定理は本文で証明 |
 | `normal_divisor.py` | 正規性の飽和整数格子と6トーラス、有効q、半古典像の階数1、canonical characterの平方、全次数Hilbert恒等式、5量子平面chart、8生成元42関係のGröbner証明書、108次元窓 | Čechによる有限ホモロジー次元、Serre双対性、qgr閉埋め込みは本文で証明。108次元の制限窓をtiltingとは主張しない |
-
 | `gamma_miniversal.py` | 全28道、23標準道、114結合積、Hochschild微分の階数36・16、8方向の独立性、有理gauge正規化、点加群 | miniversal性・全ファイバーの大域次元・mutationの証明は本文と併せる |
 | `elliptic_determinant.py` | 行列式の8係数、原点Jacobian、古典adjugate、一次括弧の符号、次数4のEuler標数 | moduliのスキーム同定、Pic0と切断代数による再構成は本文の証明 |
+| `half_anticanonical.py` | 鉛筆の判別式−16384、放物作用rank12、canonical差の行列 | 自己同型剛性・Spencer貼合せ・平方同型・Artin代数化は本文で証明 |
+| `sklyanin_trait.py` | Sklyanin条件、中央式とpoint curveのscaled変換、étale点、特殊pencil判別式、Hilbert級数と9/31/50 | 中央性・regularityは原典を入力。全次数飽和・平坦性・sigmaの無限位数は本文の証明 |
 
 階数を与える具体的な小行列・標本はコードに保持している。全パラメータについての主張を、有限個の数値代入だけから推論していない。形式証明器による検証および外部査読は行っていない。
 
@@ -54,13 +55,13 @@ latexmk
 
 ## 今回の検証状態
 
-2026-12-06。既存13本のコードと64頁原稿はv0.3で実行・組版済み。明示Γと楕円行列式の2本を追加実行し、全assertionの成功と終了コード0を確認した。計15本を入口に登録している。追加した原稿はLuaLaTeX・BibTeX・latexmkで72頁に組版できた。最終の全体再検査と代表頁の表示確認は、曲面爆発との比較を統合してから行う。
+2026-12-06。16本を`verify_all.py`から通し実行し全assertionと終了コード0を確認した。追加の`sklyanin_trait.py`も単独で成功し、入口を計17本に更新した。曲面認識・formal canonical・有限球面対・中央飽和を統合した本文をLuaLaTeX・BibTeX・latexmkで95頁に組版した。その後の直接Serre証明・現在の到達点の統合を反映した最終組版と代表頁の確認を進めている。
 
-明示Γの関係・gauge正規化・最小性は本文に証明を収め、楕円節のmoduli、次数、切断積、Pic0表示は別担当でも照合した。形式証明器または外部査読による確認ではない。
+明示Γのgauge最小性、楕円moduli、反標準収縮のboundedness、normal translation、局所Noether補題、中央pencil飽和、explicit trait、曲線からのSerre双対性は別担当でも点検した。コードによる有限証明書、本文の数学的証明、形式証明器および外部査読は区別する。
 
 ## 数学的に未実施の検証
 
-全 AS モジュライの分類、一般 noetherian/coherence、全成分交叉の primary decomposition、形式証明器、および新規性の包括的な確認は未実施。一般局所族の存在を、単一の大域 Zariski 開集合上の全ファイバーへの一様な延長と読み替えない。一般の対の代数化後のcoherent閉埋め込み、一般8次元枝の量子的半反標準同型、選んだ形式層全体の代数化は未証明。正規二項式族で証明したqgrのホモロジー次元を、独立したdg smoothnessの証明と読み替えない。
+全ASモジュライの分類、全成分交叉のprimary decomposition、形式証明器、包括的な新規性確認は未実施。全11局所枝のNoether/coherence、8枝の形式半反標準平方と有限Serre平方根は本文で証明済み。一般局所族を単一のglobal Zariski開集合へ一様に延長したとはしない。一般の形式層全体の代数化、明示Sklyanin環と有限球面対のambientの同定、ambientの各体ファイバーのhomdim3・canonical双加群の比較は残る。トーリック正規二項式族ではこれらのqgr性質を直接証明している。
 
 ## 保存時の確認事項
 

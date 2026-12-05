@@ -1,6 +1,6 @@
 # V7 の代数的量子化
 
-2026-12-06 / v0.3
+2026-12-06 / v0.5
 
 正本の証明は `papers/sections/quantization.tex`。固定生成列、最小箙、AS の定義と解消は `papers/sections/as-algebra.tex`（統合時の節名 `sec:as-algebra`）を参照する。このノートは仮定・文献の適用範囲と、明示族に関する追加情報を記す。
 
@@ -13,7 +13,7 @@
 - **原稿内で証明済み：形式 hull。** V7 の polyvector は全て高次コホモロジーが消える。大域形式性と tilting Morita 同値により、有限窓の結合代数変形関手の miniversal hull は、36変数・31個の Jacobi 二次式の原点での完備化である。被約形式基底は11枝を持つ。これは同型類の変形関手と hull の主張であり、通常の変形亜群を内部自己同型を捨てた群作用亜群と同一視しない。
 - **原稿内で証明済み：全 Poisson テンソルの局所代数的存在。** 任意の π は、滑らかな点付き代数曲線の局所 DVR 上の有限自由 directed algebra の一次類となる。完成された形式積をそのまま代数化する主張ではない。Artin 近似は任意に指定した有限ジェットを保存する。
 - **原稿内で証明済み：全 helix の同時保持。** 有限窓の六冪等元と自由 corner を保つ任意の局所環上の変形は相対的に smooth/proper。相対 Serre の反復の Hom は各々 perfect で、閉ファイバーでの集中性から局所 Nakayama により全て次数0の有限自由加群になる。無限個の開集合の共通部分を Zariski 開とする議論は用いない。
-- **原稿内で証明済み：AS4 の存在。** 標準 Serre 延長の一般ファイバーは、重み付き生成子を許す連結 Z 代数として AS 正則、次元4、指数6であり、古典 Hilbert 関数を保つ。noetherian 性と graded coherence は含めない。各 simple 対の相対 Ext は添字区間内の有限 bar 複体で計算でき、第二型の次数純粋性により全 Betti 形も保持される。
+- **原稿内で証明済み：AS4 の存在。** 標準 Serre 延長の一般ファイバーは、重み付き生成子を許す連結 Z 代数として AS 正則、次元4、指数6であり、古典 Hilbert 関数を保つ。左右局所Noether性とgraded coherenceは `noetherian-central-extension.tex` の局所graded補題から従う。各 simple 対の相対 Ext は添字区間内の有限 bar 複体で計算でき、第二型の次数純粋性により全 Betti 形も保持される。
 - **原稿内で証明済み＋明示式を厳密計算済み：S_p 全体の大域 Ore AS 族。** div Q=0 の15次元アフィン空間全体上で `[w,xi]=eQi` を課す一つの PBW 族を構成した。全ての点の剰余体ファイバーが AS4・指数6であり、古典第二型の全 Hilbert 関数と Betti 形を保つ。局所基底だけの主張ではない。原点から tQ に沿う一次類は π=Q∧R に一致する。
 - **原稿内で証明済み：明示 Cox Z 代数自体の AS 性。** 局所基底上で古典第二型の有限射影分解を syzygy の斉次生成元ごとに持ち上げる。degreewise Nakayama により各射の全射性と最終核の消滅を示し、正次数の微分と双対複体により全残留体ファイバーで AS4 と Betti 形を得る。標準 Serre 延長との同型は使わない。
 - **明示構成＋厳密計算済み：L1111^tr の一般元。** 五変数 skew Cox 環の対角型括弧を商トーラスへ降ろす。10パラメータから3パラメータへの写像は全射で、Aut(V7) による移動でこの成分の一般元を得る。
@@ -111,15 +111,12 @@ Picard 次数から直接作る三周期 PBW Z 代数 B と、その六頂点窓
 
 この計算は Artin 近似・形式性・相対 Serre・AS 定理の形式証明ではない。それらの証明と原典の適用条件は原稿にある。
 
-優先する次の課題は、R22,p の楕円型で実際の代数的な曲面包含を小さい関係式で表示することと、一般8次元枝の量子的半反標準関係である。全11成分の他の有限窓表示、Cox からの無限代数と標準 Serre 延長の比較、一般ファイバーの graded coherence/noetherian 性、半普遍 slice の簡約も残る。形式枝11という結論から、標識を外した大域 NC モジュライ全体の成分数を直ちに結論しない。原稿の一般存在論と直接 Cox AS 補題は、別担当による条件・左右・局所性の照合を受けた。これは外部査読または形式証明器の検証ではない。
+## 7. 局所Noether性と中央拡大
 
+`noetherian-central-extension.tex` に、Noether局所R上の次数付き代数Aについて、各A_dが有限flatかつA_kが左右NoetherならAも左右Noetherとなる補題を証明した。gr_m A=gr_m R⊗A_kの有限生成イデアルを持ち上げ、固定内部次数の有限R加群にKrull交叉を使う。完備性は不要である。
 
-## 7. 全枝の代数的局所基底
+6周期helixのmatrix orbit C=⊕Hom(T,S_Λ^-n T[3n])の古典還元は、反標準section ring上の有限central moduleなのでNoether。各次数の有限自由性から、全Jacobi局所基底・11枝のCとZ-algebraが左右局所Noether/graded coherentとなる。無限冪等元の総和環を通常のunital Noether環と呼ぶものではなく、各representable moduleの条件である。単一のglobal Zariski openへの一様延長は主張しない。
 
-相対正規化 cochains の次元は C1=1521,C2=8268,C3=13698。Cox 単項式基底で古典積を固定し、全13698個の結合律を課す。δ:C1→C2 の像の次元は1504で、転置行列の pivot 座標を古典値に固定して線形補空間を選ぶ。`scripts/deformation_base.py` は有理数上のブロック行簡約と全結合律の生成を行う。切片の接空間次元36と11形式枝は変形理論から従い、数値的な既約分解で得たものではない。
+8枝ではK²=Serre[-3]、cotwist=Serre_Γ^-1、κK=Kκの一つのchain homotopyを有限Artin方程式へ加える。V=O(h+2s)の有限加群も加えると、B_n=Hom(V,T^nV)、D_n=Hom(Γe4,U^nΓe4)に対して中央exact sequence 0→B(-1)→B→D→0を得る。Vの古典6corner次元は(52,34,20,19,10,4)、計139。LV=Γe4を使い、曲面の構造層を頂点0と取り違えない。
 
-切片と Jacobi 錐の完備局所環は、同じ変形関手の hull の一意性によって非標準的に同型。入力は Michael Schlessinger, *Functors of Artin Rings*, Trans. AMS130(2)(1968),208–222, Proposition2.9。一次資料: https://math.uchicago.edu/~amathew/schlessingerdef.pdf 。
-
-Artin1969 Corollaries(2.5),(2.6)により、その形式同型の一次ジェットを保つ共通étale近傍 U を選べる。Jacobi各成分の斉次座標環は整域で、原点での完備化も最低次数の積の議論により整域。その極小素の U の局所環への延長も完備化が整域なので素であり、忠実平坦性により相異なる11個が全極小素を尽くす。従って U の局所環上の族は11の代数的既約成分を同時に実現する。
-
-この主張は局所環上で全剰余体ファイバーを扱う。U のある単一の有限型 Zariski 開集合へ全AS条件が一様に延長すると結論していない。S_p の15パラメータOre族は、スケーリングによる別の証明で大域化済みである。
+次はV-orbitと6対象のmatrix orbitをtailsで比較し、ordinary qgrとOUのdg quotientを同定する。各体ファイバーのsmoothnessと、明示Sklyanin環のcanonical twistが核心である。全ASモジュライの同型分類は残る。本文と計算の照合は外部査読や形式証明器による確認とは区別する。

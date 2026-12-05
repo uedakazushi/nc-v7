@@ -39,9 +39,9 @@
 \newcommand{\Lpair}{L_{1111}^{\mathrm{pair}}}
 \newcommand{\Lt}{L_{112}^{\mathrm{tr}}}
 \newcommand{\Lc}{L_{112}^{\mathrm{cone}}}
-\title{デル・ペッツォ三様体 $V_7$ の非可換変形\\Poisson 構造、very strong 例外列と AS 正則代数}
+\title{デル・ペッツォ三様体 $V_7$ の非可換変形\\Poisson 構造、例外列と半反標準曲面}
 \author{}
-\date{2026年12月6日\quad v0.2}
+\date{2026年12月6日\quad v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,6 +68,17 @@ Jacobi スキームとの共通 \'etale 近傍に移ると、十一の代数的�
 四次元 AS 正則 $\mathbb Z$ 代数の族を滑らかな代数曲線の局所環上に構成する。
 中心固定引き戻し成分には十五次元アフィン空間全体上の明示的な Ore AS 族を与え、
 三平面を通る対数成分にも PBW 表示を与える。
+さらに滑らかな半反標準因子 $S$ を固定すると、これを保つ Poisson スキームは
+十一変数・八双線形式で記述され、八次元と六次元の二成分および
+直線上に支えを持つ平方零の冪零構造を持つ。
+曲面上の全 Poisson 構造は八次元の二次曲面鉛筆族へ延長し、
+Poisson 加群としての半反標準条件は正確にこの滑らかな枝を選ぶ。
+因子を保つ形式量子化を構成し、五項の曲面例外列と混合双加群を用いて、
+三様体と曲面の対を五百五十二次元の有限代数へ符号化して代数化する。
+明示的な skew Cox 族ではさらに、正規二項式による商が
+ホモロジー次元二の非可換 del Pezzo 曲面となることを示す。
+この閉埋め込みは双対化双加群に関する半反標準関係を保ち、
+三様体の逆 Serre 関手の平方根を与える。
 本稿は証明と有限計算を収めた研究原稿であり、独立した外部査読および包括的な優先権調査は未了である。
 \end{abstract}
 \tableofcontents
@@ -79,10 +90,13 @@ Jacobi スキームとの共通 \'etale 近傍に移ると、十一の代数的�
 \input{sections/closed-rational}
 \input{sections/components}
 \input{sections/center-scheme}
+\input{sections/poisson-surfaces}
 \input{sections/exceptional-collections}
 \input{sections/as-algebra}
 \input{sections/quantization}
 \input{sections/algebraic-base}
+\input{sections/surface-quantization}
+\input{sections/normal-divisor}
 \section{分類の射程と次の問題}
 本稿は固定した可換三様体の Poisson スキームと、選んだ例外列を標識とする
 非可換変形の形式的・局所代数的構造を扱う。
@@ -91,11 +105,22 @@ Jacobi スキームとの共通 \'etale 近傍に移ると、十一の代数的�
 十一という数は Poisson 空間と可換点における miniversal hull の被約成分数であり、
 任意の AS 正則代数を含む大域モジュライ全体の成分数を主張するものではない。
 
-残る主要課題は、各枝に沿う小さい関係式表示を揃え、一般ファイバーの
-noetherian 性・coherence と非可換射影三様体としての幾何を確立することである。
+次の中心課題は、楕円反標準曲線を持つ次数七の曲面を、
+代数的な非可換 $V_7$ の半反標準因子として明示することである。
+固定した曲面の全八 Poisson 方向が二次曲面鉛筆へ延長し、
+Poisson 加群の半反標準条件がこの枝を選ぶことは、その出発点を限定する。
+形式的な Cartier 対と有限圏の対の代数化は成立したが、
+一般の代数化後の coherent heart における閉埋め込みは未解決である。
+正規二項式族では閉埋め込み・ホモロジー次元・半反標準双加群同型まで成立するが、
+その幾何学的 Poisson 像は一次元であり、一般の楕円型を尽くさない。
+
+他の枝に沿う小さい関係式表示、一般ファイバーの noetherian 性・coherence、
+各族の同型類と三様体としての幾何も課題として残る。
 中心固定成分の横断長さ四の構造は hull に保持されるため、
 枝の被約パラメータだけでなく交叉や非被約方向も扱う必要がある。
 古典第二型にある三周期性の変形は、逆 Serre 関手の平方根を変形する追加の問題として分ける。
+明示族で得た平方根には正規化自己同型が含まれ、
+一般六周期族における捩りなしの三移動と同一視しない。
 
 \bibliographystyle{alpha}
 \bibliography{references}

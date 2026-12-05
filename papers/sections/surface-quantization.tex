@@ -1,0 +1,468 @@
+% !TeX root = ../nc-v7.tex
+\section{滑らかな半反標準因子を保つ量子化}
+\label{sec:dp7-pair}
+
+本節では $X=\operatorname{Bl}_p\PP^3$ と、滑らかな
+$S\in|h+f|$ を固定する。包含を $i:S\hookrightarrow X$ と書く。
+$S$ は $p$ を通る滑らかな二次曲面 $Q\simeq\PP^1\times\PP^1$ の
+一点爆発である。二つの ruling の引き戻しを $a,b$、例外曲線を $e$ と置くと
+\[
+ h|_S=a+b,\qquad f|_S=a+b-e,\qquad
+ k:=-K_S=2a+2b-e,\qquad k^2=7.
+\]
+実際、二次曲面が $p$ 以外で特異ならその狭義変換も特異であり、
+$p$ で重複度二なら $|2H-E|$ の対応する因子は例外因子を含む。
+従って $S$ の滑らかさからこの記述が従う。
+
+以下で「対を量子化する」という語には二つの異なる到達点がある。
+形式的には、因子のイデアルを含む層の商写像を保ち、
+coherent module の圏の閉埋め込みまで得る。
+代数的には、有限の tilting 代数とその間の bimodule を同時に代数化し、
+smooth proper な dg 圏の対と関手を得る。
+後者から元の coherent heart の閉埋め込みを自動的に復元することは主張しない。
+
+\subsection{対数形式性による因子の保存}
+
+\begin{proposition}[形式 Cartier 対の量子化]
+\label{prop:formal-cartier-pair}
+$\pi\in H^0(X,\wedge^2T_X)$ を Poisson テンソルとし、
+$\{\mathcal I_S,\OO_X\}_\pi\subset\mathcal I_S$ を仮定する。
+このとき $\kk[[t]]$ 上の、局所的に $\OO_X[[t]]$ と同型な平坦な
+層としての形式量子化 $\widehat{\mathcal O}_X$ と二側イデアル
+$\widehat{\mathcal I}_S$ が存在し、次を満たす。
+\begin{enumerate}
+\item $\widehat{\mathcal I}_S$ は局所的に $\mathcal I_S[[t]]$ であり、
+商 $\widehat{\mathcal O}_S=
+\widehat{\mathcal O}_X/\widehat{\mathcal I}_S$ は
+$(S,\pi|_S)$ の平坦な形式量子化である。
+\item $\widehat{\mathcal I}_S$ は左右で局所自由階数一の可逆 bimodule である。
+局所的に正則な normal element で生成されるため、形式的な Cartier 因子を定める。
+\item 制限忘却は、形式的な coherent module の圏について
+\[
+ \operatorname{Coh}(\widehat{\mathcal O}_S)
+ \longrightarrow\operatorname{Coh}(\widehat{\mathcal O}_X)
+\]
+という完全忠実な完全関手であり、像は
+$\widehat{\mathcal I}_S$ によって消される加群である。
+\end{enumerate}
+より一般に、残留体 $\kk$ の任意の完備 Noether 局所 $\kk$ 代数
+$(C,\mathfrak m)$ と
+\[
+ \Pi\in H^0(X,\wedge^2\mathcal L)\widehat\otimes\mathfrak m,
+ \qquad[\Pi,\Pi]=0,
+ \qquad\mathcal L=T_X(-\log S)
+\]
+に対して、同じ構成を $C$ 上で行える。
+この場合は局所的な加群を $\mathfrak m$ 進完成 tensor product で解釈する。
+基底の正則性および被約性は仮定しない。
+\end{proposition}
+
+\begin{proof}
+$\mathcal L=T_X(-\log S)$ と置く。
+局所座標 $(z,x,y)$ で $S=(z=0)$ とすれば
+$\mathcal L$ は $z\partial_z,\partial_x,\partial_y$ によって生成される。
+Poisson イデアル条件は、$\pi$ の $\partial_z\wedge\partial_x$ と
+$\partial_z\wedge\partial_y$ の係数が $z$ で割れることと同値である。
+従って $\pi$ は $H^0(X,\wedge^2\mathcal L)$ の元である。
+anchor による外積の写像は単射なので、その Lie algebroid の Schouten 括弧でも
+$[\pi,\pi]=0$ が成り立つ。
+
+局所自由 Lie algebroid に対する形式性は
+Calaque--Halbout\cite[Theorem 3.3]{CH2011} に記されている。
+その量子化への帰結として
+Calaque--Halbout\cite[Theorem 3.5]{CH2011} は弱い形式量子化を与える。
+同論文\cite[Proposition 3.15]{CH2011} は
+\[
+ \check H^2(X,\OO_X^{\mathcal L})
+ \longrightarrow\check H^2(X,\OO_X)
+\]
+が全射なら、これを層としての形式量子化にできることを示す。
+$H^2(X,\OO_X)=0$ なので、この仮定は満たされる。
+同論文の actual quantization は形式冪級数を用いる実際の層を意味し、
+パラメータについて代数的な族という意味ではない。
+
+イデアル保存は、この適用から直接確認できる。
+包絡代数 $U(\mathcal L)$ の全ての作用素は $\mathcal I_S$ とその冪を保存する。
+従って $\mathcal L$-polydifferential operator による積では、
+いずれかの入力が $\mathcal I_S[[t]]$ に入れば出力もそこに入る。
+量子化の遷移作用素も $U(\mathcal L)$ から得られ、同じイデアルを保存する。
+弱い descent を厳密化する際の作用素および局所可逆元による内部変換も、
+既に二側となっているイデアルを保存する。
+従って局所イデアルが貼り合い、商の一次括弧は $\pi|_S$ となる。
+
+局所方程式 $z$ を上の形式代数の元とみなす。
+左右の積による写像
+\[
+ \widehat{\mathcal O}_X\longrightarrow\widehat{\mathcal I}_S,
+ \qquad u\longmapsto u\star z,\quad
+ \qquad u\longmapsto z\star u
+\]
+は、$t=0$ で $\OO_X\simeq\mathcal I_S$ という同型に還元される。
+係数を次数ごとに解けば、両者とも完備な $\kk[[t]]$ 加群の同型である。
+特に $z$ は左右の非零因子であり、任意の $u$ に対し
+$z\star u=\sigma(u)\star z$ を満たす唯一の $\sigma(u)$ がある。
+左右の同型と結合律から、$\sigma$ は代数の自己同型である。
+したがって局所イデアルは可逆な rank-one bimodule であり、この性質は貼り合う。
+
+局所形式代数は、その $t$ 進随伴次数環が
+$\OO_X(U)[t]$ である完全フィルター代数である。
+この次数環の Noether 性と、生成元を次数ごとに持ち上げる通常の議論により、
+元の形式代数も左右 Noether である。商にも同じことが成り立つ。
+よって商写像に沿う制限忘却は coherent module に制限でき、
+完全性・完全忠実性・像の記述は一般の環の商と同じである。
+一般の完備局所基底の場合も、$C/\mathfrak m^{n+1}\to C/\mathfrak m^n$ の
+平方零核 $\mathfrak m^n/\mathfrak m^{n+1}$ を係数として同じ帰納法を用いる。
+この核は有限次元 $\kk$ ベクトル空間であり、descent を厳密化する障害群は
+$H^2(X,\OO_X)\otimes(\mathfrak m^n/\mathfrak m^{n+1})=0$ である。
+形式性の固定した比較に universal Maurer--Cartan 元を入れた後にこの補正を行えば、
+全ての有限次数で互換的な構成を得る。
+局所 Cartier 性と Noether 性の議論も同じフィルターに置き換わる。
+\end{proof}
+
+\begin{remark}[半反標準性について]
+この命題は古典的に $2S=-K_X$ を満たす因子を量子化する。
+$\widehat{\mathcal I}_S^{\otimes2}$ と量子化後の dualizing bimodule の同型までは
+主張しない。左右の加群として同じ直線束の変形でも、右作用は自己同型によって
+捩れる可能性がある。逆 Serre の平方根、三周期性、量子的な半反標準同型を
+保つことは追加条件である。
+\end{remark}
+
+\subsection{曲面側の五項 very strong collection}
+
+\begin{proposition}\label{prop:dp7-five-collection}
+$S$ 上の直線束列
+\[
+ \mathcal G=(G_0,\ldots,G_4)
+   =(\OO,\OO(a),\OO(b),\OO(a+b-e),\OO(a+b))
+\]
+は full very strong exceptional collection である。
+$G=\bigoplus_jG_j$ とし、前向き積の規約で
+$\Gamma=\operatorname{End}_S(G)^{\mathrm{op}}$ と置くと、
+その corner 次元行列は
+\[
+ \begin{pmatrix}
+ 1&2&2&3&4\\
+ 0&1&0&1&2\\
+ 0&0&1&1&2\\
+ 0&0&0&1&1\\
+ 0&0&0&0&1
+ \end{pmatrix},\qquad\dim\Gamma=23.
+\]
+\end{proposition}
+
+\begin{proof}
+$q:S\to Q=\PP^1\times\PP^1$ を爆発とする。
+前向き差 $G_j-G_i$ $(i<j)$ は順に
+\[
+ a,\ b,\ a+b-e,\ a+b,\ b-a,\ b-e,\ b,\ a-e,\ a,\ e
+\]
+である。$Q$ 上の K\"unneth 計算と点での評価写像から、
+これらの高次コホモロジーは零であり、切断数は表の値となる。
+反対の差については、$-a,-b,-a-b,a-b$ の引き戻しが acyclic であること、
+\[
+ 0\to\OO(D)\to\OO(D+e)\to\OO_e(-1)\to0
+ \qquad(D\cdot e=0)
+\]
+および $0\to\OO(-e)\to\OO\to\OO_e\to0$ から全コホモロジー消滅を得る。
+従って strong exceptional である。
+
+充満性には Orlov の爆発公式\cite[Theorem 4.3]{Orlov1993} を用いる。
+通常の分解
+\[
+ D^b(S)=\langle\OO_e(-1),q^*D^b(Q)\rangle
+\]
+を Serre 関手で回転すれば
+\[
+ D^b(S)=\langle q^*D^b(Q),\OO_e\rangle
+\]
+を得る。ここでは $K_S|_e=\OO_e(-1)$ を用いた。
+$\mathcal G$ の生成する圏は、$Q$ の標準的な四項 full collection の引き戻し
+$\OO,\OO(a),\OO(b),\OO(a+b)$ を含む。
+また
+\[
+ 0\to\OO(a+b-e)\to\OO(a+b)\to\OO_e\to0
+\]
+から $\OO_e$ も含むので、充満である。
+
+very strong 性を全ての反標準 twist について確認する。
+$G_j=\OO(A_ja+B_jb-r_je)$ と書くと
+\[
+ (A_j,B_j,r_j)=(0,0,0),(1,0,0),(0,1,0),(1,1,1),(1,1,0).
+\]
+$m\ge1$ に対して $G_j-G_i+mk=Aa+Bb-re$ とすると
+\[
+ A=2m+A_j-A_i,\quad B=2m+B_j-B_i,\quad r=m+r_j-r_i.
+\]
+常に $A,B,r\ge0$ であり、$A,B\ge r-1$ である。
+例えば $r=m+1$ の場合は $j=3$ なので $A,B\ge2m$ となり、
+他の場合は $A,B\ge2m-1\ge r-1$ である。
+$q_*\OO(Aa+Bb-re)=\mathcal I_p^r(A,B)$ で高次順像は零である。
+点 $p$ を局所座標の原点に取ると、$A,B\ge r-1$ により
+全次数 $<r$ の全ての単項式を大域切断から与えられる。
+従って $r$ 次近傍への評価写像は全射であり、
+$H^{>0}(Q,\mathcal I_p^r(A,B))=0$ である。
+$m=0$ は既に strong 性と例外性で確認したので、全 very strong 条件が従う。
+\end{proof}
+
+\subsection{四百六次元の bimodule による有限符号化}
+
+型 II の $T=\bigoplus_{i=0}^5L_i$ を ambient 側に用いる。
+$T|_S$ は tilting bundle ではないことに注意する。
+実際 $L_3|_S=\OO_S(k)$ なので
+\[
+ \operatorname{Ext}^2_S(L_3|_S,L_0|_S)
+   =H^2(S,\OO_S(-k))\simeq\kk.
+\]
+従って ambient の有限窓を単に制限するだけでは、通常の曲面側 tilting 代数は得られない。
+
+$U_j=G_j\otimes\OO_S(2k)$ とし、$U=\bigoplus_jU_j$ と置く。
+共通 twist なので $\operatorname{End}(U)^{\mathrm{op}}=\Gamma$ である。
+\[
+ M=\operatorname{Hom}_X(T,i_*U)
+\]
+は前向き規約では $\Lambda$--$\Gamma$ bimodule である。
+左作用は前合成、右作用は後合成で与える。
+
+\begin{lemma}\label{lem:dp7-pair-matrix}
+全ての $i,j$ について
+$H^{>0}(S,U_j-L_i|_S)=0$ であり、その切断数の行列は
+\[
+ \bigl(\dim e_iMf_j\bigr)_{i,j}
+ =\begin{pmatrix}
+ 22&27&27&30&33\\
+ 15&19&19&22&24\\
+ 9&12&12&15&16\\
+ 8&11&11&13&15\\
+ 4&6&6&8&9\\
+ 1&2&2&4&4
+ \end{pmatrix}.
+\]
+特に $\dim M=406$ であり、三角代数
+\[
+ \Delta=\begin{pmatrix}\Lambda&M\\0&\Gamma\end{pmatrix}
+\]
+は十一頂点の directed algebra で、$\dim\Delta=552$ である。
+\end{lemma}
+
+\begin{proof}
+$L_i|_S$ の除子は
+\[
+ 0,\ h-e,\ 2h-2e,\ 2h-e,\ 3h-2e,\ 4h-3e,
+ \qquad h=a+b
+\]
+である。$U_j-L_i|_S=Aa+Bb-re$ と書けば、
+$r\ge0$ の場合は $A,B\ge0$ および $A,B\ge r-1$ が成り立つ。
+前の証明と同じ jet 評価により高次消滅と
+\[
+ h^0(\OO(Aa+Bb-re))=(A+1)(B+1)-\frac{r(r+1)}2
+\]
+を得る。残る場合は $r=-1$ であり、$\OO_e(-1)$ を商とする上の完全列により
+$r=0$ の場合と同じコホモロジーとなる。
+三十個の差へこの式を代入すれば行列を得る。
+\end{proof}
+
+\subsection{代数的な smooth proper 圏の対}
+
+\begin{theorem}[有限 diagram の局所代数化]
+\label{thm:dp7-algebraic-pair}
+命題\ref{prop:formal-cartier-pair}の Poisson 対 $(X,S,\pi)$ に対して、
+滑らかな点付き代数曲線の局所環 $R$ と、有限自由な結合代数
+$\Lambda_R,\Gamma_R$ および有限自由な
+$\Lambda_R$--$\Gamma_R$ bimodule $M_R$ が存在し、次を満たす。
+\begin{enumerate}
+\item 特殊ファイバーは $(\Lambda,\Gamma,M)$ であり、
+一次変形は上の形式 Cartier 対から誘導されるものと一致する。
+特に二つの代数の Hochschild 一次類は、それぞれ $\pi$ と $\pi|_S$ に対応する。
+\item $\operatorname{Perf}(\Lambda_R)$ と $\operatorname{Perf}(\Gamma_R)$ は
+$R$ 上 smooth proper で、$M_R$ は perfect bimodule である。
+\[
+ \mathcal F_R=M_R\otimes_{\Gamma_R}^{\mathbf L}-:
+ \operatorname{Perf}(\Gamma_R)\longrightarrow\operatorname{Perf}(\Lambda_R)
+\]
+の特殊ファイバーは、上の tilting 同値を通して $i_*$ に一致する。
+\item 逆 Serre による延長は ambient 側で六周期・次元四、
+曲面側で五周期・次元三の AS 正則 $\mathbb Z$ 代数を与える。
+各次数部分は有限自由であり、全剰余体ファイバーの Hilbert 関数は古典値と一致する。
+\item 曲面側の反標準方向の切断数は
+\[
+ \dim H^0(S,\OO_S(nk))=1+\frac72n(n+1)\qquad(n\ge0)
+\]
+と一致する。したがって、この意味で次数七の反標準数値データを保つ。
+\end{enumerate}
+選んだ形式 diagram の任意に指定した有限 jet を一致させることもできる。
+\end{theorem}
+
+\begin{proof}
+まず形式 Cartier 対を取る。各 $L_i$ と各 $U_j$ は対応する形式代数上の
+局所自由階数一加群へ持ち上がる。
+これを直接見るには、局所自明化の遷移を $t$ の次数ごとに持ち上げればよい。
+次の次数での cocycle 条件の障害は
+$H^2(X,\OO_X)$ または $H^2(S,\OO_S)$ に属し、いずれも零である。
+従って帰納的に遷移を補正できる。
+
+strong 性と補題\ref{lem:dp7-pair-matrix}の高次消滅から、
+これらの加群間の導来 Hom と
+ambient から曲面への混合導来 Hom は次数零に集中する。
+実際、各有限次数の持ち上げの核は古典的な Hom sheaf であり、
+その高次コホモロジー消滅から大域切断の持ち上げが全射になる。
+帰納法と逆極限によって、Hom 空間は古典値と同じ階数の有限自由
+$\kk[[t]]$ 加群となる。
+従って通常の結合代数と bimodule
+\[
+ \widehat\Lambda,\quad\widehat\Gamma,\quad\widehat M
+\]
+を得る。ここで曲面側は商層による加群であり、混合 Hom はその制限忘却を用いている。
+三角代数 $\widehat\Delta$ は、固定した十一頂点と全 corner 次元を持つ
+通常の五百五十二次元代数の形式変形である。
+これは $X$ 上の十一対象の全ての導来 Hom を取った代数ではなく、
+二つの tilting 代数を mixed bimodule によって貼り合わせた三角代数である。
+
+$\Delta$ の構造定数についての結合律・単位・corner の条件は有限個の
+多項式方程式である。Artin\cite[Theorem (1.10)]{ArtinApprox1969} により、
+この形式解を所定の有限 jet まで保つ、
+$\kk[t]_{(t)}$ の henselization 上の解が存在する。
+有限個の係数と等式はある pointed \'etale neighborhood に降下するので、
+その局所環 $R$ 上の三角代数 $\Delta_R$ を得る。
+二つの対角 block と非対角 block を取れば
+$\Lambda_R,\Gamma_R,M_R$ が得られる。
+
+各 directed algebra の正規化相対 bar resolution は有限長である。
+corner の有限自由性から、その各項は有限生成射影 bimodule なので、
+両端の圏は $R$ 上 smooth proper である。
+また $\Lambda_R\otimes_R\Gamma_R^{\mathrm{op}}$ も、
+積の順序を全順序で細分すれば directed algebra とみなせる。
+$M_R$ の $R$ 自由性と相対 bar resolution によって、$M_R$ は perfect である。
+従って表示した導来関手が定義され、特殊ファイバー上で射影生成元に作用を比較すれば
+古典的な $i_*$ に一致する。
+
+最後に、ambient 側には型 II の very strong 性、曲面側には
+命題\ref{prop:dp7-five-collection}を使う。
+相対 Serre の逆をそれぞれ $[3]$、$[2]$ だけずらして延長する。
+各 Hom 複体は $R$ 上 perfect であり、特殊ファイバーでは次数零に集中する。
+局所環上の最小有限自由複体の議論によって、元の Hom 複体も次数零の有限自由加群となる。
+これにより全剰余体で full acyclic helix を得る。
+Okawa--Ueda\cite[equations (23)--(25)]{OU2020} の議論から、
+次元四・添字移動六および次元三・添字移動五の AS 条件が従う。
+反標準方向の Hilbert 関数は階数として保存される。
+曲面側の式は上の点の jet 計算で $(A,B,r)=(2n,2n,n)$ とするか、
+$k^2=7$ と Riemann--Roch によって得られる。
+\end{proof}
+
+\begin{remark}[代数化で保証していないこと]
+$i_*$ は古典的な coherent sheaf の圏では完全忠実であるが、
+導来圏上では一般に完全忠実ではない。
+例えば Cartier 法線方向による追加の Ext が現れる。
+従って上の関手について導来完全忠実性を要求してはいない。
+また Artin 近似で保持した有限 diagram は、
+coherent heart を復元する ample sequence、無限個の乗法、
+あるいは二側 Cartier ideal の層そのものを代数化したものではない。
+一般ファイバー上の abelian closed embedding や
+特定の noetherian な $\operatorname{qgr}$ による実現は、追加の証明を要する。
+\end{remark}
+
+\subsection{固定した因子の全 Poisson スキーム上の代数的局所族}
+
+$V_{\log}=H^0(X,\wedge^2T_X(-\log S))$ と置き、
+$\mathfrak P_S\subset V_{\log}$ を Jacobi 方程式で定まるスキームとする。
+ここでは被約化せず、冪零元を含む構造をそのまま用いる。
+その原点の局所環を $A=\OO_{\mathfrak P_S,0}$ と書く。
+
+\begin{theorem}[全固定因子基底の代数化]
+\label{thm:all-fixed-divisor-base}
+$(\mathfrak P_S,0)$ の pointed \'etale neighborhood $(W,w)$ と、
+$R=\OO_{W,w}$ 上の有限自由な三角代数
+\[
+ \Delta_R=\begin{pmatrix}\Lambda_R&M_R\\0&\Gamma_R\end{pmatrix}
+\]
+が存在する。その特殊ファイバーは上の五百五十二次元代数 $\Delta$ であり、
+定理\ref{thm:dp7-algebraic-pair}の圏・関手・AS 代数・Hilbert 関数についての
+結論は、$\Spec R$ の全剰余体ファイバーで成り立つ。
+一次変形類は、$\mathfrak P_S$ の普遍 Poisson 対の一次類と一致する。
+特に ambient 側の Kodaira--Spencer 写像は
+\[
+ T_wW\simeq T_0\mathfrak P_S=V_{\log}
+ \hookrightarrow H^0(X,\wedge^2T_X)
+ \xrightarrow{\kappa_T}HH^2(\Lambda)
+\]
+という単射である。
+この主張は $A$ の正則性や被約性を要しない。
+\end{theorem}
+\begin{proof}
+$V_{\log}$ の universal section を $\widehat A$ に制限すると、
+\[
+ \Pi_{\mathrm{univ}}
+ \in V_{\log}\widehat\otimes\mathfrak m_{\widehat A},
+ \qquad[\Pi_{\mathrm{univ}},\Pi_{\mathrm{univ}}]=0
+\]
+を得る。命題\ref{prop:formal-cartier-pair}の完備局所基底版を適用する。
+直線束の持ち上げについても、各段階の障害は
+$H^2(\OO_X)$ または $H^2(\OO_S)$ と平方零核との tensor product なので零である。
+strong 性と混合 Hom の高次消滅から、全ての corner は
+$\widehat A$ 上の有限自由加群になる。
+従って通常の五百五十二次元三角代数の形式積を得る。
+
+$A$ は有限型 $\kk$ スキームの局所環であるから、その henselization に
+Artin\cite[Theorem (1.10)]{ArtinApprox1969} を適用できる。
+構造定数の有限個の方程式の形式解を
+$\mathfrak m_{\widehat A}^2$ を法として近似し、
+有限個の係数と等式を pointed \'etale neighborhood $W$ に降下する。
+これが求める $\Delta_R$ である。
+一次類の記述は jet の一致と、Lie algebroid 量子化の HKR 正規化から従う。
+
+残りの議論では局所環上の相対 directed bar resolution と
+perfect complex の剰余体への還元しか使わない。
+従って $R$ が特異または非被約でも、前定理と同じ Serre 延長の議論が適用できる。
+\end{proof}
+
+\begin{remark}
+ここで代数化したのは、$\mathfrak P_S$ の全スキーム構造を係数環に持つ有限 diagram である。
+$\mathfrak P_S$ が $\Delta$ の miniversal 変形基底であるとは主張しない。
+選んだ形式的な Cartier 対全体との一致は所定の有限 jet に限る。
+一方、上の Kodaira--Spencer 写像の単射から、
+標識付き構造定数の空間への写像の完成は閉埋め込みとなる。
+実際、構造定数が $\mathfrak m_R/\mathfrak m_R^2$ を生成するので、
+対応する完備局所環の写像は完備 Nakayama により全射である。
+この意味で、基底の冪零構造を無視した単なる定数族ではない。
+\end{remark}
+
+\subsection{曲面の八方向を同時に含む代数的局所族}
+
+固定した $S=(g_0=0)$ について、制限同型
+\[
+ H^0(X,h+f)/\kk g_0\simeq H^0(S,-K_S)
+\]
+と、$g_1$ による pencil 構造
+$g_0\,dg_1-g_1\,dg_0$ の Poisson 持ち上げを用いる。
+この制限同型と Poisson 持ち上げは系\ref{cor:all-dp7-poisson-extend}で証明した。
+
+\begin{corollary}[八変数の同時構成]\label{cor:dp7-eight-versal}
+この pencil による線形持ち上げを固定すると、
+$(\AA^8,0)$ の pointed \'etale neighborhood の局所環上に、
+前定理の結論を満たす有限 diagram と AS 代数の対を同時に構成できる。
+曲面側の Kodaira--Spencer 写像は
+\[
+ T_0\AA^8\simeq H^0(S,-K_S)\simeq HH^2(\Gamma)
+\]
+という同型である。その曲面側の形式完備化は、
+標識付き結合代数 $\Gamma$ の変形関手の miniversal な族である。
+\end{corollary}
+\begin{proof}
+同じ $g_0$ を持つ pencil の和も Poisson なので、
+この八次元線形空間は $\mathfrak P_S$ の部分スキームである。
+定理\ref{thm:all-fixed-divisor-base}の \'etale 近傍を
+この $\AA^8$ に沿って基底変換すれば、求める族を得る。
+$S$ は滑らかなトーリック Fano 曲面なので、多重ベクトル場の高次コホモロジーは零であり、
+HKR により $HH^2(\Gamma)=H^0(S,-K_S)$ である。
+両側の一次写像は制限の同型に一致するため、Kodaira--Spencer 写像の主張を得る。
+さらに大域形式性を曲面 $S$ に適用すると、
+その Poisson の Maurer--Cartan 方程式は $\wedge^3T_S=0$ のため恒等的に成立し、
+$\kk[[t_1,\ldots,t_8]]$ が変形関手の hull となる。
+hull の形式的滑らかさを使って構成した族をこの hull へ持ち上げる。
+得られた形式写像は接空間上で同型なので、
+形式冪級数環の逆写像定理により同型である。これが miniversal 性を示す。
+\end{proof}
+
+この八次元族は、曲面上の全 Poisson 一次方向を同時に扱うための族である。
+$S$ を保つ ambient の全 Poisson 構造がこの八次元 pencil だけであるとは主張しない。
+また曲面の有限変形問題は形式的には滑らかで八次元であるが、
+その大域的な同型類空間や、全非可換 del Pezzo 曲面の分類と同一視してはいけない。

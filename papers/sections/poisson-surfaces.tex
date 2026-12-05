@@ -1,0 +1,385 @@
+% !TeX root = ../nc-v7.tex
+\section{半反標準 del Pezzo 曲面と不変 Poisson 構造}
+\label{sec:poisson-surfaces}
+
+$s=h+f=2h-E$ と置くと $-K_X=2s$、$s^3=7$ である。
+$|s|$ は $p$ を通る二次曲面の線形系であり、$h^0(X,\OO_X(s))=9$。
+その Cox 方程式は
+\[
+ g=w\ell(x_1,x_2,x_3)+e q(x_1,x_2,x_3)
+\]
+である。滑らかな元 $S\in|s|$ は滑らかな二次曲面 $Q\subset\PP^3$ の
+$p$ における爆発であり、随伴公式より $-K_S=s|_S$ は ample、$K_S^2=7$ である。
+逆に、$p$ を通る滑らかな二次曲面の狭義変換はこのような $S$ を与える。
+二次曲面が $p$ で特異なら $\ell=0$ となって Cox 方程式に因子 $e$ が現れるため、
+対応する $|s|$ の元は滑らかでない。
+
+\subsection{固定した滑らかな曲面への全ての延長}
+
+以下で不変とは $\pi^\sharp(dI_S)\subset I_ST_X$、すなわち
+$\pi$ が $S$ 上の Poisson テンソルへ制限できることをいう。
+固定した $S$ に対して、$p$ を保つ座標変換により二次曲面の方程式を
+\[
+ G=wx+yz
+\]
+とする。$w=1$ では $g=x+yz$ である。
+
+\begin{proposition}\label{prop:surface-tangent-space}
+$S$ に接する大域双ベクトル場は十一の次元を持ち、一意に
+\begin{equation}\label{eq:surface-tangent-form}
+ \widehat\alpha=G\,dF-F\,dG+G\omega
+\end{equation}
+と表示される。ここで
+\[
+ F\in H^0(\PP^3,I_p(2))/\kk G,\qquad
+ \omega=\iota_R\iota_v(dx\wedge dy\wedge dz),\quad v\in\kk^3.
+\]
+第一の空間は八次元、第二は三次元である。
+ここで $F|_S$ は、$F$ に対応する $\OO_X(s)$ の切断の制限を意味する。
+制限写像の核は $G\omega$ の三次元空間であり、適切に符号を固定した随伴同型の下で
+制限写像は $F\mapsto\widetilde F|_S$ である。
+ここで $\widetilde F\in H^0(X,\OO_X(s))$ は、$F$ の引き戻しを例外因子の局所方程式で割った切断を表す。
+\end{proposition}
+
+\begin{proof}
+まず $\PP^3$ 上で考える。
+$S$ に接する条件は $\widehat\alpha\wedge dG$ の各係数が $G$ で割り切れることである。
+滑らかな二次曲面上では、これは $\widehat\alpha|_Q$ が conormal の像に入る条件であり、
+$\widehat\alpha|_Q=B\,dG$、$B\in H^0(Q,\OO_Q(2))$ と書ける。
+この $B$ は二次斉次式へ延長できるので
+$\widehat\alpha=G\beta+B\,dG$、$\beta$ は一次係数の一形式、と書ける。
+Euler ベクトル場による収縮から $\iota_{\mathcal E}\beta=-2B$。
+$F=-B$ と置き、一次係数行列を対称部分と交代部分に分けると
+$\beta=dF+\omega$、$\iota_{\mathcal E}\omega=0$ を得る。
+この表示の唯一の冗長性は $F\mapsto F+cG$ である。
+
+$G(p)=0$、$dG(p)\ne0$ だから、持ち上げ条件 $\widehat\alpha(p)=0$ は $F(p)=0$ を強制する。
+$w=1$ 上で $G=\ell+q$、$F=m+r$ とし、$\omega=\omega_0+\omega_1$ と書く。
+一次項は
+\[
+ \alpha_1=\ell\,dm-m\,d\ell+\ell\omega_0.
+\]
+最初の二項の $R$ による収縮は零であるから、残る持ち上げ条件は
+$\ell\iota_R\omega_0=0$、すなわち $\omega_0=0$ である。
+従って $\omega$ は $x,y,z$ のみの交代形式であり、表示した三次元空間となる。
+制限に関する主張は \eqref{eq:surface-tangent-form} を $G=0$ へ制限すれば従う。
+\end{proof}
+
+\begin{corollary}\label{cor:all-dp7-poisson-extend}
+固定した滑らかな $S\in|s|$ 上の全ての Poisson 構造は、$X$ 上の Poisson 構造へ延長する。
+しかも、その延長を $R_{22,p}$ の二次曲面鉛筆から取れる。
+\end{corollary}
+\begin{proof}
+二次元では任意の双ベクトル場が Poisson であり、
+$H^0(S,\wedge^2T_S)=H^0(S,-K_S)$ は八次元である。
+完全列
+\[
+ 0\longrightarrow\OO_X\xrightarrow{\,g\,}\OO_X(s)
+ \longrightarrow\OO_S(s)\longrightarrow0
+\]
+と $H^1(X,\OO_X)=0$ から
+\[
+ H^0(X,\OO_X(s))/\kk g\xrightarrow{\sim}H^0(S,-K_S)
+\]
+を得る。任意の右辺の元を $F$ で持ち上げ、$\omega=0$ とすれば
+$GdF-FdG$ は $F/G$ を第一積分とする Poisson 構造である。
+$F,G$ はともに $p$ で消えるから、この構造は $X$ に持ち上がる。
+\end{proof}
+
+接する双ベクトル場の層は
+$\wedge^2T_X(-\log S)\simeq\Omega_X^1(\log S)(s)$ であり、
+上の制限写像は residue 完全列
+\[
+ 0\longrightarrow\Omega_X^1(s)
+ \longrightarrow\Omega_X^1(\log S)(s)
+ \longrightarrow\OO_S(s)\longrightarrow0
+\]
+にも対応する。$s$ が ample なので toric Bott 消滅
+\cite[Corollary 1.3]{Fujino2007} から $H^{>0}(X,\Omega_X^1(s))=0$。
+上の明示表示により $h^0(X,\Omega_X^1(s))=3$ である。
+
+\subsection{固定した曲面を保つ Poisson スキームの二成分}
+
+$F$ を $G$ の倍数だけ調整して
+\[
+ F=w(my+nz)+(x,y,z)M(x,y,z)^{\mathsf t},\qquad
+ M=\begin{pmatrix}r_0&r_1&r_2\\r_1&r_3&r_4\\r_2&r_4&r_5\end{pmatrix}
+\]
+とし、$v=(a,b,c)$ と書く。
+
+\begin{theorem}\label{thm:fixed-surface-poisson}
+固定した滑らかな $S$ を保つ Poisson スキームは、上の十一変数において
+\begin{equation}\label{eq:surface-jacobi}
+ Mv=0,\qquad am=an=cm=bn=0,\qquad bm+cn=0
+\end{equation}
+という八個の双線形方程式で定義される。
+その被約空間には次の二成分だけがある。
+\begin{enumerate}
+\item $A=\{v=0\}\simeq\AA^8$。これは二次曲面鉛筆型の延長である。
+\item $B=\overline{\{m=n=0,\ v\ne0,\ Mv=0\}}$。これは既約六次元であり、
+一般元は $L_{112}^{\mathrm{tr}}$ 型である。
+\end{enumerate}
+両者の交叉は
+\[
+ A\cap B=\{v=0,\ m=n=0,\ \det M=0\},
+\]
+すなわち $p$ を頂点とする階数二以下の二次式の五次元錐である。
+\end{theorem}
+
+\begin{proof}
+$\omega=\iota_R\iota_v(dx\wedge dy\wedge dz)$ に対して、
+$D_v=a\partial_x+b\partial_y+c\partial_z$ と置く。
+形式 \eqref{eq:surface-tangent-form} の Jacobi 条件は
+\begin{equation}\label{eq:surface-delta}
+ \Delta=G_wD_vF-F_wD_vG=0
+\end{equation}
+と同値である。
+実際、$w=1$ 上の三成分を $\alpha$ とすれば、直接の外積計算により
+\[
+ \alpha\cdot\operatorname{curl}\alpha=g\,\Delta|_{w=1}
+\]
+となる。$
+G_w=x$、$F_w=my+nz$、$D_vG=wa+bz+cy$ を代入すると
+\[
+ \Delta=
+ w\{(bm+cn)x-am y-an z\}
+ +2x\{(Mv)_1x+(Mv)_2y+(Mv)_3z\}
+ -(my+nz)(bz+cy).
+\]
+係数を比較すれば \eqref{eq:surface-jacobi} を得る。
+固定非零多項式 $g$ の乗法は係数空間上の単射なので、係数イデアルの意味でも同じである。
+
+$v\ne0$ とする。
+$a\ne0$ なら $m=n=0$ である。
+$a=0$ の場合にも、$b,c$ がともに非零なら $cm=bn=0$ により同じ結論を得る。
+$b\ne0,c=0$ なら $bn=0$ と $bm+cn=0$、
+$b=0,c\ne0$ なら $cm=0$ と $bm+cn=0$ から同じ結論を得る。
+従って $v\ne0$ での全解は $m=n=0,Mv=0$ である。
+非零 $v$ ごとに $M\mapsto Mv$ は三次元空間へ全射なので、核は三次元。
+従ってこの部分は $\AA^3\setminus\{0\}$ 上の階数三のベクトル束であり、既約六次元である。
+
+$U=\{L\in\langle x,y,z\rangle:L(v)=0\}$ と置くと、$Mv=0$ は
+$F\in\operatorname{Sym}^2U$ と同値である。
+一般元では $F=\rho LM$、$L,M$ は $U$ の独立な元、と分解する。
+$\omega=\tau(LdM-MdL)$ と書けば
+\[
+ \widehat\alpha=
+ (\rho-\tau)GM\,dL+(\rho+\tau)GL\,dM-\rho LM\,dG,
+\]
+すなわち $L_{112}^{\mathrm{tr}}$ の表示となる。
+
+$v\to0$ の極限でも $m=n=0$ と $\det M=0$ は保たれる。
+逆に $\det M=0$ なら非零 $v_0\in\ker M$ を選び、
+$(M,tv_0)$ の $t\to0$ の極限を取れる。
+これで交叉の記述を得る。
+$A$ と $B$ は互いに包含されず、上の場合分けは全点を尽くすので、これらが二成分である。
+\end{proof}
+
+\begin{remark}[固定した曲面上の構造ごとの延長空間]
+制限する Poisson 構造を $F$ で固定する。
+$(m,n)\ne(0,0)$、または $m=n=0$ で $\rank M=3$ なら、延長は $v=0$ のただ一つである。
+$m=n=0$ の場合には、延長の集合は常に線形空間 $\ker M$ であり、
+その次元は $3-\rank M$ である。
+特に零構造の延長は $G\omega$ の三次元空間である。
+一般の、滑らかな反標準楕円曲線を零因子に持つ曲面 Poisson 構造の延長は一意である。
+\end{remark}
+
+\subsection{十一成分における帰結}
+
+\begin{corollary}\label{cor:smooth-surface-components}
+滑らかな半反標準曲面を保つ非零 Poisson 構造は
+$R_{22,p}\cup L_{112}^{\mathrm{tr}}$ に属する。
+一般の $R_{22,p}$ 元では、不変な滑らかな半反標準曲面はその二次曲面鉛筆の滑らかな元である。
+一般の $L_{112}^{\mathrm{tr}}$ 元では、極となる滑らかな二次曲面の狭義変換が唯一のそのような曲面である。
+従って他の九成分の一般元は、滑らかな半反標準曲面を保たない。
+\end{corollary}
+
+\begin{proof}
+最初の主張は定理\ref{thm:fixed-surface-poisson}を任意の滑らかな $S$ に適用すれば従う。
+$\alpha=GdF-FdG$ の場合、任意の不変な既約二次曲面 $G'=0$ 上では
+$F/G$ が定数となる。従って $G'$ は $F-cG$ の定数倍であり、鉛筆の元である。
+一般の鉛筆の基底曲線は滑らかな $(2,2)$ 完全交叉楕円曲線で、$p$ でも滑らかである。
+その狭義変換は各 $S$ 上で $s|_S=-K_S$ に属し、誘導 Poisson 構造の零因子である。
+
+対数型については、剰余を $\lambda_L,\lambda_M,\lambda_G$ とし、
+$\lambda_L+\lambda_M+2\lambda_G=0$、三つとも非零、$\lambda_L\ne\lambda_M$ と仮定すれば十分である。
+別の滑らかな不変二次曲面 $Q'$ があるとすると、その上で
+\[
+ \lambda_L\,d\log(L/M)+\lambda_G\,d\log(G/M^2)=0
+\]
+となる。
+$Q'\simeq\PP^1\times\PP^1$ 上で $L$ と $M$ の切断因子は異なる $(1,1)$ 因子である。
+従って $L=0$ に含まれ $M=0$ に含まれない既約曲線があり、そこでの $L$ の重複度は一である。
+$G|_{Q'}$ の重複度は高々二だから、留数比較から
+$\lambda_L/\lambda_G\in\{0,-1,-2\}$ を得る。
+同様に $\lambda_M/\lambda_G\in\{0,-1,-2\}$。
+非零剰余と重み付き和零より、可能なのは両者とも $-1$、すなわち
+$\lambda_L=\lambda_M$ の場合だけであり、仮定に反する。
+従って一般元では $G$ が唯一である。
+残る九成分はこの二成分に含まれないので、その一般元には不変曲面が存在しない。
+\end{proof}
+
+滑らかな $S$ のパラメータ空間は $\PP^8$ の非空開集合である。
+従って不変組 $(\pi,S)$ の被約 incidence には、上の $A$ から来る十六次元成分と
+$B$ から来る十四次元成分の二つがある。
+前者の一般ファイバーは鉛筆の一次元開部分で、その像は十五次元の $R_{22,p}$ を稠密に覆う。
+後者の一般ファイバーは一点で、その像は十四次元の $L_{112}^{\mathrm{tr}}$ を稠密に覆う。
+この記述は両成分の全ての境界点が滑らかな不変曲面を持つと主張するものではない。
+
+\begin{proposition}[中心固定成分での障害]\label{prop:center-no-surface}
+$S_p$ の非零元は、滑らかな半反標準曲面を一つも保たない。
+\end{proposition}
+\begin{proof}
+任意のそのような $S$ を固定し、表示 \eqref{eq:surface-tangent-form} を使う。
+$w=1$ で $G=\ell+q$、$F=m+r$ と書く。
+$S_p$ の一形式は純三次なので、まず一次項
+$\ell\,dm-m\,d\ell$ が零である。
+従って $m$ は $\ell$ に比例し、$F$ を $G$ の倍数だけ調整して $m=0$ とできる。
+次に二次項は $\ell\,dr-r\,d\ell+\ell\omega$ であり、
+これを $R$ で収縮すると $\ell r$ となる。
+よって $r=0$、さらに $\omega=0$ を得る。
+従って $\pi=0$ である。
+\end{proof}
+
+\subsection{固定曲面の Jacobi スキームの冪零元}
+\label{subsec:surface-nilpotent}
+
+上の八方程式は被約空間以上の情報を含む。
+係数環を $P=\kk[r_0,\ldots,r_5,a,b,c,m,n]$、そのイデアルを $J$ とし、
+$\varepsilon=bm=-cn$ の剰余類を考える。
+\[
+ (bm)^2=(bm)(bm+cn)-(cm)(bn)
+\]
+だから $\varepsilon^2=0$ であり、$\varepsilon\ne0$ である。
+さらに冪零根基は $(\varepsilon)$ に等しく、
+\[
+ \operatorname{Ann}(\varepsilon)
+ =(a,b,c,m,n,r_1,r_2,r_3,r_4,r_5).
+\]
+従って固定曲面の Jacobi スキームには、直線
+$F=r_0x^2$、$v=0$ 上に支えを持つ平方零の埋め込み構造がある。
+
+\begin{proof}
+$J+(bm)$ は
+\[
+ J_{\mathrm{red}}=(Mv,\ ma,mb,mc,na,nb,nc)
+\]
+である。このイデアルが被約であることを示せばよい。
+まず六個の対称行列成分と三個の $v$ 成分の環で、$I=(Mv)$ は三式の完全交叉である。
+その零点集合は $v=0$ の六次元成分と、$v\ne0$ 上の階数三核束の閉包である六次元成分からなる。
+両成分の一般点で Jacobi 行列の階数は三である。
+従って $P/I$ は Cohen--Macaulay かつ一般に被約なので、$I$ は根基的である。
+$I=I_0\cap I_1$、$I_0=(a,b,c)$、$I_1$ は第二成分の素イデアル、と書けば
+\[
+ J_{\mathrm{red}}
+ =I_0\cap(m,n,I_1)
+\]
+であり、これも根基的である。
+従って $\sqrt J/J$ は $\varepsilon$ が生成する。
+
+表示した五つの $a,b,c,m,n$ の積は五つの双線形式から零となる。
+$Mv=0$ に $m,n$ を掛ければ、$r_1,\ldots,r_5$ も $\varepsilon$ を殺すことが分かる。
+最後に $a=r_1=\cdots=r_5=0$ とすると、係数環は
+\[
+ \kk[r_0]\otimes_\kk
+ \kk[b,c,m,n]/(cm,bn,bm+cn)
+\]
+へ写る。この環で $bm$ は非零であり、$r_0$ の非零多項式で殺されない。
+従って annihilator は表示したものに正確に一致する。
+\end{proof}
+
+\subsection{Poisson 半反標準同型を保つ成分}
+
+$S$ を滑らかな半反標準因子とする。
+そのイデアル $\mathcal I_S$ には、Poisson イデアル条件から
+$\nabla_{df}u=\{f,u\}$ という Poisson 加群構造がある。
+また $\omega_X$ には
+$\nabla^{\mathrm{can}}_{df}\theta=\mathcal L_{X_f}\theta$、
+$X_f=\{f,-\}$ という標準 Poisson 加群構造を入れる。
+以下の条件は、$\mathcal I_S^{\otimes2}\simeq\omega_X$ という
+直線束の同型を、これらの Poisson 加群の同型にできるという条件である。
+$X$ の可逆大域関数は定数なので、直線束の同型の選び方には依存しない。
+
+\begin{proposition}\label{prop:poisson-half-anticanonical}
+固定した滑らかな $S$ を保つ Poisson テンソルを
+\[
+ \widehat\alpha=G\,dF-F\,dG+G\omega,
+ \qquad
+ \omega=\iota_R\iota_v(dx\wedge dy\wedge dz)
+\]
+と書く。このとき、次の条件は同値である。
+\begin{enumerate}
+\item $\mathcal I_S^{\otimes2}\simeq\omega_X$ が Poisson 加群の同型である。
+\item $\operatorname{div}(\eta)=-2S$ を満たす有理体積形式 $\eta$ は、
+全ての Hamilton ベクトル場によって不変である。
+\item $d(\iota_\pi\eta)=0$。
+\item $\omega=0$。
+\end{enumerate}
+従って、この条件を満たす固定 $S$ の Poisson テンソルは、
+二次曲面鉛筆による八次元線形部分空間と正確に一致する。
+これはスキームとしての等式である。すなわち、固定因子の Jacobi スキームに
+上の Poisson 加群条件を課した閉部分スキームは、被約で滑らかな
+$\mathbb A^8$ である。
+\end{proposition}
+
+\begin{proof}
+$\omega_X(2S)\simeq\mathcal O_X$ なので、$\eta$ は非零定数倍を除いて
+一意に存在する。局所方程式 $g$ と正則体積形式 $\Omega$ を使い、
+$\eta=\Omega/g^2$ と書く。
+$g^2\mapsto\Omega$ という同型の Poisson 加群との可換性は
+\[
+ \mathcal L_{X_f}\Omega
+  =2\frac{X_f(g)}{g}\Omega
+\]
+と同値である。これは $\mathcal L_{X_f}\eta=0$ と同じである。
+また $\beta=\iota_\pi\eta$ と置くと、三次元での縮約公式から
+\[
+ \mathcal L_{X_f}\eta=\pm df\wedge d\beta
+\]
+となる。符号は縮約の規約だけに依存する。
+局所座標関数の微分が一形式を生成するため、これが全ての $f$ で零になることと
+$d\beta=0$ は同値である。
+
+爆発写像による Jacobi 因子は、$p$ で一次で消える $G$ の二乗の
+例外因子を正確に打ち消す。従って $\mathbb P^3$ の有理形式で計算してよく、
+\[
+ \beta=\frac{\widehat\alpha}{G^2}
+       =d\!\left(\frac FG\right)+\frac\omega G.
+\]
+斉次座標 $(w,x,y,z)$ で $G=w\ell(x,y,z)+q(x,y,z)$ とする。
+$S$ の滑らかさから $G$ は $p$ で滑らかなので $\ell\ne0$ である。
+$\omega$ は $x,y,z$ のみを含む一形式であるから、
+\[
+ d\!\left(\frac\omega G\right)
+ =\frac{G\,d\omega-dG\wedge\omega}{G^2}
+\]
+の $dw$ を含む部分は
+\[
+ -\frac{\ell}{G^2}\,dw\wedge\omega
+\]
+である。よってこの二形式が零なら $\omega=0$ であり、逆は明らかである。
+ここで $\omega/G$ は Euler ベクトル場に対して基本的な有理一形式なので、
+斉次錐上での零性と $\mathbb P^3$ 上での零性は同値である。
+最後に $\omega\mapsto d(\omega/G)$ は固定した $G$ に対する
+単射な $\mathbb C$ 線形写像である。
+その単射性は任意の係数代数との tensor product でも保たれるので、
+Poisson 加群条件の方程式はスキームとしても $v=0$ と同値である。
+この部分空間上では Jacobi 方程式は恒等的に零となる。
+従って六次元枝の余分な方向と平方零の冪零構造は、いずれもこの条件で消える。
+\end{proof}
+
+\begin{remark}[量子的な半反標準同型との関係]
+任意の平坦な両側加群の形式変形には、左右作用の一次差から
+古典的な Poisson 加群構造が誘導される。
+従って、量子化した Cartier イデアルの二乗と canonical bimodule の同型があり、
+後者の半古典極限が上の標準 Poisson 加群 $\omega_X$ であるなら、
+この命題の条件は必要である。
+この文は一般の大域的な双対化両側加群の存在や、その半古典同定を
+追加の証明なしに主張するものではない。
+局所的な関連結果は Dolgushev\cite[Proposition 2 and Theorem 2]{Dolgushev2009} にある。
+同論文の Van den Bergh dualizing bimodule
+$\operatorname{Ext}^d_{A^e}(A,A^e)$ は古典極限で
+$\omega^{-1}$ に対応するため、canonical bimodule を扱う際にはその逆を取る。
+本命題だけから、八次元鉛筆枝の全てについて量子的な半反標準同型の存在や
+逆 Serre の平方根が従うとは主張しない。
+\end{remark}

@@ -94,6 +94,59 @@ $f$ を $X\to\PP^2$ の超平面の引き戻しとすると $-K_X=2h+2f$ であ�
 明示的な Ore 族の全ファイバーが AS 正則であることを証明する
 （系\ref{cor:global-center-as-family}）。
 
+\subsection{半反標準曲面と対の非可換変形}
+
+$s=h+f$ と置く。滑らかな $S\in|s|$ は、滑らかな二次曲面の一点爆発であり、
+$-K_S=s|_S$、$K_S^2=7$ を満たす。
+そのイデアルを保つ Poisson テンソルのスキームを $\mathfrak P_S$ と書く。
+本稿の曲面に関する結果は、次の三段階に分かれる。
+
+\begin{theorem}[曲面を保つ Poisson 構造]
+固定した $S$ に対して $\mathfrak P_S$ は十一変数・八双線形式で記述され、
+被約空間は八次元の鉛筆型と六次元の対数型の二成分を持つ。
+nilradical は平方零であり、その支えは特定の直線である。
+制限写像により鉛筆型は $H^0(S,-K_S)\simeq\AA^8$ と同型になる。
+さらに $\mathcal I_S^{\otimes2}\simeq\omega_X$ が自然な Poisson 加群構造と両立する
+部分スキームは、正確にこの八次元の滑らかな枝である。
+曲面を動かしたとき、滑らかな半反標準 Poisson 因子を持つテンソルは
+$R_{22,p}\cup\Lt$ に含まれる。
+\end{theorem}
+
+証明と正確な方程式は第\ref{sec:poisson-surfaces}節にある。
+楕円零因子を持つ曲面 Poisson 構造の延長は一意であり、鉛筆型に属する。
+一方、中心固定成分 $S_p$ の非零テンソルには、このような滑らかな因子は存在しない。
+
+第\ref{sec:dp7-pair}節では、$\mathfrak P_S$ の原点完成環上に
+二側 Cartier イデアルを持つ形式量子化を構成する。
+曲面には端同型代数が二十三次元となる五項の full very strong 列を用い、
+三様体の百二十三次元の窓との間を四百六次元の双加群で結ぶ。
+こうして得る五百五十二次元の三角代数を Artin 近似にかけると、
+$\mathfrak P_S$ の冪零構造も含めた \texorpdfstring{\'etale}{etale} 局所基底上で、
+AS 次元四と三の代数の対および古典的押し出しを変形する perfect 関手を得る。
+この有限対の代数化だけから、coherent heart の代数的閉埋め込みは結論しない。
+
+\begin{theorem}[明示的な非可換 del Pezzo 因子]
+skew Cox 環において $x_1w-\zeta x_2x_3e$ が正規となるパラメータは
+六次元トーラスをなす。$\zeta\ne0$ のとき、その $s$ 対角環を $B$、商を $D$ とすると、
+\[
+ \operatorname{qgr}D\longrightarrow\operatorname{qgr}B
+\]
+は正規 Cartier 因子の閉埋め込みである。
+両圏のホモロジー次元はそれぞれ二と三であり、
+$\operatorname{qgr}D$ は反標準次数七の非可換 del Pezzo 曲面である。
+そのイデアル $I$ と双対化双加群は
+\[
+ I\otimes_BI\simeq\Omega_B,\qquad I/I^2\simeq\Omega_D
+\]
+を満たす。三様体側は選んだ型 II の AS 正則 $\mathbb Z$ 代数の商圏と同値である。
+\end{theorem}
+
+この定理は第\ref{sec:normal-quantum-divisor}節で証明する。
+細格子の cocycle twist と通常の次数の Zhang twist は区別する。
+曲面側には有効量子パラメータ $q_{\mathrm{eff}}$ が一つ残り、
+$q_{\mathrm{eff}}\ne1$ のときは可換曲面の通常の Zhang twist ではない。
+六個の Cox パラメータを六個の独立な曲面モジュライと解釈しない。
+
 \subsection{先行研究と本稿の範囲}
 Cerveau--Lins Neto \cite{CLN1996} は $\PP^3$ 上の次数二の余次元一葉層の
 六成分を分類した。Loray--Pereira--Touzet \cite[Theorems 6.1, 9.1]{LPT}
@@ -124,7 +177,24 @@ Lowen--Van den Bergh と Keller の Hochschild 複体の比較
 本稿ではこれらを有限窓の directed 代数と局所基底上の消滅保持に組み合わせる。
 形式量子化そのものを新しい一般定理とはせず、$V_7$ の十一枝、
 非被約構造、採用した生成列および明示的な PBW 表示との関係を具体化する。
-十一成分分類・横断長さ四およびこれらの応用と同一の主張に関する
+因子を保つ形式量子化には Calaque--Halbout の Lie algebroid 形式性と
+actual quantization の十分条件を用いる \cite[Theorems 3.3, 3.5 and Proposition 3.15]{CH2011}。
+固定した非被約 Jacobi 基底上の有限対の代数化は、これを有限次元の三角代数へ適用したものである。
+Poisson 半反標準条件は、体積形式と modular derivation の関係に位置づけられる。
+Dolgushev \cite{Dolgushev2009} の量子双対性は滑らかな affine variety と自明な canonical bundle
+を仮定するため、そのまま本稿の大域的な量子半反標準性の入力にはしない。
+
+二次曲面鉛筆による Poisson 構造は既知であり、\cite[Section 3.2.2, Example 3.8]{Pym} にも記述されている。
+非可換 del Pezzo 曲面自体は Van den Bergh の曲面爆発 \cite{VdBBlowup2001}、
+滑らかな反標準曲線を備える有理曲面の変形は Rains \cite{Rains2019} により構成されている。
+Smith--Van den Bergh \cite{SVdB2013} の Sklyanin 二次曲面鉛筆、
+Rogalski--Sierra--Stafford \cite{RSS2023} の爆発・収縮による双有理変換も関連する。
+これらは曲面の構成であり、選んだ非可換三様体内での包含や
+双加群としての半反標準関係までを自動的に与えるものではない。
+本稿の明示族では、Rigal--Zadunaisky の twisted 半群環の双対性 \cite{RZ2014} と
+射影的 Serre 双対性 \cite{YZ1997,dNVdB2004} を、Ore chart による有限ホモロジー次元の証明と組み合わせる。
+正規正則元による商だけから滑らかさを推論することはしない。
+十一成分分類・横断長さ四・固定曲面の方程式およびこれらの応用と同一の具体的主張に関する
 包括的な優先権確認は未了である。
 
 証明中の係数比較は付属の Python/SymPy コードで有理数体上再現できる。

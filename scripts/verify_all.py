@@ -8,7 +8,8 @@ scripts=Path(__file__).resolve().parent
 for name in ('cubic_kernels.py','verify_semisimple.py','verify_jordan.py',
              's_center_scheme.py','family_dimensions.py','tangent.py',
              'exceptional_collections.py','helix_algebra.py',
-             'quantization.py','deformation_base.py'):
+             'quantization.py','deformation_base.py',
+             'poisson_surfaces.py','surface_pair.py','normal_divisor.py'):
     print(f'Running {name}',flush=True)
     subprocess.run([sys.executable,str(scripts/name)],check=True)
 print('All finite certificates passed. The completeness proof is in the manuscript.',

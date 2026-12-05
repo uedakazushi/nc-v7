@@ -1,0 +1,452 @@
+% !TeX root = ../nc-v7.tex
+\section{正規二項式による非可換半反標準 del Pezzo 曲面}
+\label{sec:normal-quantum-divisor}
+
+この節では任意の非零量子パラメータで成立する族を構成する。
+通常の次数付き環の Zhang twist と、より細かい格子次数に関する cocycle twist は区別する。
+滑らかさについて証明するのは、coherent な商圏のホモロジー次元が二であることである。
+以下の環そのものは三次元または四次元の Gorenstein 錐であり、AS 正則な通常次数付き環ではない。
+
+\subsection{正規性の必要十分条件と平坦商}
+
+$s=h+f$ とし、Cox 生成元を
+\[
+ z=(x_1,x_2,x_3,e,w),\qquad
+ \deg x_i=f,\quad\deg e=h-f,\quad\deg w=h
+\]
+とする。$q_{ii}=1$、$q_{ji}=q_{ij}^{-1}$、$q_{ij}\in\kk^\times$ とし、
+\[
+ C_q=\kk\langle z_1,\ldots,z_5\rangle/
+ (z_i z_j-q_{ij}z_jz_i)_{i<j}
+\]
+を考える。順序付き単項式 $z^a=z_1^{a_1}\cdots z_5^{a_5}$ は基底をなす。
+$\chi(a,b)=\prod_{i<j}q_{ij}^{a_i b_j-a_j b_i}$ と書けば、量子トーラス内で
+$z^az^b=\chi(a,b)z^bz^a$ である。
+\[
+ \begin{gathered}
+ m_1=(1,0,0,0,1),\qquad m_2=(0,1,1,1,0),\\
+ d=m_1-m_2=(1,-1,-1,-1,1),\\
+ g_\zeta=x_1w-\zeta x_2x_3e\quad(\zeta\in\kk^\times)
+ \end{gathered}
+\]
+と置く。ここで積の順序は表示した通りに固定する。
+
+\begin{proposition}\label{prop:normal-binomial-locus}
+$g_\zeta$ が正規元であるための必要十分条件は
+$\chi(d,a)=1$ が全ての $a\in\mathbb Z^5$ について成立することである。
+この条件を満たすパラメータ空間は次の六次元トーラスである。
+\begin{equation}\label{eq:normal-binomial-parameters}
+ \begin{aligned}
+ q_{15}&=q_{12}q_{13}q_{14},&
+ q_{25}&=q_{12}q_{23}q_{24},\\
+ q_{35}&=q_{13}q_{34}/q_{23},&
+ q_{45}&=q_{14}/(q_{24}q_{34}).
+ \end{aligned}
+\end{equation}
+残る六個の $q_{ij}$ は自由であり、有限群による追加成分はない。
+このトーラスと $\zeta\in\mathbb G_m$ 上で $C_q/(g_\zeta)$ は、全ての Picard 次数において自由な族をなす。
+\end{proposition}
+\begin{proof}
+$G=\mathbb Z^5/\mathbb Zd$ とすれば、条件を課す前から $C_q$ と $g_\zeta$ は $G$ 次数を持つ。
+各 $\bar e_i\in G$ の斉次成分は $\kk z_i$ である。実際、
+$a=e_i+rd\in\mathbb N^5$ なら、$r>0$ では $x_2,x_3,e$ の少なくとも二座標が負になり、
+$r<0$ では $x_1,w$ の少なくとも一座標が負になる。
+$g_\zeta$ が正規なら $z_i g_\zeta=g_\zeta b_i$ と書け、次数分解と領域性により
+$b_i=c_i z_i$ である。二つの単項式の係数を比較すると
+$\chi(e_i,m_1)=\chi(e_i,m_2)$ を得る。逆も同じ計算で成立する。
+これらの式を解くと \eqref{eq:normal-binomial-parameters} となり、第五の式は従属する。
+従って解空間は表示したトーラスそのものである。
+
+$d$ が bicharacter の根基に入るので、$\chi$ は自由アーベル群 $G$ 上に降下する。
+その交代化を持つ二 cocycle を選ぶと、生成元の単位倍を調整した $C_q/(g_\zeta)$ は
+\[
+ \kk[x_1,x_2,x_3,e,w]/(x_1w-x_2x_3e)
+\]
+の $G$ 次数付き cocycle twist である。
+具体的には、順序付き単項式のうち $x_1$ と $w$ が同時に現れないものが商の基底になる。
+両者が現れる場合には $x_1w=\zeta x_2x_3e$ を用い、
+指数の最小値だけ $x_1,w$ を除いて $x_2,x_3,e$ へ加える。
+係数はパラメータの可逆 Laurent 単項式であり、異なる最終指数は異なる半群元を表す。
+従って同じ基底は普遍 Laurent 係数環上でも成立し、各 Picard 成分の平坦性を得る。
+\end{proof}
+
+以後 \eqref{eq:normal-binomial-parameters} を仮定する。
+正規化自己同型の規約を $a g_\zeta=g_\zeta\nu_g(a)$ とすると
+\begin{equation}\label{eq:normal-divisor-automorphism}
+ \nu_g(z^a)=\chi(a,m_1)z^a.
+\end{equation}
+生成元上の倍率は順に
+\[
+ q_{12}q_{13}q_{14},\quad q_{23}q_{24},\quad
+ q_{34}/q_{23},\quad(q_{24}q_{34})^{-1},\quad
+ (q_{12}q_{13}q_{14})^{-1}
+\]
+である。$C_q$ は領域なので $g_\zeta$ は正則である。
+$\zeta=0$ または鉛筆の無限遠点でも正規性と正則性は成立するが、
+可換特殊化は可約因子であり、以下の滑らかな曲面の主張から除く。
+
+\subsection{対角環と閉埋め込み}
+
+\[
+ B=\bigoplus_{n\ge0}(C_q)_{ns},\qquad
+ D=\bigoplus_{n\ge0}(C_q/(g_\zeta))_{ns}=B/(g_\zeta)
+\]
+とする。$B$ は九個の次数一単項式
+$wx_i$ と $ex_ix_j$ $(1\le i\le j\le3)$ で生成される。
+実際、Picard 次数 $ns$ の単項式で $e,w$ の指数を $r,t$ とすると
+$r+t=n$、$x$ の全次数は $2r+t$ であるから、$x$ を $r$ 組の対と $t$ 個の一元へ分割すればよい。
+これらの九単項式は互いに定数倍で可換なので、$B$ は九変数 skew 多項式環の商である。
+従って $B,D$ は左右 noetherian であり、
+\begin{equation}\label{eq:normal-divisor-exact}
+ 0\longrightarrow I\longrightarrow B\longrightarrow D\longrightarrow0,
+ \qquad I=g_\zeta B\simeq{}_{\nu_g}B(-1)
+\end{equation}
+は正規正則元による完全列である。左下添字は左作用をその自己同型で捩ることを表す。
+単項式の計数から
+\begin{equation}\label{eq:normal-divisor-hilbert}
+ \begin{aligned}
+ H_B(t)&=\frac{1+5t+t^2}{(1-t)^4},&
+ \dim B_n&=\frac{7n^3+21n^2+20n+6}{6},\\
+ H_D(t)&=\frac{1+5t+t^2}{(1-t)^3},&
+ \dim D_n&=1+\frac72n(n+1).
+ \end{aligned}
+\end{equation}
+
+環の商は、制限関手による完全忠実な関手
+\[
+ i_*:\operatorname{qgr}D\longrightarrow\operatorname{qgr}B
+\]
+を定める。完全忠実性は高次数部分からの射による商圏の Hom の表示から従い、
+左随伴は $-\otimes_BD$、右随伴は $g_\zeta$ により消される部分対象を取る関手である。
+像は $g_\zeta$ の作用が商圏で零である対象からなる。
+$I$ は可逆次数付き双加群なので、これは非可換有効 Cartier 因子の閉埋め込みである。
+
+この閉埋め込みの三様体側は、本研究で選んだ型 II の AS 代数と一致する。
+$D_{3m+r}=ms+rf$ $(0\le r<3)$ と置き
+$\mathcal A_{ij}=(C_q)_{D_j-D_i}$ とすれば、添字 $3\mathbb Z$ の Veronese は $B$ に対応する。
+しかも
+\begin{equation}\label{eq:normal-divisor-veronese}
+ \operatorname{qgr}\mathcal A\simeq\operatorname{qgr}B.
+\end{equation}
+ここで必要な cofinality は単項式から直接確認できる。
+$i\equiv1$ から十分先への単項式は、$w$ または $ex_a$ を取り除くことで次の $3$ の倍数を通る。
+$i\equiv2$ から十分先への単項式は、$w^2,ewx_a,e^2x_ax_b$ のいずれかを取り除くことで
+二つ先の $3$ の倍数を通る。後者では $h$ 次数が二以上、$f$ 次数が非負であることが、
+必要な $x$ 因子の存在を保証する。係数は全て可逆なので量子化後も同じである。
+従って除いた頂点の射影行は有限次数を除いて保持した頂点を通って生成され、
+制限と延長が tails の同値を与える。
+各固定 Picard 差の切断加群が $B$ 上有限生成であることも、
+対応する有理多面錐の半群加群に対する Gordan の補題、または同じ単項式分割から従う。
+
+なお、この skew Cox 族の $\mathcal A$ は、全ての非零パラメータで AS 正則四次元である。
+可換型 II の極小射影分解を Cox 格子次数で斉次に選ぶ。
+自由アーベル群上の cocycle twist はこの細次数の加群圏では完全同値であり、
+自由射影項、極小性、単純加群の分解および AS--Gorenstein Ext を保存する。
+細次数を忘れる操作は直和であって完全である。
+有限生成射影項からの Hom は細次数の Hom の直和なので、Ext の計算も保たれる。
+従って単純加群の射影次元は四、Gorenstein の添字移動は六のままである。
+六頂点を通常次数付き環へまとめ、\cite[Proposition 3.18]{RR2022} を適用すれば大域次元も四となる。
+Hilbert 関数が不変なので多項式増大も成立する。
+ここで細次数 twist による証明を用いたのは射影分解と Ext であり、
+通常の $\operatorname{qgr}$ 圏が可換の場合と同値だとは主張していない。
+
+\subsection{有効量子パラメータと五つのアフィン chart}
+
+次数零のトーラス座標を
+\[
+ a=x_2/x_1,\qquad b=x_3/x_1,\qquad c=w/(ex_1)
+\]
+とする。量子トーラスでは比の順序により可逆定数が変わるだけであり、
+商では $c$ は $ab$ の非零定数倍になる。
+\begin{equation}\label{eq:normal-divisor-effective-q}
+ q_{\mathrm{eff}}=q_{12}q_{23}/q_{13},\qquad ab=q_{\mathrm{eff}}ba.
+\end{equation}
+以下この値を $q$ と略記する。
+Picard 次数零の格子を $M=\ker(\deg:G\to\operatorname{Pic}X)$ とすれば $M\simeq\mathbb Z^2$ である。
+$s$ 対角の群は $M\oplus\mathbb Z$ と分裂する。
+この群上の交代 bicharacter は、$M$ 上のものと、$M$ と次数方向の混合部分に分かれる。
+混合部分は通常の次数に関する対角自己同型の Zhang twist で除け、
+同じ交代化を持つ二 cocycle の差は coboundary である。
+従って $D$ は通常の Zhang twist と斉次基底の単位倍変更を除けば $q$ のみで決まる。
+
+代表として $q_{23}=q_{25}=q$、$q_{35}=q^{-1}$、他の $q_{ij}=1$、$\zeta=1$ を取れる。
+この代表では $x_1,e$ は中心的で、$t=ex_1^2$ とすると
+\[
+ D=\bigoplus_{n\ge0}\;
+ \bigoplus_{(i,j)\in nP\cap\mathbb Z^2}\kk\,t^na^ib^j
+ \subset\kk_q[a^{\pm1},b^{\pm1}][t],
+\]
+ただし $t$ は中心的、
+\begin{equation}\label{eq:dp7-polygon}
+ P=\operatorname{conv}\{(0,0),(2,0),(2,1),(1,2),(0,2)\}
+ =\{(i,j):i,j\ge0,\ i,j\le2,\ i+j\le3\}.
+\end{equation}
+次数一の格子点を
+\[
+ \begin{gathered}
+ (p_0,\ldots,p_7)=
+ ((0,0),(1,0),(0,1),(2,0),(1,1),(0,2),(2,1),(1,2)),\\
+ u_r=ta^{p_{r,1}}b^{p_{r,2}}
+ \end{gathered}
+\]
+と書く。
+五頂点に対応する正規元 $u_0,u_3,u_6,u_7,u_5$ をそれぞれ逆にした次数零の環は
+次の五つの量子平面である。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+頂点&次数零の生成元&関係\\\midrule
+$(0,0)$&$(a,b)$&$uv=qvu$\\
+$(2,0)$&$(b,a^{-1})$&$uv=qvu$\\
+$(2,1)$&$(a^{-1}b,b^{-1})$&$uv=qvu$\\
+$(1,2)$&$(a^{-1},ab^{-1})$&$uv=qvu$\\
+$(0,2)$&$(b^{-1},a)$&$uv=qvu$\\\bottomrule
+\end{tabular}
+\end{center}
+各生成元対の指数行列の行列式は一で、頂点における接錐の半群を生成する。
+従って局所化が量子平面の真部分環になることはない。
+交叉 chart はこれらの正規単項式による Ore 局所化であり、大域次元は二以下である。
+
+$q=1$ なら $D$ は可換 del Pezzo の反標準環の通常の Zhang twist である。
+$q\ne1$ なら、次数零の分数斜体は $\kk_q(a,b)$ であり非可換である。
+一方、可換整域の通常の Zhang twist の一般点の商圏は可換関数体上のベクトル空間の圏に同値である。
+従って $q\ne1$ の場合は、可換整曲面の通常の Zhang twist ではない。
+この判定は $q$ が一の根の場合にも適用される。
+
+\subsection{双対化双加群と半反標準関係}
+
+用いる twisted 半群環の事実を明記する。
+正規正値半群 $T$ の内部格子点が $v+T$ と書けるなら、
+$\kk^\sigma[T]$ は AS--Gorenstein で、balanced dualizing complex は
+内部単項式の双加群を階数分だけ移したものである。
+存在と Gorenstein 性は \cite[Theorems 3.2.7 and 3.2.9]{RZ2014} による。
+双加群の左右作用は、単項式局所化による局所コホモロジーの細次数計算から得られる。
+すなわち最高局所コホモロジーの非零次数は負の内部格子点であり、各成分は一次元である。
+その次数付き双対の基底を内部単項式と同定すると、左積と右積の比は
+$\chi(a,v)$ である。従って次数 $r$ の内部生成元に対し
+\begin{equation}\label{eq:quantum-semigroup-canonical}
+ \Omega\simeq{}_{\nu_v}A(-r),\qquad
+ \nu_v(z^a)=\chi(a,v)z^a.
+\end{equation}
+この記述は正則列による商ではなく、twisted 半群環そのものの canonical 双加群を計算している。
+
+\begin{theorem}\label{thm:normal-divisor-half-anticanonical}
+$B,D$ の balanced dualizing complex はそれぞれ $\Omega_B[4]$、$\Omega_D[3]$ であり、
+\begin{equation}\label{eq:normal-divisor-canonical-identities}
+ \Omega_B\simeq I\otimes_B I,\qquad
+ \Omega_D\simeq I/I^2.
+\end{equation}
+従って \eqref{eq:normal-divisor-exact} の正規 Cartier 因子は、双加群の意味で半反標準である。
+\end{theorem}
+\begin{proof}
+$B$ の半群は
+$T_B=\{a\in\mathbb N^5:\deg a\in\mathbb Ns\}$ であり、階数四である。
+その相対内部は五座標が全て正である点からなり、
+\[
+ T_B^\circ=u+T_B,\qquad u=(1,1,1,1,1),\qquad\deg u=2s.
+\]
+従って \eqref{eq:quantum-semigroup-canonical} により
+$\Omega_B\simeq{}_{\nu_u}B(-2)$ である。
+一方 $I\simeq{}_{\nu_g}B(-1)$ であり、
+\[
+ 2m_1-u=d,\qquad \chi(-,d)=1
+\]
+から $\nu_g^2=\nu_u$ を得る。
+テンソル積の乗法写像は $I\otimes_BI\simeq g_\zeta^2B$ を与え、
+生成元 $g_\zeta^2$ を内部単項式 $z^u$ へ送る写像は、次数と左右作用をともに保つ。
+これが第一の同型である。
+
+$D$ の半群は、\eqref{eq:dp7-polygon} の座標で
+\[
+ T_D=\{(i,j,n)\in\mathbb Z^3:
+ i,j\ge0,\ i,j\le2n,\ i+j\le3n\}
+\]
+であり、$T_D^\circ=(1,1,1)+T_D$ である。
+この内部生成元は $tab$、すなわち $x_2x_3e$ と $x_1w$ の共通 $G$ 次数に対応する。
+従って $\Omega_D\simeq{}_{\nu_g}D(-1)$ である。
+\eqref{eq:normal-divisor-exact} から $I/I^2\simeq{}_{\nu_g}D(-1)$ なので第二の同型を得る。
+一般パラメータの場合も同じ細格子計算であり、通常の Zhang twist への置換を必要としない。
+\end{proof}
+
+右加群圏での Serre 関手は、ここで表示した双加群との右テンソル積で記述する。
+特に左捩り $\nu_g$ を、理由なく同じ向きの右捩りで置き換えてはならない。
+また、$I^{-1}$ は逆 Serre の三次元分の移動を除いた部分の平方根を与えるが、
+それを正規化自己同型を伴わない Cox 添字の単なる三移動と同一視しない。
+
+\subsection{曲面圏の滑らかさと del Pezzo 性}
+
+\begin{theorem}\label{thm:quantum-dp7-smooth}
+$\zeta\ne0$ と \eqref{eq:normal-binomial-parameters} を満たす全てのパラメータに対し、
+$\operatorname{qgr}D$ は Ext 有限でホモロジー次元二の非可換射影曲面である。
+その導来圏の Serre 関手は
+\[
+ \mathbb S_D(M)=(M\mathbin{\otimes_D}\Omega_D)[2]
+\]
+であり、$\Omega_D^{-1}$ による自己同値は ample である。
+反標準 Hilbert 関数は $1+7n(n+1)/2$ であり、この意味で次数七の非可換 del Pezzo 曲面を得る。
+\end{theorem}
+\begin{proof}
+まず有限ホモロジー次元を、Serre 双対性を用いずに示す。
+五頂点の正規元を $p_1,\ldots,p_5$ と書く。
+任意の $r>0$ について $(p_1^r,\ldots,p_5^r)$ は高次数の全ての単項式を含む。
+実際 $nP$ の点を頂点の非負実係数の和として表すと係数の和は $n$ であり、
+$n\ge5r$ ならいずれかの係数が $r$ 以上である。
+その頂点を $r$ 回除いた整数点は $(n-r)P$ に入り、半群の正規性から必要な単項式で割り切れる。
+従って五つの Ore 局所化は $\operatorname{QGr}D$ 上で完全かつ共同保守的である。
+
+各 $D[p_i^{-1}]$ は次数一の可逆元を持つので強次数付きであり、
+その次数付き加群圏は次数零の量子平面の加群圏と同値である。
+局所化 $L_i$ の右随伴 $j_{i*}$ は、強次数付きの誘導、制限、torsion 商を合成した関手で、完全である。
+局所化が完全なので、この右随伴は単射加群を単射対象へ送る。
+同じことは全ての交叉 chart に成立する。
+正規単項式の局所化は互いに可換であり、各対象には有限の増大 Čech 複体
+\[
+ 0\longrightarrow M\longrightarrow
+ \bigoplus_i j_{i*}L_iM\longrightarrow
+ \bigoplus_{i<j}j_{ij*}L_{ij}M\longrightarrow\cdots
+ \longrightarrow j_{12345*}L_{12345}M\longrightarrow0
+\]
+がある。各 $L_i$ を適用すると添字 $i$ の挿入で縮約されるので、共同保守性から完全である。
+交叉 chart の大域次元は二以下であり、右随伴が完全で単射性を保つため、
+各 Čech 項の単射次元は二以下である。
+Čech の長さは四なので $\operatorname{QGr}D$ の大域次元は六以下となる。
+
+次に双対性を適用する。$D$ は noetherian な正値 twisted 半群環であり、
+balanced dualizing complex $\Omega_D[3]$ を持つ。
+特に $\chi$ と有限局所コホモロジー次元を満たす
+\cite{RZ2014,YZ1997}。
+今証明した有限大域次元と
+\cite[Theorem A.4 and Corollary A.5]{dNVdB2004}
+により、全ての bounded coherent 対象に対して Serre 双対性が成立し、
+Serre 関手は $-\otimes_D\Omega_D[2]$ である。
+$\Omega_D$ は可逆なので、そのテンソル積は coherent heart 上完全である。
+従って $r>2$ に対して
+\[
+ \operatorname{Ext}^r(M,N)^*
+ =\operatorname{Hom}(N,M\otimes_D\Omega_D[2-r])=0.
+\]
+一方、$\operatorname{Hom}(\OO,\OO)=\kk$ の双対性から
+$\operatorname{Ext}^2(\OO,\Omega_D)=\kk$ であり、ホモロジー次元は正確に二である。
+Hom と Ext の有限性も $\chi$ から従う。
+実際、$\OO(n)$ から coherent 対象への Ext は局所コホモロジーの各次数成分として有限次元であり、
+一般の有限生成加群を有限生成次数付き自由加群で必要な長さだけ分解すれば、
+各固定 Ext 次数における有限性へ帰着できる。
+
+$\Omega_D\simeq{}_{\nu_g}D(-1)$ なので、反標準自己同値による $\OO$ の軌道は
+通常の $\OO(n)$ の軌道と同型である。
+正規化自己同型は次数を保ち shift と可換するから、通常の ample 条件を満たす。
+\eqref{eq:normal-divisor-hilbert} の二次係数が次数七を与える。
+\end{proof}
+
+三様体側にも同じ議論が適用できる。
+$(a,b,c)=(x_2/x_1,x_3/x_1,w/(ex_1))$ と $t=ex_1^2$ を使うと、
+$B$ の次数一多面体は
+\[
+ P_B=\{(i,j,k):i,j,k\ge0,\ k\le1,\ i+j+k\le2\}
+\]
+であり、六頂点は
+$(0,0,0),(2,0,0),(0,2,0),(0,0,1),(1,0,1),(0,1,1)$ である。
+それぞれの接錐の原始基底に対応する次数零の生成元は
+\[
+ \begin{gathered}
+ (a,b,c),\quad(a^{-1},a^{-1}b,a^{-1}c),\quad
+ (b^{-1},ab^{-1},b^{-1}c),\\
+ (a,b,c^{-1}),\quad
+ (a^{-1},a^{-1}b,ac^{-1}),\quad(b^{-1},ab^{-1},bc^{-1})
+ \end{gathered}
+\]
+と取れる。全て指数行列の行列式の絶対値が一なので、六 chart は三変数 skew 多項式環である。
+六正規頂点切断による Čech 複体は上と同じ理由で完全であり、
+まず $\operatorname{QGr}B$ の大域次元が八以下と分かる。
+$\Omega_B[4]$ と \cite[Appendix A]{dNVdB2004} から
+\[
+ \mathbb S_B(M)=(M\otimes_B\Omega_B)[3]
+\]
+を得て、$\operatorname{qgr}B$ のホモロジー次元は正確に三となる。
+従って定理\ref{thm:normal-divisor-half-anticanonical} の同型は実際に
+\[
+ (-\otimes_B I^{-1})^2\simeq\mathbb S_B^{-1}[3]
+\]
+という逆 Serre の平方根を与える。
+
+\subsection{八生成元の表示と有限窓}
+
+上の一パラメータ代表では
+\[
+ u_i u_j=q^{\det(p_i,p_j)}u_j u_i\qquad(i<j)
+\]
+という二十八個の交換関係を持つ。
+残る十四個の二次関係は次の可換二項式を cocycle で捩ったものである。
+\begin{align*}
+&u_0u_3-u_1^2, &&u_0u_4-u_1u_2, &&u_0u_5-u_2^2,\\
+&u_0u_6-u_2u_3, &&u_0u_7-u_2u_4, &&u_1u_4-u_2u_3,\\
+&u_1u_5-u_2u_4, &&u_1u_6-u_3u_4, &&u_1u_7-u_4^2,\\
+&u_2u_6-u_4^2, &&u_2u_7-u_4u_5, &&u_3u_5-u_4^2,\\
+&u_3u_7-u_4u_6, &&u_4u_7-u_5u_6.&&
+\end{align*}
+正確には、表示された $u_i u_j-u_k u_l$ を
+\[
+ u_i u_j-q^{-p_{i,2}p_{j,1}+p_{k,2}p_{l,1}}u_k u_l
+\]
+で置き換える。
+可換側の十四式は lex 順序で二次 Gröbner 基底をなし、初項は全て squarefree である。
+対応する三角形は
+\[
+ (0,1,2),\ (1,2,3),\ (2,3,4),\ (2,4,5),\
+ (3,4,6),\ (4,5,6),\ (5,6,7)
+\]
+で、全て単模であり $P$ を三角形分割する。
+従って半群は正規で次数一生成、関係は上の十四式で尽くされる。
+cocycle twist は単項式の標準形を保つので、量子側でも上の四十二式が全関係を生成する。
+$\dim D_2=22$ より四十二式は極小である。
+二次 Gröbner 性から Koszul 性も従うが、AS 正則性を意味しない。
+
+型 II の六頂点を商へ制限した通常の切断窓の次元行列は
+\[
+ \begin{pmatrix}
+ 1&3&6&8&13&19\\
+ 0&1&3&4&8&13\\
+ 0&0&1&1&4&8\\
+ 0&0&0&1&3&6\\
+ 0&0&0&0&1&3\\
+ 0&0&0&0&0&1
+ \end{pmatrix}.
+\]
+全次元は百八、極小矢印は十五本、極小関係は十五本である。
+関係数は $(0,2),(0,3),(1,4),(2,5),(3,5)$ において順に $3,1,7,1,3$ となる。
+これは商の有限表示としての窓であり、制限した六対象が曲面上 tilting であるとは主張しない。
+実際、可換特殊化の型 II 制限には高次 Ext が存在する。
+
+\subsection{半古典像と Ore 型に対する障害}
+
+$q_{ij}=\exp(\hbar c_{ij})$ として正規性条件を一次化すると、
+$(a,b,c)$ の対数 Poisson 行列は
+\[
+ (c_{12}-c_{13}+c_{23})
+ \begin{pmatrix}0&1&1\\-1&0&-1\\-1&1&0\end{pmatrix}
+\]
+である。従ってこの族の幾何学的な Poisson パラメータは一本であり、
+$c/(ab)=WX_1/(X_2X_3)$ は Casimir である。
+これは滑らかな半反標準因子を持つ全ての Poisson 構造の量子化ではなく、
+二次曲面鉛筆成分とトーリック対数成分の交叉にある明示的部分族である。
+
+対して中心固定成分の Ore 表示
+$[w,x_i]=eQ_i(x)$、$x_i,e$ が可換、を考える。
+$g=wx_1-ex_2x_3$ に対して
+\[
+ [x_i,g]=-eQ_i(x)x_1.
+\]
+$g$ が正規なら右辺は $(g)$ に属する。
+しかし Ore 多項式の $w$ 次数は積について加法的であり、
+$g$ の $w$ 次数は一なので、$(g)$ と可換係数環の交わりは零である。
+従って全ての $Q_i$ が零になる。
+同じ議論は $w\ell(x)+eq(x)$、$\ell\ne0$ に成立する。
+この最後の議論が排除するのは固定した Ore 表示内の正規多項式であり、
+一般の形式的イデアルや未知の表示についての不可能性を、これだけからは主張しない。
+
+\begin{remark}
+\texttt{scripts/normal\_divisor.py} は正規条件の整数格子、canonical character の平方関係、
+全次数 Hilbert 恒等式、五 chart、十四式の Gröbner 基底と単模分割、
+および有限窓の矢印・関係数を正確に再現する。
+上の Čech・双対性・閉埋め込みの証明は本文の議論であり、計算コードによる形式証明ではない。
+\end{remark}

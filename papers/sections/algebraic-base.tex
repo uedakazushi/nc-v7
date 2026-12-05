@@ -1,0 +1,194 @@
+% !TeX root = ../nc-v7.tex
+\section{十一の形式枝を同時に載せる代数的局所族}
+\label{sec:algebraic-base}
+
+定理\ref{thm:algebraic-quantization}は、指定した Poisson テンソルに沿う曲線を与える。
+ここでは有限窓の結合積の方程式から、全ての形式枝を同時に扱う代数的局所基底を構成する。
+以下の基底は非可換代数の同型類を一意に表示する fine moduli 空間ではない。
+
+\subsection{有限個の積の変数と結合律}
+$V_{ij}=H^0(X,L_j-L_i)$ $(0\leq i<j\leq5)$ とし、
+$S=\bigoplus_i\kk e_i$、$V=S\oplus\bigoplus_{i<j}V_{ij}$ と置く。
+対角と単位の積を固定した $S$ 相対正規化 Hochschild cochain 空間は
+\[
+ C^n_S=\bigoplus_{0\leq i_0<\cdots<i_n\leq5}
+ \operatorname{Hom}_{\kk}
+ \bigl(V_{i_0i_1}\otimes\cdots\otimes V_{i_{n-1}i_n},V_{i_0i_n}\bigr).
+\]
+$\dim V=123$、$\dim C^1_S=1521$、$\dim C^2_S=8268$、
+$\dim C^3_S=13698$ である。
+$C^2_S$ の元 $m$ に対し、各 $i<j<k<l$ における結合律
+\begin{equation}\label{eq:finite-associativity}
+ m_{ikl}\bigl(m_{ijk}(a,b),c\bigr)
+ -m_{ijl}\bigl(a,m_{jkl}(b,c)\bigr)=0
+\end{equation}
+を課したアフィンスキームを $M$ とする。
+これは $8268$ 変数に $13698$ 個の二次方程式を課した具体的な有限型スキームである。
+式の個数は独立な関係の個数を意味しない。
+古典 Cox 積を $\mu_0\in M$ と書く。
+
+基底変換群 $G=\prod_{i<j}\operatorname{GL}(V_{ij})$ が $M$ に作用する。
+$\delta:C^1_S\to C^2_S$ を $\mu_0$ による Hochschild 微分とし、
+$B^2=\im\delta$ と置く。
+相対複体は $S=\kk^6$ の separability により通常の Hochschild cohomology を計算する。
+$HH^0(\Lambda)=\kk$ と $\dim HH^1(\Lambda)=12$ から
+\[
+ \dim\ker\delta=(6-1)+12=17,\qquad \dim B^2=1504.
+\]
+従って $C^2_S=B^2\oplus W$ となる線形補空間を選ぶと $\dim W=6764$ である。
+代数的切片とその基点の局所環を
+\begin{equation}\label{eq:algebraic-slice}
+ Z=M\cap(\mu_0+W),\qquad B=\OO_{Z,\mu_0}
+\end{equation}
+と定める。
+この切片には $123$ 次元の標識付き代数の tautological な族がある。
+
+\begin{theorem}[代数的局所 miniversal 族]\label{thm:algebraic-local-base}
+上で構成した Noether 局所環 $B$ とその tautological な代数 $\Lambda_B$ は次を満たす。
+\begin{enumerate}
+\item $B$ の完備化は、非標準的に $\mathfrak P(X)$ の原点における完備局所環と同型である。
+従って $\dim_{\kk}\mathfrak m_B/\mathfrak m_B^2=36$ であり、
+被約完備基底には十一の既約枝がある。
+\item $\Lambda_B$ の逆 Serre 延長から、六周期の $\mathbb Z$ 代数 $\mathcal A_B$ が得られる。
+各 $\mathcal A_{ij}$ は有限自由 $B$ 加群で、古典型 II と同じ階数を持つ。
+\item $\Spec B$ の全ての点 $\mathfrak p$ に対し、剰余体 $\kappa(\mathfrak p)$ 上の
+ファイバー $\mathcal A_B\otimes_B\kappa(\mathfrak p)$ は四次元 AS 正則で、
+Gorenstein の添字移動六、同じ Hilbert 関数および
+命題\ref{prop:type-II-resolutions}の Betti 数を持つ。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$C^1_S=\ker\delta\oplus U$ を選び、
+$K=(1+U)\cap G$ とする。$G$ は各 corner の線形自己同型の開集合とみなす。
+作用写像
+\[
+ K\times(\mu_0+W)\longrightarrow C^2_S,\qquad (g,m)\longmapsto g\cdot m
+\]
+の $(1,\mu_0)$ における接写像は
+$U\oplus W\to B^2\oplus W$ の同型である。
+従ってこの写像はその点で \'etale である。
+結合律が基底変換で不変なことから、$M$ の逆像はスキームとして $K\times Z$ に等しい。
+従って $\widehat M_{\mu_0}$ は $\widehat Z_{\mu_0}$ と
+$1504$ 次元の形式円板との積である。
+
+局所 Artin 基底上での $S$ と corner 基底の持ち上げは常に可能であるから、
+$\widehat Z_{\mu_0}$ から標識付き代数の変形関手への写像は形式的に滑らかである。
+その接空間は $\ker(C^2_S\to C^3_S)/B^2=HH^2(\Lambda)$ と同型である。
+よってこれは miniversal hull であり、
+命題\ref{prop:formal-poisson-hull}と hull の一意性
+\cite[Proposition 2.9]{Schlessinger1968}から第一の主張を得る。
+この同型は形式的なもので、Poisson 座標による代数的な同型を指定しない。
+
+各 corner は $V_{ij}\otimes_{\kk}B$ なので有限自由であり、
+補題\ref{lem:directed-dvr-helix}は DVR に限らずこの局所環 $B$ に適用できる。
+その証明で使う有限自由複体の最小化に、$B$ の被約性や正則性は不要である。
+したがって全ての前向き Hom は次数零の有限自由 $B$ 加群で、
+任意の剰余体への導来基底変換と両立する。
+各剰余体上で full acyclic helix と AS 条件が得られ、階数も古典値を保つ。
+単純対象間の相対 bar 複体と型 II の次数ごとの純度を用いれば、
+定理\ref{thm:algebraic-quantization}と同じく Betti 数も保たれる。
+\end{proof}
+
+\subsection{Poisson スキームとの共通 \'etale 近傍}
+
+完備化の同型は、それ自体では指定した Poisson 座標による代数的な同型を与えない。
+しかし Artin の代数的近似により、共通の \'etale 近傍までは代数化できる。
+これを用いると、十一という枝の数を、適切に選んだ代数的局所基底の
+既約成分の数としても実現できる。
+
+\begin{corollary}\label{cor:etale-poisson-base}
+$\mathfrak P=\mathfrak P(X)$ を非被約構造も含む Jacobi スキームとする。
+有限型の点付き $\kk$ スキーム $(U,u)$ と、点付き \'etale 射
+\[
+ \psi:(U,u)\longrightarrow(\mathfrak P,0),\qquad
+ \phi:(U,u)\longrightarrow(Z,\mu_0)
+\]
+で、$\kappa(u)=\kk$ を満たすものが存在する。
+$B'=\OO_{U,u}$ とすると、$\phi$ による
+$\mathcal A_B$ の引き戻しは、定理\ref{thm:algebraic-local-base}の
+有限自由性、六周期性、全剰余体上の AS 正則性、および Betti 数を保つ。
+その可換点での Kodaira--Spencer 写像は
+\[
+ T_uU\xrightarrow{d\psi}T_0\mathfrak P
+ =H^0(X,\wedge^2T_X)\xrightarrow{\kappa_T}HH^2(\Lambda)
+\]
+に一致するように選べる。
+
+さらに $\Spec B'$ はちょうど十一個の代数的既約成分を持ち、
+それらは $\mathfrak P_{\mathrm{red}}$ の十一成分との基底変換によって得られる。
+従って、全十一成分に対応する実際の代数的局所 AS 族が、
+この一つの \'etale 局所基底上に存在する。
+\end{corollary}
+\begin{proof}
+$A=\OO_{\mathfrak P,0}$ と置く。
+前定理の二つの hull の比較は、変形関手への写像と両立する同型として選べる。
+そのため、完備局所環の同型
+\[
+ \widehat B\xrightarrow{\sim}\widehat A
+\]
+の接写像は、$Z$ の Kodaira--Spencer 同型と
+$\kappa_T$ による識別と両立する。
+有限型スキームの点での完備局所環が同型なら共通 \'etale 近傍が存在するという
+Artin\cite[Corollary (2.6)]{ArtinApprox1969} の結果を適用する。
+接写像も指定できることは、その証明において形式的な写像を
+最大イデアルの平方を法として近似することで分かる。
+より具体的には、$\mathfrak P$ の pointed \'etale 近傍 $U$ 上に、
+この一次ジェットを保つ写像 $\phi:U\to Z$ を得る。
+$\psi$ は \'etale なので $\widehat{\OO}_{U,u}=\widehat A$ であり、
+$\phi$ の完備局所環上の写像を上の形式同型と比較すると、
+接空間上で同型な完備 Noether 局所環の自己準同型になる。
+これは完備性から全射であり、Noether 環の全射自己準同型は同型なので、
+$\phi$ も $u$ で \'etale である。
+$U$ を縮めれば両方の射を \'etale とできる。
+族に関する主張は $B\to B'$ による基底変換と前定理から従う。
+
+$\mathfrak p_1,\ldots,\mathfrak p_{11}$ を $A$ の極小素イデアルとする。
+命題\ref{prop:formal-poisson-hull}の最後の議論により、
+各 $\widehat{A/\mathfrak p_a}$ は整域である。
+局所 \'etale 射 $A\to B'$ は忠実平坦で、剰余体はともに $\kk$ なので、
+\[
+ \widehat{B'/\mathfrak p_aB'}
+ \simeq\widehat{A/\mathfrak p_a}
+\]
+となる。Noether 局所環はその完備化へ単射であるから、
+$B'/\mathfrak p_aB'$ 自体が整域であり、$\mathfrak p_aB'$ は素イデアルである。
+忠実平坦性による収縮は $\mathfrak p_a$ に等しいので、
+これら十一個は相異なり、互いに包含関係を持たない。
+また平坦性は有限個のイデアルの交叉と両立するので、
+\[
+ \bigcap_a\mathfrak p_aB'
+   =\left(\bigcap_a\mathfrak p_a\right)B'
+\]
+は冪零イデアルである。
+従ってこれらが $B'$ の極小素イデアルの全てであり、主張を得る。
+\end{proof}
+
+\subsection{方程式を再生成する方法と構成の限界}
+各 $V_{ij}$ の基底を Cox 単項式の辞書順で固定する。
+$m_{ijk}$ の係数を $m_{ijk;a,b}^{c}$ と書けば、
+式\eqref{eq:finite-associativity}は
+\[
+ \sum_r m_{ijk;a,b}^{r}m_{ikl;r,c}^{d}
+ -\sum_s m_{jkl;b,c}^{s}m_{ijl;a,s}^{d}=0
+\]
+である。古典値は入力単項式の積が出力単項式に一致するとき一、それ以外は零である。
+行列 $\delta$ の転置を有理数体上で行簡約し、その pivot 列に対応する
+$1504$ 個の積の係数を古典値に固定すれば、式\eqref{eq:algebraic-slice}の補空間 $W$ を得る。
+単項式の出力次数と入力次数の差でブロックに分けると計算が小さくなる。
+
+付属の \texttt{deformation\_base.py} はこの手順を実装し、
+$\rank\delta=1504$ を正確な有理演算で確認する。
+全ての結合律と切片の条件を有限個の添字付き方程式として再生成できるため、
+大きな係数一覧を別途保存する必要はない。
+同コードは既約分解や Gröbner 基底を計算しておらず、
+十一枝と接空間三十六次元は上の変形理論および Poisson 分類による。
+
+ここで族を定めたのは有限型スキームの一点での局所環である。
+全てのファイバーに関する主張も $\Spec B$ のファイバーについてであり、
+ある単一の有限型 Zariski 開集合の全ファイバーへ一様に延長する主張ではない。
+切片 $Z$ について直接得た十一という数は完備化後の枝の数である。
+系\ref{cor:etale-poisson-base}の共通 \'etale 近傍では、
+局所基底の十一個の代数的既約成分まで得られる。
+$Z$ 自身の既約成分の数や、大域モジュライの成分数を同定したわけではない。
+この構成は全枝の代数的局所存在を解決するが、
+各枝を小さいパラメータと関係式で記述する分類問題を自動的には解決しない。

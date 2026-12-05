@@ -64,6 +64,36 @@ $S_p$ の一般の閉点における $\mathfrak P(X)$ の完備局所環は
 他の十成分はそれぞれ一般に被約である。
 \end{theorem}
 
+非可換側の主結果を先に述べる。$h$ を $\PP^3$ の超平面の引き戻し、
+$f$ を $X\to\PP^2$ の超平面の引き戻しとすると $-K_X=2h+2f$ である。
+直線束の full very strong 例外列は、共通 twist と helix 回転に加え、
+隣接する相互直交対象の交換を許すと次の二型で尽くされる：
+\[
+\begin{split}
+\mathrm{I}:&\quad(\OO,\OO(f),\OO(2f),\OO(h),\OO(h+f),\OO(h+2f)),\\
+\mathrm{II}:&\quad(\OO,\OO(f),\OO(2f),\OO(h+f),\OO(h+2f),\OO(h+3f)).
+\end{split}
+\]
+正確な同値関係と十五列の一覧は定理\ref{thm:v7-very-strong-classification}にある。
+型 II は helix の六頂点当たりの極小矢印十八本、極小関係式二十四個を持つ。
+型 I の二十一本・三十個と比較し、さらに単純加群の Betti 数の安定性を考慮して、
+本稿では型 II を固定する。どちらも添字差一だけでは生成されない。
+
+この固定により、形式変形の hull を Poisson スキームの原点での完備化と同定する
+命題\ref{prop:formal-poisson-hull}と、全ての Poisson テンソルに対する
+局所代数的 AS 正則量子化の定理\ref{thm:algebraic-quantization}を得る。
+ここで局所代数的とは、完備形式環だけでなく、有限型の滑らかな代数曲線の
+局所環上で族を構成するという意味である。
+明示的な PBW 族と、この一般的な存在定理は区別して記述する。
+定理\ref{thm:algebraic-local-base}では、さらに有限窓の結合律により
+全ての形式枝を同時に載せる代数的局所族を構成する。
+さらに Artin 近似で共通 \'etale 近傍に移ると、
+十一の代数的既約成分を持つ局所基底上で全ての族を同時に実現できる
+（系\ref{cor:etale-poisson-base}）。
+中心固定成分 $S_p$ についてはさらに、十五次元アフィン空間全体上の
+明示的な Ore 族の全ファイバーが AS 正則であることを証明する
+（系\ref{cor:global-center-as-family}）。
+
 \subsection{先行研究と本稿の範囲}
 Cerveau--Lins Neto \cite{CLN1996} は $\PP^3$ 上の次数二の余次元一葉層の
 六成分を分類した。Loray--Pereira--Touzet \cite[Theorems 6.1, 9.1]{LPT}
@@ -80,6 +110,22 @@ Poisson 爆発の基礎は Polishchuk \cite[Section 8]{Polishchuk} を参照で�
 この方法は例外型成分の境界に関する新しい文献の主張を入力としない。
 次数零・一次の葉層については \cite[Theorem 6.2]{LPT} を用いる。
 文献 \cite{AC2026} は例外型境界に関係するが、本稿の完全性の証明には依存しない。
+
+例外列について、Liu--Yang--Yu \cite[Theorems 4.4, 4.6]{LYY19} は
+一点爆発を含む三種類の三様体で直線束の full exceptional collection を分類した。
+本稿の十五列と二型は、その状況で very strong 条件を具体的な直線束コホモロジーへ
+翻訳した有限分類である。一般の例外列の分類を新たに行うと主張しない。
+用語は \cite{BS10,NV26} と比較し、採用する消滅条件を本文で明記する。
+
+量子化の入力は Van den Bergh の大域形式性 \cite{VdBFormality2007}、
+Lowen--Van den Bergh と Keller の Hochschild 複体の比較
+\cite{LVdB2005,KellerHochschild}、Artin の代数的近似 \cite{ArtinApprox1969}、
+および Okawa--Ueda の acyclic helix と AS 正則性の議論 \cite{OU2020} である。
+本稿ではこれらを有限窓の directed 代数と局所基底上の消滅保持に組み合わせる。
+形式量子化そのものを新しい一般定理とはせず、$V_7$ の十一枝、
+非被約構造、採用した生成列および明示的な PBW 表示との関係を具体化する。
+十一成分分類・横断長さ四およびこれらの応用と同一の主張に関する
+包括的な優先権確認は未了である。
 
 証明中の係数比較は付属の Python/SymPy コードで有理数体上再現できる。
 計算で得た接空間次元を既約分解の代用にせず、被覆の証明、族の既約性、

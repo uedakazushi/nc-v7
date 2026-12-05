@@ -1,35 +1,46 @@
-# V7 の Poisson 構造と非可換幾何
+# V7 の Poisson 構造と非可換変形
 
 2026-12-06 / v0.2
 
-**最初に [研究方針](00_research_plan.md) を読む。** 対象は複素三様体 `V7 = Bl_p P3`。現行主原稿は [papers/nc-v7.tex](papers/nc-v7.tex) であり、Poisson 構造の分類と Poisson スキームの局所構造を扱う。
+**最初に [研究方針](00_research_plan.md) を読む。** 複素三様体 `V7 = Bl_p P3` の Poisson 分類、直線束の very strong collection、対応する AS 正則 Z 代数の代数的変形を一つの研究として扱う。主原稿は [papers/nc-v7.tex](papers/nc-v7.tex)。
 
-## 現在の到達点
+## 現在の結果
 
-- 被約 Poisson 空間の十一既約成分を分類。アフィン次元は `17,15,15,14,13,13,12,12,12,12,11`。
-- 一次ジェット非零の開集合を四成分に完全分類。
-- 零一次ジェットを三次式とそれを保存する跡零線形ベクトル場へ帰着し、Jordan 型・全階数跳躍・境界を処理。
-- 中心を爆発点に固定した十五次元引き戻し成分は、一般に横断長さ四の平方零構造を持つ。他の十成分には滑らかな点を明示。
+- 被約 Poisson 空間の11成分。次元は `17,15,15,14,13,13,12,12,12,12,11`。中心固定15次元成分の一般横断構造は `(c1,c2,c3)^2` で切られた長さ4のスキーム。
+- full very strong 直線束列は共通 twist で15列、helix 回転までで3軌道。相互直交する隣接対象の交換も許すと2型。一般 mutation の同値類を数えたものではない。
+- 第二型 `(O,O(f),O(2f),O(h+f),O(h+2f),O(h+3f))` を採用。helix の6頂点当たり18矢印・24関係、AS次元4・指数6。両型とも添字差一だけでは生成されない。
+- 形式変形の miniversal hull は36変数・31 Jacobi二次式の原点完成環。11形式枝と非被約構造が非可換側にも残る。
+- 任意の Poisson 一次類を持つ AS 族を滑らかな代数曲線の局所環上に構成。さらに、全枝を載せる有限方程式の代数的局所 miniversal 族を構成。Poisson スキームとの共通 étale 近傍では、局所基底が11の代数的既約成分を持つ。Hilbert 関数と第二型の単純分解の全 Betti 数を保つ。
+- 中心固定成分全体を15次元アフィン空間上の一つの Ore AS 族として大域的に量子化。全剰余体ファイバーで AS4 と Betti 形を保持する。三平面が爆発点を通る対数成分の一般元には skew Cox の PBW 表示と局所 AS 正則性を与える。
 
-原稿に証明を記載し、主要分岐を独立に照合し、有理数体上の有限計算六本を実行した。日本語LuaLaTeXで22ページに組版し、主要ページを点検した。形式証明器による検証、外部査読、包括的な新規性確認は行っていない。
+原稿に証明があり、主要な論点を別担当でも照合した。正確な計算10本を実行し、日本語LuaLaTeXで41ページに組版して代表頁を確認した。形式証明器、外部査読、包括的な新規性確認は未実施。全 AS 代数の大域分類、一般族の noetherian 性・graded coherence、一般6周期族での3周期性の保存は結論に含めない。
 
-## 構成
+## 現行資料
 
 | ファイル | 役割 |
 | --- | --- |
-| `00_research_plan.md` | 研究の入口、目標、状態、次の課題、共通運用 |
-| `research/notes.md` | 有効な補足、障害、文献との関係 |
-| `papers/nc-v7.tex` | 日本語 LuaLaTeX の主原稿 |
-| `papers/sections/` | 主原稿の節。独立原稿ではない |
-| `papers/references.bib` | 確認した書誌情報 |
-| `scripts/` | 正確な線形代数、標本、階数の証明書 |
-| `research/reproduction.md` | 検証範囲、実行方法、依存関係 |
-| `build/nc-v7.pdf` | bundle に含める組版済み本文。Git 移行後は追跡しない |
+| [00_research_plan.md](00_research_plan.md) | 現在の目標・到達点・優先順位・共通運用 |
+| [papers/nc-v7.tex](papers/nc-v7.tex) | 日本語 LuaLaTeX の主原稿。分割節は `papers/sections/` |
+| [research/notes.md](research/notes.md) | Poisson 幾何と非可換化の着手点 |
+| [research/collections.md](research/collections.md) | 例外列の定義、同値関係、文献照合 |
+| [research/as-comparison.md](research/as-comparison.md) | 二型の比較、最小表示、Betti 形 |
+| [research/quantization.md](research/quantization.md) | 量子化の仮定・原典・局所性・明示族 |
+| [research/reproduction.md](research/reproduction.md) | 検証範囲、組版・計算の再現方法 |
+| [scripts/](scripts/) | 有理数上の証明書、有限方程式の生成 |
 
 ## 再生成
 
-Python 3 と SymPy で `python scripts/verify_all.py` を実行する。組版は LuaTeX-ja を含む TeX Live/MacTeX と latexmk を用い、ルートで `latexmk` を実行する。出力先は `build/`。VS Code では推奨の LaTeX Workshop 拡張と同梱設定を使う。
+Python 3 と SymPy を用いる。
 
-## 管理段階
+```sh
+python -m pip install -r requirements.txt
+python scripts/verify_all.py
+```
 
-ユーザーが作成した [uedakazushi/nc-v7](https://github.com/uedakazushi/nc-v7) のmainで管理する。主原稿と計算ソースを追跡し、PDF・ZIP・キャッシュは追跡しない。Poisson分類とvery strong collectionの比較、対応するAS-regular Z-algebraの代数的変形を同じ研究一式で扱う。Libraryへの定常的二重保存は行わない。
+有限窓の結合積切片の全方程式は `python scripts/deformation_base.py --equations` で JSON lines として再生成できる。大きな出力は Git には収録しない。
+
+LuaTeX-ja を含む TeX Live/MacTeX と latexmk により、ルートで `latexmk` を実行する。`build/nc-v7.pdf` と SyncTeX が生成される。VS Code の LaTeX Workshop 用設定を同梱する。
+
+## 管理
+
+[uedakazushi/nc-v7](https://github.com/uedakazushi/nc-v7) の main を正本とする。ソースと再現資産を追跡し、PDF・ZIP・キャッシュは追跡しない。研究の区切りでは対象研究を保存してから [research-hub](https://github.com/uedakazushi/research-hub) の該当項目を更新する。

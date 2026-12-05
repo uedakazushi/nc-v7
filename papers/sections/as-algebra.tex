@@ -1,0 +1,247 @@
+% !TeX root = ../nc-v7.tex
+\section{AS 正則 $\mathbb Z$ 代数に適した生成列の選択}
+\label{sec:as-algebra}
+
+前節の二型を単に全 Hom 空間の次元で比較するのでなく，極小生成元，
+関係式，単純加群の分解を比較する．結論として本研究では型 II
+\[
+ (L_0,\ldots,L_5)
+ =(\OO,\OO(f),\OO(2f),\OO(h+f),\OO(h+2f),\OO(h+3f))
+ \tag{II}
+\]
+を採用する．ただし，どちらの型も添字差一の成分だけでは生成されない．
+通常の次数一生成の四次元 AS 正則代数の分類へ，そのまま帰着するわけではない．
+
+\subsection{規約と AS 条件}
+$L_{i+6}=L_i\otimes\omega_X^{-1}$ と延長し，
+\[
+ \mathcal A_{ij}=\operatorname{Hom}_X(L_i,L_j)\quad(i\le j),
+ \qquad \mathcal A_{ij}=0\quad(i>j)
+\]
+とする．積は前から後への写像の合成とし，
+$e_i\mathcal A e_j=\mathcal A_{ij}$，$P_i=e_i\mathcal A$ と書く．
+この行列規約で $\Lambda=\mathcal A|_{\{0,\ldots,5\}}$ は，通常の写像合成を
+積とする $\operatorname{End}_X(\bigoplus L_i)$ の反対代数である．
+これは左右の規約の問題であり，以後の単純右加群を $S_i$ と書く．
+
+ここで用いる AS 正則性は，局所有限で連結な正の $\mathbb Z$ 代数についてのもので，
+有限大域次元，多項式増大，および
+\begin{equation}\label{eq:as-gorenstein-v7}
+ \operatorname{Ext}^r_{\operatorname{Gr}\mathcal A}(S_i,P_j)
+ =\begin{cases}\kk&r=4,\ j=i+6,\\0&\text{その他}\end{cases}
+\end{equation}
+を含む．次数一生成性は定義に加えない．
+以下の分解は，この意味での四次元，Gorenstein の添字移動六の型を指定する．
+
+\begin{proposition}\label{prop:v7-as-regular}
+型 I と型 II の可換 helix $\mathbb Z$ 代数は四次元 AS 正則であり，
+Gorenstein の添字移動は六である．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:v7-very-strong-classification}から両者の helix は acyclic である．
+生成列の fullness により，有限の directed 圏は smooth かつ proper である．
+その Serre 関手を $\mathbb S$ とすると
+$\theta=\mathbb S^{-1}[3]$ が反標準 twist に対応する．
+Okawa--Ueda \cite{OU2020} の式 (23)--(25) と Definition 4 に続く議論を適用すると，
+この acyclic helix の代数は有限大域次元を持ち，
+単純加群から射影加群への Ext はちょうど \eqref{eq:as-gorenstein-v7} となる．
+有限極小射影分解の最終項に現れる $P_j$ の恒等成分は，
+双対複体において正次数の微分の像に入らない．
+従って \eqref{eq:as-gorenstein-v7} により分解の長さは四で，最後の項は $P_{i+6}$ である．
+単純加群の射影次元から大域次元への移行も，noetherian 性を仮定せずに行える．
+実際，六周期性を用いて
+\[
+ B_n=\bigoplus_{0\le i,j<6}\mathcal A_{i,j+6n}\qquad(n\ge0)
+\]
+とまとめると，$B$ は $B_0=\Lambda$ が有限次元である通常の $\mathbb N$ 次数付き代数となり，
+$\operatorname{Gr}B\simeq\operatorname{Gr}\mathcal A$ である．
+その graded radical を $J_{\mathrm{gr}}B$ とすると
+$B/J_{\mathrm{gr}}B\simeq\kk^6$ であるから，
+Reyes--Rogalski \cite[Proposition 3.18(2),(3)]{RR2022} により
+大域次元は六個の単純加群の射影次元の最大値，すなわち四に等しい．
+この議論は任意の基礎体 $K$ 上でも成立する．
+特に後の量子化族の一般ファイバーでは，$B_0$ が有限次元で
+$B/J_{\mathrm{gr}}B\simeq K^6$ が分離的であるため，同じ結果を適用できる．
+これは tilting であることだけから AS 条件を推測する議論ではなく，
+acyclicity と逆 Serre bimodule の perfect 性を使っている．
+最後に，後述の切断空間の式から $\dim\mathcal A_{i,i+n}=O(n^3)$ であり，
+増大は多項式的である．
+\end{proof}
+
+\subsection{Cox 単項式と極小矢印}
+Cox 環を
+\[
+ R=\kk[x_0,x_1,x_2,u,v],\qquad
+ \deg x_a=f,\quad\deg u=h,\quad\deg v=h-f
+\]
+と表示する．$a\ge0$ に対して
+\begin{equation}\label{eq:cox-h0-v7}
+ H^0(X,\OO(ah+bf))=R_{(a,b)},\qquad
+ \dim R_{(a,b)}=\sum_{r=0}^{a}\binom{b+r+2}{2}_{+}
+\end{equation}
+である．ここで $\binom{n+2}{2}_{+}$ は $n\ge0$ なら通常の二項係数，
+$n<0$ なら零を意味する．$a<0$ の切断空間は零である．
+この表示は射影束の順像の分解から得られ，積は単項式の通常の積である．
+
+型 II では $L_{i+3}=L_i(h+f)$ であり，極小矢印は次で尽くされる．
+\begin{center}
+\begin{tabular}{ccll}
+\toprule
+$i\bmod3$&行き先&切断&本数\\\midrule
+0&$i+1$&$x_0,x_1,x_2$&3\\
+1&$i+1$&$x_0,x_1,x_2$&3\\
+1&$i+2$&$u$&1\\
+2&$i+1$&$v$&1\\
+2&$i+2$&$u$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+従って三頂点当たり九本，六頂点当たり十八本である．
+任意の切断単項式をこれらで生成できることは，最初の因子を取り除く帰納法で示せる．
+$i\equiv0$ から出る非定数単項式には必ず $x_a$ が含まれる．
+$i\equiv1$ では $x_a$ があればそれを取り除き，なければ唯一の極小の場合が
+$i\to i+2$ の $u$ である．
+$i\equiv2$ では $v$ があれば $i\to i+1$ を用い，
+なければ $i\to i+2$ の $u$ を取り除ける．
+各矢印の単項式は中間添字を通って分解できないため，生成系は極小である．
+
+型 I の極小矢印も同じ方法で得られる．
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$i\bmod6$&極小矢印\\\midrule
+0&$i\to i+1$ に三つの $x_a$，$i\to i+3$ に $u$\\
+1&$i\to i+1$ に三つの $x_a$，$i\to i+2$ に $v$，$i\to i+3$ に $u$\\
+2&$i\to i+2$ に $v$，$i\to i+3$ に $u$\\
+3&$i\to i+1$ に三つの $x_a$\\
+4&$i\to i+1$ に三つの $x_a$\\
+5&$i\to i+1$ に $u,vx_0,vx_1,vx_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここでも単項式に $x_a$，$u$，$v$ のいずれが含まれるかで最初の矢印を選べる．
+例えば $i\equiv5$ では $u$ がなければ $v$ と少なくとも一つの $x_a$ があるので，
+$vx_a$ を取り除ける．六頂点当たり二十一本で，添字差三の矢印が必要である．
+
+型 I では $\mathcal A_{2,3}=0$ である．型 II でも
+$\mathcal A_{1,2}\mathcal A_{2,3}$ は
+$H^0(\OO(h))$ の三次元部分空間 $\langle vx_0,vx_1,vx_2\rangle$ であり，
+残る $u$ は生成されない．従って両型とも添字差一だけによる生成性を持たない．
+
+\subsection{型 II の関係式と単純加群の分解}
+次の関係式では，語を左から右へ辿る経路と解釈する．
+文字の出発点は行の $i$ と，直前までの経路により決まる．
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+$i\bmod3$&終点&極小関係式&個数\\\midrule
+0&$i+2$&$x_a x_b-x_b x_a$，$a<b$&3\\
+1&$i+3$&$x_a u-u x_a$&3\\
+1&$i+3$&$x_a v x_b-x_b v x_a$，$a<b$&3\\
+2&$i+4$&$u x_a v-v x_a u$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+これらは Cox 単項式の同一視であり，すべて零になる．
+矢印の経路長については二次関係と三次関係が混在する．
+添字差については二，三，四の関係である．
+
+\begin{proposition}\label{prop:type-II-resolutions}
+型 II の代数は上の矢印と関係式で表示される．単純右加群の極小分解は，
+$i\bmod3$ に応じて次の通りである：
+\begin{align*}
+ i\equiv0:\quad
+ 0&\longrightarrow P_{i+6}
+ \longrightarrow P_{i+4}\oplus P_{i+5}
+ \longrightarrow P_{i+2}^{\oplus3}
+ \longrightarrow P_{i+1}^{\oplus3}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0,\\
+ i\equiv1:\quad
+ 0&\longrightarrow P_{i+6}
+ \longrightarrow P_{i+4}\oplus P_{i+5}^{\oplus3}
+ \longrightarrow P_{i+3}^{\oplus6}
+ \longrightarrow P_{i+1}^{\oplus3}\oplus P_{i+2}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0,\\
+ i\equiv2:\quad
+ 0&\longrightarrow P_{i+6}
+ \longrightarrow P_{i+5}^{\oplus3}
+ \longrightarrow P_{i+4}^{\oplus3}
+ \longrightarrow P_{i+1}\oplus P_{i+2}
+ \longrightarrow P_i\longrightarrow S_i\longrightarrow0.
+\end{align*}
+従って六頂点当たりの極小関係式は二十四個である．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:v7-as-regular}により分解の長さと最後の項が分かる．
+極小分解を $\operatorname{Hom}_{\mathcal A}(-,\mathcal A)$ で双対化すると，
+添字 $i+6$ の左単純加群の極小分解となる．
+従って第三項の射影加群は，頂点 $i+6$ へ入る矢印によって決まる．
+第一項は既に求めた出る矢印で決まるので，残る第二項は Hilbert 行列の逆から決まる．
+
+$H_{ij}=\dim\mathcal A_{ij}$ とすると，逆行列の第 $i$ 行の
+$i,i+1,\ldots,i+6$ 成分は順に
+\[
+ \begin{array}{c|rrrrrrr}
+ i\bmod3&0&1&2&3&4&5&6\\\hline
+ 0&1&-3&3&0&-1&-1&1\\
+ 1&1&-3&-1&6&-1&-3&1\\
+ 2&1&-1&-1&0&3&-3&1
+ \end{array}
+\]
+であり，それ以後は零である．
+式\eqref{eq:cox-h0-v7}を代入すればこの逆行列恒等式をすべての添字で確認できる．
+具体的には $b\ge0$ の範囲では
+\[
+ \dim R_{(a,b)}=\binom{a+b+3}{3}-\binom{b+2}{3}
+\]
+であるから，各六周期の剰余ごとに三次多項式の恒等式となる．
+付属コードはこの無限の末尾を記号的に証明し，小さい添字だけを別に直接確認する．
+これにより表示した第二項の個数と位置が確定する．
+上の関係式は，同じ単項式を与える経路について，始めまたは終わりの矢印を共有する
+短い関係から生成される同一視を除いて独立である．
+それぞれ異なる単項式，あるいは独立な二経路の差を与え，
+今求めた極小関係式の個数と一致する．従ってこれらが全関係式を生成する．
+\end{proof}
+
+\subsection{比較と変形に対する利点}
+同じ計算を型 I に適用すると，六頂点当たりの矢印は二十一，関係式は三十となる．
+比較をまとめる．
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+比較項目&型 I&型 II\\\midrule
+$\dim\Lambda$&78&123\\
+有限六頂点 quiver の極小矢印&17&15\\
+有限六頂点 quiver の極小関係式&15&12\\
+helix の六頂点当たり極小矢印&21&18\\
+helix の六頂点当たり極小関係式&30&24\\
+生成元の最大添字差&3&2\\
+可換モデルの添字周期&六&三\\
+\bottomrule
+\end{tabular}
+\end{center}
+全 Hom 空間は型 I の方が小さいが，生成元と関係式による分類では型 II の方が簡潔である．
+さらに，型 II には次の利点がある．
+
+\begin{corollary}\label{cor:type-II-betti-deformation}
+型 II の可換モデルでは，各順序対 $(i,j)$ について
+$\operatorname{Ext}^r(S_i,S_j)$ が非零となる次数 $r$ は高々一つである．
+従って，局所基底上の変形において対応する単純対象間の相対 Ext 複体が perfect で導来基底変換と両立し，
+特殊ファイバーがこのモデルであれば，その複体は同じ一次数の有限自由加群に限られる．
+特に，この仮定の下で上の極小分解の Betti 数は保たれる．
+\end{corollary}
+\begin{proof}
+分解の各項の添字集合は互いに交わらないので，第一の主張を得る．
+第二は局所環上の perfect 複体に対する derived Nakayama から従う．
+\end{proof}
+
+型 I では，例えば $i\equiv1\pmod6$ に対して同じ $P_{i+3}$ が
+第一項に一つ，第二項に三つ現れる．従って同じ Ext 複体の二次数間での相殺を，
+この議論だけでは排除できない．これは実際に相殺が起こると主張するものではなく，
+型 II の分解形を固定するための論拠が強いという比較である．
+
+可換モデルの三周期性は $\omega_X^{-1}$ の平方根 $\OO(h+f)$ による追加の構造である．
+一般の非可換変形でこの平方根となる自己同値が存在することは仮定しない．
+以後の分類対象は六周期の逆 Serre 延長を持つ型 II の AS 正則 $\mathbb Z$ 代数とし，
+三周期性を保つ族はその部分問題として扱う．
+上の比較と \texttt{helix\_algebra.py} による正確な計算は，この選択の根拠を与える．

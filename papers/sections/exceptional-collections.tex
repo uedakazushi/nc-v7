@@ -1,0 +1,229 @@
+% !TeX root = ../nc-v7.tex
+% 2026-12-06 / v0.2. Primary definitions and exact enumeration checked.
+\section{直線束の very strong 例外列}
+\label{sec:exceptional-collections}
+
+この節では非可換モデルの生成列を固定する。
+$h=H$ を $\PP^3$ の超平面の引き戻し，$f=H-E=q^*\OO_{\PP^2}(1)$ と置く。
+従って
+\[
+ X=\PP_{\PP^2}(\OO\oplus\OO(1)),\qquad
+ \operatorname{Pic}(X)=\mathbb Zh\oplus\mathbb Zf,\qquad
+ -K_X=2h+2f.
+\]
+射影化の規約は $q_*\OO_X(h)=\OO\oplus\OO(1)$ とする。
+以下では除子 $D$ と直線束 $\OO_X(D)$ を略記上同一視する。
+
+直線束からなる長さ六の例外列の分類と充満性は
+Liu--Yang--Yu\cite[Theorems 4.4 and 4.6]{LYY19} により既知である。
+本節はその中から very strong 条件を満たす有限部分を取り出し，
+採用する同値関係を明確にするものである。
+特に「二型」という結論には，helix の回転に加えて直交対象の交換が必要である。
+
+\subsection{強さの条件と同値関係}
+
+\begin{definition}\label{def:very-strong-v7}
+充満例外列 $\mathcal E=(L_0,\ldots,L_5)$ が \emph{very strong} であるとは
+\begin{equation}\label{eq:very-strong-v7}
+ \operatorname{Ext}^{k}_X(L_i,L_j\otimes\omega_X^{-m})=0
+ \qquad(0\le i,j\le5,\ m\ge0,\ k\ne0)
+\end{equation}
+を満たすこととする。
+\end{definition}
+これは Nordskova--Van den Bergh\cite[Definition 4.23]{NV26} の消滅条件を
+そのまま用いた定義であり，同論文の曲面に固有な傾きの判定は使わない。
+
+$L_{i+6}=L_i\otimes\omega_X^{-1}$ によって両側無限列を作ると，
+これは Bridgeland--Stern\cite[Definition 3.1 and Remark 3.2]{BS10} の
+型 $(6,4)$ の helix である。
+本稿では長さ六の各窓をその foundation と呼ぶ。
+式\eqref{eq:very-strong-v7} はこの helix が geometric，すなわち
+\[
+ \operatorname{Ext}^k_X(L_i,L_j)=0\qquad(i<j,\ k\ne0)
+\]
+であることと同値である。
+実際，両添字を周期六で移せば，この条件は
+$m\ge1$ の全ての組および $m=0,i<j$ の条件に一致し，
+残る組は例外性から従う。
+
+全ての foundation が strong である場合をここでは \emph{cyclic strong} と呼ぶ。
+一般には geometric より弱い条件である\cite[Section 3.1]{BS10}。
+以下のコホモロジー計算は，$X$ 上の直線束列に限れば両者が一致することも示す。
+
+同値関係に用いる操作は次の三つに限定する：
+\begin{enumerate}
+ \item 全ての項への同一直線束の tensor；
+ \item 回転 $(L_0,\ldots,L_5)\mapsto
+       (L_1,\ldots,L_5,L_0\otimes\omega_X^{-1})$；
+ \item $\operatorname{Ext}^{\bullet}(L_i,L_{i+1})=
+       \operatorname{Ext}^{\bullet}(L_{i+1},L_i)=0$ の場合の隣接二項の交換．
+\end{enumerate}
+一般の mutation による分類を主張するものではない。
+
+\subsection{許される差の有限集合}
+
+$D=ah+bf$ と書く。射影束の公式と相対 Serre 双対性から
+\begin{align}
+ a\ge0:&\quad q_*\OO_X(D)=\bigoplus_{r=0}^{a}\OO_{\PP^2}(b+r),
+                    \qquad R^1q_*\OO_X(D)=0,\label{eq:v7-cohom-positive}\\
+ a=-1:&\quad Rq_*\OO_X(D)=0,\label{eq:v7-cohom-minus-one}\\
+ a\le-2:&\quad q_*\OO_X(D)=0,\qquad
+ R^1q_*\OO_X(D)=\bigoplus_{r=0}^{-a-2}\OO_{\PP^2}(b-1-r).
+ \label{eq:v7-cohom-negative}
+\end{align}
+最後の式では $\omega_{X/\PP^2}=\OO_X(-2h+f)$ を用いた。
+従って全コホモロジーが零となる直線束は
+\begin{equation}\label{eq:v7-acyclic}
+ \{(-1,b):b\in\mathbb Z\}\ \cup\
+ \{(0,-2),(0,-1),(1,-2),(-2,-1),(-2,0),(-3,0)\}
+\end{equation}
+に尽きる。
+また高次コホモロジーが零となる条件は
+\begin{equation}\label{eq:v7-higher-zero}
+ \begin{cases}
+ b\ge-2,&a\ge0,\\
+ \text{任意の }b,&a=-1,\\
+ b\le0\text{ かつ }a+b\ge-3,&a\le-2
+ \end{cases}
+\end{equation}
+である。
+
+\begin{proposition}\label{prop:v7-permitted-differences}
+長さ六の直線束の列 $(\OO_X(D_0),\ldots,\OO_X(D_5))$ が very strong
+充満例外列であるための必要十分条件は，任意の $i<j$ に対して
+$D_j-D_i$ が次の十三点の集合に属することである：
+\begin{equation}\label{eq:v7-difference-set}
+ \mathcal D=
+ \{(-1,2),(0,1),(0,2),(2,0),(2,1),(3,0)\}
+ \cup\{(1,b):-2\le b\le4\}.
+\end{equation}
+この条件は cyclic strong 条件とも同値である。
+\end{proposition}
+\begin{proof}
+$d=D_j-D_i$ とする。例外性は $\OO_X(-d)$ の全コホモロジー消滅であるから，
+式\eqref{eq:v7-acyclic} の符号を反転した集合から出発すればよい。
+strong 条件を加えると，可変な部分 $(1,b)$ に $b\ge-2$ が課される。
+回転後の strong 条件は $\OO_X(2h+2f-d)$ の高次消滅であり，
+この可変部分に $b\le4$ を課す。他の六点は全てこれらの条件を満たす。
+
+逆に $d\in\mathcal D$ なら，$m=0$ の条件に加えて
+$\OO_X(d+2h+2f)$ と $\OO_X(-d+2h+2f)$ の高次コホモロジーは零である。
+$m\ge2$ では $\pm d+m(2h+2f)$ の座標は $a\ge1,b\ge0$ となるため，
+式\eqref{eq:v7-cohom-positive} により全ての追加条件が自動的に成立する。
+同じ項同士の条件も $\OO_X(m(2h+2f))$ の計算で従う。
+これで例外性と式\eqref{eq:very-strong-v7} を得る。
+充満性は次の分類とその最後の議論で確認するので，この含意に生成性を仮定していない。
+\end{proof}
+
+\subsection{十五列，三つの回転軌道，二つの型}
+
+\begin{theorem}\label{thm:v7-very-strong-classification}
+$X$ 上の直線束からなる very strong 充満例外列について，次が成り立つ。
+\begin{enumerate}
+ \item 同一直線束の tensor のみで割ると十五列ある。
+ \item さらに helix の回転を許すと，軌道の大きさが $6,6,3$ の三軌道となる。
+ \item さらに直交する隣接対象の交換を許すと，次の二型となる：
+ \begin{align*}
+ \mathcal E_{\mathrm I}&=(0,f,2f,h,h+f,h+2f),\\
+ \mathcal E_{\mathrm{II}}&=(0,f,2f,h+f,h+2f,h+3f).
+ \end{align*}
+ 第一型は十二列，第二型は三列を含む。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$D_0=0$ と正規化する。残る五項は $\mathcal D$ に属し，
+前に選んだ各点との差も $\mathcal D$ に属さなければならない。
+すなわち，部分列 $v_0=0,v_1,\ldots,v_{r-1}$ を延長する候補は正確に
+\[
+ \mathcal D\cap\bigcap_{i=1}^{r-1}(v_i+\mathcal D)
+\]
+である。この有限の条件を順次適用すると次の表を得る。
+各組 $(a,b)$ は $ah+bf$ を表し，第零項は全行で $(0,0)$ である。
+\begin{center}\small
+\begin{tabular}{rccccc}
+\toprule
+番号&$D_1$&$D_2$&$D_3$&$D_4$&$D_5$\\\midrule
+1&$(-1,2)$&$(0,1)$&$(0,2)$&$(1,2)$&$(1,3)$\\
+2&$(0,1)$&$(0,2)$&$(1,0)$&$(1,1)$&$(1,2)$\\
+3&$(0,1)$&$(0,2)$&$(1,1)$&$(1,2)$&$(1,3)$\\
+4&$(0,1)$&$(0,2)$&$(1,2)$&$(1,3)$&$(1,4)$\\
+5&$(0,1)$&$(1,-1)$&$(1,0)$&$(1,1)$&$(2,1)$\\
+6&$(0,1)$&$(1,0)$&$(0,2)$&$(1,1)$&$(1,2)$\\
+7&$(0,1)$&$(1,0)$&$(1,1)$&$(1,2)$&$(2,1)$\\
+8&$(0,1)$&$(1,1)$&$(1,2)$&$(1,3)$&$(2,1)$\\
+9&$(0,1)$&$(1,1)$&$(1,2)$&$(2,1)$&$(1,3)$\\
+10&$(1,-2)$&$(1,-1)$&$(1,0)$&$(2,0)$&$(2,1)$\\
+11&$(1,-1)$&$(0,1)$&$(1,0)$&$(1,1)$&$(2,1)$\\
+12&$(1,-1)$&$(1,0)$&$(1,1)$&$(2,0)$&$(2,1)$\\
+13&$(1,-1)$&$(1,0)$&$(2,0)$&$(2,1)$&$(3,0)$\\
+14&$(1,0)$&$(1,1)$&$(1,2)$&$(2,0)$&$(2,1)$\\
+15&$(1,0)$&$(1,1)$&$(2,0)$&$(1,2)$&$(2,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+尽くし方は既知の分類からも独立に照合できる。
+\cite[Theorem 4.4]{LYY19} の三つの整数パラメータ族について，
+同論文のパラメータ $a$ に許される範囲は，順に
+$1\le a\le3$，$0\le a\le2$，$-1\le a\le1$ である。
+残りの六つの固定列は全て条件を満たす。これが同じ十五列を与える。
+付属の \texttt{exceptional\_collections.py} は十三点からの全列挙を実行し，
+上表との一致と以下の軌道を正確な整数演算で検証する。
+
+回転と再正規化による置換は，表の番号で
+\[
+ (1\ 13\ 9\ 15\ 6\ 11),\qquad
+ (2\ 5\ 10\ 4\ 8\ 14),\qquad
+ (3\ 7\ 12)
+\]
+である。
+式\eqref{eq:v7-acyclic} より，互いに直交する二つの直線束の差は
+$\pm(h-2f)$ に限られる。
+第2列の中央の $2f,h$ を交換すると第6列となるので，最初の二つの回転軌道は結ばれる。
+第3，7，12列およびその周期的な継ぎ目には交換可能な隣接対が存在しない。
+従って二つの同値類の代表元は第2列と第3列である。
+
+最後に充満性を確認する。射影束の半直交分解と $\PP^2$ の Beilinson 列から
+\[
+ D^b(X)=\left\langle
+ q^*D^b(\PP^2),\ q^*D^b(\PP^2)\otimes\OO_X(h)
+ \right\rangle
+\]
+を得る。第二ブロックでは任意の三つの連続する $\OO_{\PP^2}(j)$ が生成列となるため，
+$\mathcal E_{\mathrm I}$ と $\mathcal E_{\mathrm{II}}$ はともに充満である。
+直交対象の交換は生成部分圏を変えない。
+回転による充満性の保存は Serre 関手，または
+\cite[Remark 3.2]{BS10} から従う。
+これにより上表の全列の充満性が確認される。
+逆に充満例外列の長さは $\rank K_0(X)=2\rank K_0(\PP^2)=6$ なので，
+他の長さの充満直線束列は生じない。
+\end{proof}
+
+\subsection{二型の周期と隣接射}
+
+二型の違いは，単に同じ列の始点を変えたものではない。
+それぞれの反標準周期内の隣接差と Hom 次元は次のとおりである。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+型&隣接差&隣接 Hom 次元\\\midrule
+I&$(f,f,h-2f,f,f,h)$&$(3,3,0,3,3,4)$\\
+II&$(f,f,h-f,f,f,h-f)$&$(3,3,1,3,3,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第二型はさらに
+\begin{equation}\label{eq:v7-three-step-helix}
+ L_{i+3}=L_i\otimes\OO_X(h+f),\qquad 2(h+f)=-K_X
+\end{equation}
+という三段の周期を持つ。
+例えば全添字に対して
+\[
+ L_{3n}=\OO_X(n(h+f)),\quad
+ L_{3n+1}=\OO_X(n(h+f)+f),\quad
+ L_{3n+2}=\OO_X(n(h+f)+2f)
+\]
+と書ける。
+この周期と隣接射が消えないことは，$\mathbb Z$ 代数の生成元を整理する上で有用である。
+ただし very strong 性だけから，代数が次数一の射だけで生成されることや，
+特定の形の最小射影分解を持つことは結論しない。
+それらは実際の Hom の乗法と関係式を別途計算して判定する。

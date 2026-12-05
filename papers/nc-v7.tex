@@ -39,9 +39,9 @@
 \newcommand{\Lpair}{L_{1111}^{\mathrm{pair}}}
 \newcommand{\Lt}{L_{112}^{\mathrm{tr}}}
 \newcommand{\Lc}{L_{112}^{\mathrm{cone}}}
-\title{デル・ペッツォ三様体 $V_7$ の Poisson 構造\\既約成分と非被約な引き戻し成分}
+\title{デル・ペッツォ三様体 $V_7$ の非可換変形\\Poisson 構造、very strong 例外列と AS 正則代数}
 \author{}
-\date{2026年12月6日\quad v0.1}
+\date{2026年12月6日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,7 +55,19 @@ Jacobi 条件は三十一個の二次式で記述される。
 射影中心を爆発点に固定した十五次元成分に沿っては、
 Jacobi 方程式が定めるスキームは一般に被約でなく、
 横断的な構造は三次元極大イデアルの平方で切られた長さ四のスキームである。
-非可換変形への応用に向け、被約成分の分類と障害方程式のスキーム構造を区別する。
+さらに、直線束からなる full very strong 例外列を分類する。
+共通 twist で正規化した順序付き列は十五個であり、helix 回転では三軌道、
+隣接する相互直交対象の交換も許すと二型となる。
+極小生成元・関係式・単純加群の分解を比較して第二型を固定する。
+その端同型代数の形式変形の hull は Jacobi 錐の原点での完備化である。
+有限個の結合律から代数的局所 miniversal 族も構成し、その全ファイバーで
+AS 条件と単純加群の Betti 数を保持する。
+Jacobi スキームとの共通 \'etale 近傍に移ると、十一の代数的既約成分に対応する
+族を一つの局所基底上で実現できる。
+任意の Poisson 構造について、所定の一次類を持ち、同じ Hilbert 関数を保つ
+四次元 AS 正則 $\mathbb Z$ 代数の族を滑らかな代数曲線の局所環上に構成する。
+中心固定引き戻し成分には十五次元アフィン空間全体上の明示的な Ore AS 族を与え、
+三平面を通る対数成分にも PBW 表示を与える。
 本稿は証明と有限計算を収めた研究原稿であり、独立した外部査読および包括的な優先権調査は未了である。
 \end{abstract}
 \tableofcontents
@@ -67,18 +79,23 @@ Jacobi 方程式が定めるスキームは一般に被約でなく、
 \input{sections/closed-rational}
 \input{sections/components}
 \input{sections/center-scheme}
-\section{非可換変形との接続と残る問題}
-本稿の分類は、固定した可換三様体上の Poisson テンソルのパラメータ空間の分類である。
-自己同型による軌道の有限リストを主張しない。
+\input{sections/exceptional-collections}
+\input{sections/as-algebra}
+\input{sections/quantization}
+\input{sections/algebraic-base}
+\section{分類の射程と次の問題}
+本稿は固定した可換三様体の Poisson スキームと、選んだ例外列を標識とする
+非可換変形の形式的・局所代数的構造を扱う。
 自己同型群は爆発点を固定する $\operatorname{PGL}_4$ の放物部分群であり、
-同型類のモジュライにはこの群による商をさらに考える必要がある。
+大域的な同型類のモジュライには安定化群とその商をさらに調べる必要がある。
+十一という数は Poisson 空間と可換点における miniversal hull の被約成分数であり、
+任意の AS 正則代数を含む大域モジュライ全体の成分数を主張するものではない。
 
-十一成分の一般元の量子化、成分の交叉、各交叉における非被約構造、
-例外生成列に付随する代数の変形との比較は、本稿の分類とは別の問題である。
-特に、Poisson 空間の既約成分数から、非可換三様体のモジュライ全体の成分数を
-直ちに結論することはできない。
-一方、中心固定成分に沿う長さ四の構造は、被約空間だけを用いる変形論では
-失われる障害を具体的に示す。
+残る主要課題は、各枝に沿う小さい関係式表示を揃え、一般ファイバーの
+noetherian 性・coherence と非可換射影三様体としての幾何を確立することである。
+中心固定成分の横断長さ四の構造は hull に保持されるため、
+枝の被約パラメータだけでなく交叉や非被約方向も扱う必要がある。
+古典第二型にある三周期性の変形は、逆 Serre 関手の平方根を変形する追加の問題として分ける。
 
 \bibliographystyle{alpha}
 \bibliography{references}

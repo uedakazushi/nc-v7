@@ -1,0 +1,489 @@
+% !TeX root = ../nc-v7.tex
+\section{全 Poisson 成分の局所代数的量子化}
+\label{sec:quantization}
+
+この節の量子化は、固定した生成列を標識とする非可換圏の変形を意味する。
+標識とは特殊ファイバーの同一視を意味し、持ち上げた全基底を固定して
+基底変換を禁止するという意味ではない。
+具体的には第\ref{sec:as-algebra}節の第二型
+\[
+ (L_0,\ldots,L_5)
+ =\bigl(\OO,\OO(f),\OO(2f),
+          \OO(h+f),\OO(h+2f),\OO(h+3f)\bigr)
+\]
+を固定し、$T=\bigoplus_{i=0}^5L_i$ と置く。
+以下では前向きの行列規約
+\[
+ e_i\Lambda e_j=\operatorname{Hom}_X(L_i,L_j),\qquad
+ fg=g\circ f
+\]
+を用いる。従って通常の関数合成を積とする
+$\operatorname{End}_X(T)$ に対して $\Lambda=\operatorname{End}_X(T)^{\mathrm{op}}$ であり、
+幾何との同値には左 $\Lambda$ 加群を用いる。
+HKR 写像とこの tilting 同値による同型を
+\begin{equation}\label{eq:quantization-tangent}
+ \kappa_T:H^0(X,\wedge^2T_X)\xrightarrow{\sim}HH^2(\Lambda)
+\end{equation}
+と書く。量子化の一次類をこの同型で指定することで、積の反対規約に伴う符号を固定する。
+
+\subsection{形式変形の基底は Jacobi 錐である}
+
+\begin{proposition}\label{prop:formal-poisson-hull}
+標識付き結合代数 $\Lambda$ の変形関手は、局所 Artin $\kk$ 代数
+$(B,\mathfrak m_B)$ 上で
+\begin{equation}\label{eq:formal-poisson-functor}
+ \frac{\{\gamma\in H^0(X,\wedge^2T_X)\otimes\mathfrak m_B:
+                  [\gamma,\gamma]=0\}}
+ {\exp\bigl(H^0(X,T_X)\otimes\mathfrak m_B\bigr)}
+\end{equation}
+と同型である。ここで商は標識を保つ同型類の集合である。
+特に、三十六変数に三十一個の Jacobi 二次式を課した錐の原点における完備局所環は
+この変形関手の miniversal hull である。
+その被約形式基底は十一個の既約枝を持つ。
+\end{proposition}
+
+\begin{proof}
+$X$ は滑らかな射影トーリック Fano 三様体である。
+$\wedge^pT_X\simeq\Omega_X^{3-p}\otimes\OO_X(-K_X)$ と
+Bott 消滅 \cite[Corollary 1.3]{Fujino2007} により
+\begin{equation}\label{eq:polyvector-acyclic}
+ H^q(X,\wedge^pT_X)=0\qquad(q>0, 0\leq p\leq3).
+\end{equation}
+従って大域多重ベクトル場の微分零の dg Lie 代数
+\[
+ \mathfrak g^r=H^0(X,\wedge^{r+1}T_X),\qquad -1\leq r\leq2,
+\]
+は多重ベクトル場の導来大域切断を計算する。
+その各次数の次元は $1,12,36,31$ であり、括弧は Schouten 括弧である。
+Van den Bergh の大域形式性
+\cite[Theorems 1.1, 3.1 and equation (1.7)]{VdBFormality2007}
+は、これをアフィン被覆の Hochschild dg Lie 代数と結ぶ。
+被覆の複体から $\operatorname{Perf}(X)$ の Hochschild 複体への比較には、
+\cite[Proposition 7.2.1, Corollary 7.7.3 and Theorem 6.1]{LVdB2005}
+を用いる。これらは $B_\infty$ 代数のホモトピー圏における同型である。
+さらに tilting 同値と
+\cite[Section 4.6]{KellerHochschild} により
+\[
+ \mathfrak g\simeq C^\bullet(\Lambda,\Lambda)[1]
+\]
+を dg Lie 代数のホモトピー圏で得る。
+上記二文献の被覆圏は互いに反対圏となるため、Hochschild 反対写像
+\[
+ f(a_1,\ldots,a_n)\longmapsto
+ (-1)^{(n-1)(n-2)/2}f(a_n,\ldots,a_1)
+\]
+を比較に挿入する。この写像は結合積を反対積に移し、
+HKR の $n$ 重ベクトル場には $(-1)^{n-1}$ を掛ける。
+必要なら $\mathfrak g^r$ に $(-1)^r$ を掛ける dg Lie 自己同型を併用し、
+一次コホモロジー上の写像を \eqref{eq:quantization-tangent} に一致させる。
+
+冪零係数に関する Maurer--Cartan 元の同値類はこの同値で保存される。
+$\Lambda$ は通常の次数零の代数なので、右辺の次数一の元は二項積の変形そのものであり、
+Maurer--Cartan 方程式は結合律である。
+左辺の微分は零であるから、その方程式と gauge 作用は
+\eqref{eq:formal-poisson-functor} となる。
+次数 $-1$ の中心 $H^0(X,\OO_X)=\kk$ はこの同型類の記述には影響しない。
+なお、通常の変形亜群そのものを、内部自己同型を無視した亜群と同一視しているのではない。
+
+Jacobi 方程式の形式解から同型類への射は形式的に滑らかである。
+実際、小拡大上の同型類の持ち上げが与えられたとき、剰余環上での gauge 変換を持ち上げて
+代表元の制限を指定した解に一致させればよい。
+接空間上では gauge 作用は自明なので、この射は接空間の同型も与える。
+これが hull の主張を示す。
+最後に、十一成分の素イデアルはいずれも斉次であり、その商は標準次数付き整域である。
+原点における完備化も、最低次数の非零項の積を見ることで整域と分かる。
+従って原点での完備化により各成分がさらに分裂することはなく、枝の数は十一である。
+\end{proof}
+
+\begin{remark}
+命題\ref{prop:formal-poisson-hull} は可換点の形式変形を記述する。
+大域的な代数的モジュライ空間を Poisson 錐と同一視するものではなく、
+自己同型群による商を取る前の hull を与えている。
+$S_p$ の一般点に沿う長さ四の横断構造も、この hull の対応する形式枝に残る。
+従って十一個の被約枝の情報だけでは、非可換変形の障害を尽くさない。
+\end{remark}
+
+\subsection{有限窓の代数化と無限 helix の保持}
+
+次の局所性が、形式変形から代数的な AS 正則代数への移行に必要である。
+
+\begin{lemma}\label{lem:local-perfect-concentration}
+$(R,\mathfrak m,k)$ を局所環、$C$ を $R$ 上の perfect complex とする。
+$C\otimes_R^{\mathbf L}k$ が次数零に集中していれば、$C$ は次数零の有限自由加群と同型である。
+\end{lemma}
+\begin{proof}
+$C$ を有界な有限自由複体で表す。
+微分行列に単元があれば、その成分を基底変換で分離し、可縮な二項直和因子を取り除く。
+これを有限回繰り返すと、全微分の成分が $\mathfrak m$ に入る最小複体になる。
+その剰余体上の微分は零なので、仮定から次数零以外の項は零でなければならない。
+\end{proof}
+
+\begin{lemma}\label{lem:directed-dvr-helix}
+$(R,\mathfrak m,\kk)$ を局所 $\kk$ 代数とし、$\Lambda_R$ を、
+六個の直交冪等元 $e_i$ を持つ結合 $R$ 代数とする。
+各 $e_i\Lambda_Re_j$ は有限自由で、$i>j$ なら零、$i=j$ なら $Re_i$ とする。
+さらに $\Lambda_R\otimes_R\kk\simeq\Lambda$ を標識として与える。
+このとき $\operatorname{Perf}(\Lambda_R)$ は相対 Serre 自己同値 $S_R$ を持つ。
+左射影加群 $\mathcal E_i=\Lambda_Re_i$ $(0\leq i<6)$ を
+\begin{equation}\label{eq:relative-helix}
+ \mathcal E_{i+6}=S_R^{-1}(\mathcal E_i)[3]
+\end{equation}
+で延長すると、全ての $i\leq j$ について
+\[
+ \operatorname{RHom}_{\Lambda_R}(\mathcal E_i,\mathcal E_j)
+\]
+は次数零の有限自由 $R$ 加群である。
+その階数は $\dim_\kk\operatorname{Hom}_X(L_i,L_j)$ に等しい。
+\end{lemma}
+
+\begin{proof}
+$S=\bigoplus_{i=0}^5Re_i$、$J=\bigoplus_{i<j}e_i\Lambda_Re_j$ と置く。
+正規化された相対 bar resolution の項は
+\[
+ \Lambda_R\otimes_SJ^{\otimes_S n}\otimes_S\Lambda_R
+ \qquad(0\leq n\leq5)
+\]
+である。六回の狭義増加は六頂点の間には存在しないから、$n\geq6$ の項は零である。
+各 corner の $R$ 自由性により各項は有限生成射影 $\Lambda_R$ 両側加群であり、
+この複体は対角両側加群を解消する。
+従って $\Lambda_R$ は $R$ 上 homologically smooth かつ proper である。
+
+相対双対 $D=\operatorname{Hom}_R(\Lambda_R,R)$ は Serre 関手を与える。
+両側で perfect な $D$ に対し、左 $\Lambda_R$ 加群に関する
+$D^\vee=\operatorname{RHom}_{\Lambda_R}(D,\Lambda_R)$ が随伴関手の核となる。
+$D\otimes_{\Lambda_R}^{\mathbf L}-$ と
+$D^\vee\otimes_{\Lambda_R}^{\mathbf L}-$ の随伴の単位・余単位の cone は
+bar resolution により $R$ 上 perfect である。
+剰余体上では通常の smooth proper 圏の Serre 双対性によりその cone は零である。
+補題\ref{lem:local-perfect-concentration} の同じ最小複体の議論により元の cone も零となる。
+従って $S_R$ は自己同値であり、逆を含めて剰余体への基底変換と可換である。
+
+各 $\mathcal E_i$ は perfect であるから、問題の導来 Hom は $R$ 上 perfect である。
+その剰余体上の像は、$X$ の反標準束による helix の
+$\operatorname{RHom}_X(L_i,L_j)$ である。
+固定した生成列の very strong 性により、$i\leq j$ のときこれは次数零に集中する。
+補題\ref{lem:local-perfect-concentration} を各対 $(i,j)$ に適用すれば結論を得る。
+ここでは基底が局所環であるため、無限個の対に共通する Zariski 開集合を選ぶ必要はない。
+\end{proof}
+
+\begin{theorem}[全十一成分の局所代数的量子化]\label{thm:algebraic-quantization}
+任意の $\pi\in\Pois(X)$ に対し、滑らかな点付き代数曲線 $(C,c)$、
+そこでの一様化元 $t$、局所 DVR $R=\OO_{C,c}$、および次のデータが存在する。
+\begin{enumerate}
+\item $\Lambda$ を特殊ファイバーとする、標識付き有限自由結合代数 $\Lambda_R$。
+      六個の冪等元と全 corner の階数を保ち、その一次変形類は $\kappa_T(\pi)$ である。
+\item 各成分が有限自由 $R$ 加群である連結正次数付き $\mathbb Z$ 代数
+      $\mathcal A_R$。特殊ファイバーは固定した古典 helix 代数であり、
+      $\mathcal A_{i+6,j+6}\simeq\mathcal A_{ij}$ という六周期性を持つ。
+\item $K=\operatorname{Frac}R$ とすると、$\mathcal A_K$ は
+      第\ref{sec:as-algebra}節の意味で次元四、指数六の AS 正則 $\mathbb Z$ 代数であり、
+      古典 helix 代数と同じ Hilbert 関数を持つ。
+\item $\mathcal A_K$ の単純加群の極小分解は、
+      命題\ref{prop:type-II-resolutions}と同じ各項の添字および Betti 数を持つ。
+\end{enumerate}
+任意の有限次数 $N$ を指定すれば、$\Lambda_R$ の完備化を、選んだ形式量子化と
+$t^{N+1}$ を法として一致させることもできる。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:formal-poisson-hull} の比較において $t\pi$ を用いると、
+$\Lambda[[t]]$ 上の形式的な結合積
+\[
+ \widehat\mu=\mu_0+t\mu_1+t^2\mu_2+\cdots,
+ \qquad[\mu_1]=\kappa_T(\pi)
+\]
+を得る。完備環上で六個の直交冪等元を持ち上げ、各 corner の自由基底を持ち上げる。
+特殊ファイバーで零の corner は Nakayama の補題により零であり、
+対角 corner は持ち上げた冪等元が張る階数一の加群である。
+従って形式積を、固定した有限次元の前向き corner 空間上の積として表せる。
+
+この有限個の構造定数に課す結合律、単位、冪等元、および corner の条件は
+有限個の多項式方程式である。
+Artin の代数的近似定理 \cite[Theorem (1.10)]{ArtinApprox1969} を
+$\kk[t]_{(t)}$ の henselization に適用すると、これらの方程式の解で
+$\widehat\mu$ と $t^2$ を法として一致するものが得られる。
+有限個の解の成分と、それらが満たす有限個の等式は、henselization を表示する
+ある pointed \'etale neighborhood $(C,c)\to(\AA^1,0)$ に降下する。
+その局所環を $R$ とすると、求める $\Lambda_R$ を得る。
+同じ近似定理で $t^{N+1}$ を指定すれば最後の主張も従う。
+
+補題\ref{lem:directed-dvr-helix} の $\mathcal E_i$ を用いて
+\[
+ (\mathcal A_R)_{ij}=
+ \begin{cases}
+ \operatorname{Hom}_{\Lambda_R}(\mathcal E_i,\mathcal E_j)&i\leq j,\\
+ 0&i>j
+ \end{cases}
+\]
+と定め、積を合成で与える。
+周期性を積と整合させるには、$\Phi=S_R^{-1}[3]$ と書き、
+$0\leq a,b<6$ に対し
+\[
+ (\mathcal A_R)_{a+6m,b+6n}
+ =\operatorname{Hom}(\mathcal E_a,\Phi^{n-m}\mathcal E_b)
+ \quad(a+6m\leq b+6n)
+\]
+を用いればよい。$f:\mathcal E_a\to\Phi^r\mathcal E_b$ と
+$g:\mathcal E_b\to\Phi^s\mathcal E_c$ の積は $\Phi^r(g)\circ f$ である。
+有限自由性、特殊ファイバー、および六周期性は同補題から従う。
+一般ファイバーの生成列も full で、延長した helix は acyclic である。
+Okawa--Ueda \cite[equations (23)--(25) and the paragraph following Definition 4]{OU2020}
+を $d+1=3$ として適用する。
+同論文の行列添字は本稿の規約と転置されるが、必要な場合に反対代数を取れば同じ主張になる。
+式 (25) は simple から projective への唯一の非零 Ext を次数四に与える。
+smoothness と Calabi--Yau completion の議論は有限大域次元を与え、
+最小射影解消の最終項を双対化すれば、その項の射影因子の恒等射は
+正次数成分だけからなる微分の像には入らない。
+従って最終次数は四であり、第\ref{sec:as-algebra}節と同じ議論により大域次元も四である。
+Serre 移動 \eqref{eq:relative-helix} は指数六を与える。
+最後に各 Hom の階数が古典値と一致し、
+$L_{i+6n}=L_i\otimes\OO_X(-nK_X)$ の切断数は $n$ の三次多項式であるから、
+必要な多項式増大も保存される。
+
+Betti 数については、$i$ 成分だけに $R$ を置く相対頂点右加群 $S_{i,R}$ を用いる。
+その固定した対 $i<j$ に関する相対正規化 bar 複体の
+$n$ 次の項は
+\[
+ C^n_{ij}=
+ \bigoplus_{i=i_0<i_1<\cdots<i_n=j}
+ \operatorname{Hom}_R\!\left(
+  (\mathcal A_R)_{i_0i_1}\otimes_R\cdots\otimes_R
+  (\mathcal A_R)_{i_{n-1}i_n},R\right),
+ \qquad 1\leq n\leq j-i,
+\]
+であり、微分は中間の二因子の積で与えられる。
+端での正次数部分の作用は単純加群上で零なので現れない。
+$i=j$ では $R[0]$、$i>j$ では零となる。
+従って各導来 Ext 複体は有界有限自由であり、任意の基底変換と可換である。
+古典第二型の各対に関する Ext は高々一次数にしか現れないので、
+系\ref{cor:type-II-betti-deformation}と補題\ref{lem:local-perfect-concentration}を
+当該次数だけずらして適用すると、各 Ext は同次数・同階数で保たれる。
+これが最後の主張を示す。
+\end{proof}
+
+\begin{remark}\label{rem:quantization-scope}
+定理\ref{thm:algebraic-quantization} の基底 $R$ は完備形式環ではなく、
+有限型の滑らかな代数曲線の局所環である。
+一方、近似は所定の有限ジェットを保存するもので、最初に選んだ形式積全体の代数化を
+主張してはいない。曲線全体や単一の Zariski 開集合の全ファイバーに対して、
+無限個の helix 消滅が同時に成り立つとも主張しない。
+有限窓を曲線上へ広げれば各消滅条件は非空開条件なので、複素数体上では
+可算個の悪点を除く very general な閉ファイバーでも全条件が成り立つ。
+
+この構成が一般に保つ周期は六である。
+古典第二型の三周期性、一般ファイバーの noetherian 性または graded coherence は
+この定理の結論に含めない。
+全ての枝を同時に扱う有限方程式の局所族は第\ref{sec:algebraic-base}節で別に構成する。
+\cite[Proposition 2]{OU2020} の perfect graded modules の dg 商は適用できるが、
+coherent sheaves のアーベル圏としての $\operatorname{qgr}$ の解釈には別の有限性条件が要る。
+\end{remark}
+
+\subsection{Cox 環による明示的な二つの族}
+
+抽象的存在に加え、二つの成分については小さい PBW 表示を直接与えられる。
+その無限代数自体の AS 条件には、次の局所的な持ち上げを使う。
+
+\begin{lemma}[型 II の有限分解の持ち上げ]\label{lem:cox-as-lifting}
+$(R,\mathfrak m,\kk)$ を局所環とし、$\mathcal B_R$ を六周期の連結正次数付き
+$\mathbb Z$ 代数とする。各 corner は有限自由 $R$ 加群であり、
+特殊ファイバーは古典第二型 helix 代数であると仮定する。
+このとき各相対頂点加群 $S_{i,R}$（$i$ 成分だけに $R$ を置く加群）は、
+命題\ref{prop:type-II-resolutions}と同じ項を持つ長さ四の射影分解を持つ。
+任意の剰余体への基底変換後もこの分解は極小であり、
+各ファイバーは次元四、指数六の AS 正則代数である。
+\end{lemma}
+
+\begin{proof}
+相対頂点加群 $S_{i,R}$ は各成分で $R$ 自由である。
+$P_i\to S_{i,R}$ から始め、古典的な極小分解を順に持ち上げる。
+既に得た syzygy $K$ の各成分が有限自由で、その特殊ファイバーが古典 syzygy に等しいとする。
+古典 syzygy の有限個の斉次生成元を $K$ に持ち上げ、
+古典分解の次の項と同じ添字・重複度の射影加群の和 $P$ から $K$ への射を作る。
+各添字成分の余核は有限生成 $R$ 加群であり、特殊ファイバーで零だから Nakayama により零である。
+従ってこの射は全成分で全射である。
+その核 $K'$ は、各成分で有限自由加群への全射の核なので有限自由であり、
+剰余体上の核も古典的な次の syzygy に一致する。
+この議論は $K$ 全体の有限生成性を先に仮定していない。
+むしろ持ち上げた有限個の生成元が全成分で生成することを証明している。
+
+古典分解の第四項まで繰り返すと、残った核は全成分で特殊ファイバーが零となるので零である。
+これで所定の有限射影分解を得る。
+型 II では連続する項の射影因子の添字は共通しないため、微分の非零成分は全て正次数である。
+従ってどのファイバーでも分解は極小のままである。
+
+固定した $j$ に対してこの分解に $\operatorname{Hom}(-,P_j)$ を適用すると、
+有界有限自由 $R$ 複体を得る。
+その特殊ファイバーは \eqref{eq:as-gorenstein-v7} を満たすので、
+補題\ref{lem:local-perfect-concentration}をずらして適用すると、
+元の複体も $j=i+6$ のときに限り次数四に $R$ を持ち、それ以外は零となる。
+これは任意の剰余体への基底変換で保たれる。
+各単純加群の射影次元が四であることと、周期化した代数の次数零部分の半単純商が
+分離的であることから、
+第\ref{sec:as-algebra}節の大域次元の判定が適用できる。
+Hilbert 関数も階数の仮定により保たれるので AS 条件の全てが従う。
+\end{proof}
+
+Cox 変数を
+\[
+ \kk[x_1,x_2,x_3,e,w],\qquad
+ \deg x_i=f,\quad\deg e=h-f,\quad\deg w=h
+\]
+とする。第\ref{sec:as-algebra}節の記法との対応は、
+$(x_1,x_2,x_3,e,w)=(x_0,x_1,x_2,v,u)$ である。次数 $ah+bf$ の単項式は
+$x^{\nu}e^sw^r$、$r+s=a$、$|\nu|-s=b$ で尽くされ、
+\begin{equation}\label{eq:cox-piece-count}
+ h^0(X,\OO(ah+bf))
+ =\sum_{\substack{0\leq s\leq a\\b+s\geq0}}
+       \binom{b+s+2}{2}
+\end{equation}
+である。$a<0$ のときは零とする。
+従って以下の PBW 基底を保つ変形の全 Picard 次数部分は有限自由である。
+
+\begin{proposition}[中心固定成分の Ore 表示]\label{prop:ore-center-quantization}
+$Q=\sum_{i=1}^3Q_i(x)\partial_{x_i}$ を任意の斉次二次ベクトル場とする。
+$B=\kk[t,x_1,x_2,x_3,e]$ 上の導分 $D$ を
+\[
+ D(x_i)=eQ_i(x),\qquad D(e)=D(t)=0
+\]
+で定める。このとき Ore 拡大
+\begin{equation}\label{eq:ore-cox}
+ \mathcal C_Q=B[w;tD],\qquad
+ [w,x_i]=t eQ_i(x),\quad [w,e]=0
+\end{equation}
+は全 $x_i,e$ が可換な $\operatorname{Pic}(X)$ 次数付き PBW 変形である。
+その射影半古典極限は $S_p$ の任意の元を与える。
+\end{proposition}
+
+\begin{proof}
+Ore 拡大の定義から、$x^\nu e^s w^r$ が $\kk[t]$ 上の基底である。
+導分 $D$ は Picard 次数 $h$ を持つので関係式は斉次である。
+$y_i=e x_i$ とすると
+\[
+ [w,y_i]=t e^2Q_i(x)=tQ_i(y),\qquad[y_i,y_j]=0.
+\]
+従って $[w:y_1:y_2:y_3]$ に関する $\PP^3$ の斉次座標環には
+$\{w,y_i\}=Q_i(y)$、$\{y_i,y_j\}=0$ という半古典括弧が誘導される。
+$w=1$ のアフィン座標 $z_i=y_i/w$ では
+\[
+ \{z_i,z_j\}=z_jQ_i(z)-z_iQ_j(z),
+ \qquad\pi=Q\wedge R.
+\]
+これは $\iota_\pi\Omega=\iota_R\iota_Q\Omega$ という
+中心固定成分の全ての三次一形式を与える。
+$Q\mapsto Q\wedge R$ の核は $\ell R$、$\ell$ は一次式、であるから、
+像は $18-3=15$ 次元である。
+$\operatorname{div}(\ell R)=4\ell$ なので $\operatorname{div}Q=0$ と正規化すれば
+$S_p$ の各元に一意な $Q$ を選べる。
+\end{proof}
+
+\begin{corollary}[$S_p$ 全体の大域代数的 AS 族]\label{cor:global-center-as-family}
+発散零の斉次二次ベクトル場の空間を
+\[
+ \mathcal Q=\{Q:\deg Q_i=2,\ \operatorname{div}Q=0\}
+ \simeq\AA^{15}
+\]
+とする。その普遍二次式を $Q_i^{\mathrm{univ}}$ とし、
+\[
+ \mathcal C=\kk[\mathcal Q][x_1,x_2,x_3,e][w;D_{\mathrm{univ}}],
+ \qquad D_{\mathrm{univ}}(x_i)=eQ_i^{\mathrm{univ}}(x),
+ \quad D_{\mathrm{univ}}(e)=0
+\]
+を定める。$D_{\mathrm{univ}}$ は係数環 $\kk[\mathcal Q]$ 上で零とする。
+$D_{3m+r}=m(h+f)+rf$、$0\leq r<3$ に対し
+\[
+ \mathcal B_{ij}=\mathcal C_{D_j-D_i}\qquad(i\leq j)
+\]
+と置けば、$\mathcal Q$ 全体上の三周期 PBW $\mathbb Z$ 代数族を得る。
+各 corner は有限自由であり、\emph{全ての点}の剰余体ファイバーは
+次元四、指数六の AS 正則代数で、古典第二型と同じ Hilbert 関数および Betti 形を持つ。
+原点からの直線 $t\mapsto tQ$ に沿う一次変形類は $\kappa_T(Q\wedge R)$ である。
+従ってこの族は被約成分 $S_p$ 全体を、一つの十五パラメータの大域代数的 AS 族として量子化する。
+\end{corollary}
+
+\begin{proof}
+普遍係数環上でも Ore 拡大の単項式基底は変わらないので、
+平坦性と各 corner の有限自由性は \eqref{eq:cox-piece-count} から従う。
+原点では可換 Cox 環となり、三周期性は $D_{i+3}=D_i+h+f$ による。
+一次類の主張は命題\ref{prop:ore-center-quantization}の括弧の計算である。
+
+任意の点を取り、その剰余体を $F$、そこでの二次ベクトル場を $Q$ とする。
+$F[t]_{(t)}$ 上の族 $[w,x_i]=t eQ_i(x)$ に
+補題\ref{lem:cox-as-lifting}を適用する。
+同補題の証明は古典分解を $F$ に基底変換してそのまま使えるから、
+この族の $F(t)$ 上の一般ファイバーは AS 正則で、所定の Betti 形を持つ。
+ところが $W=w/t$ と置くと
+\[
+ [W,x_i]=eQ_i(x),\qquad[W,e]=0
+\]
+となる。これは Picard 次数を保つ同型であり、$\mathcal B_Q\otimes_FF(t)$ を
+上の一般ファイバーと同定する。
+
+最後にこの性質を忠実な体拡大 $F\subset F(t)$ から降下させる。
+六周期を束ねた正次数付き代数の次数零部分は有限窓 $\Lambda_Q$ であり、
+有限次元で、その半単純商は $F^6$ である。
+その単純加群の perfect 性は \cite[Proposition 3.13(2)]{RR2022} により降下する。
+極小分解の生成元数は次数付き Tor で計算でき、体拡大は Tor と可換なので、
+分解の各次数・各頂点の重複度も古典第二型と一致する。
+得られた有限射影分解から計算する simple--projective Ext も体拡大と可換であり、
+忠実平坦性により \eqref{eq:as-gorenstein-v7} が $F$ 上に降下する。
+大域次元は \cite[Proposition 3.18(2),(3)]{RR2022} により四であり、
+Hilbert 関数は PBW 基底から既に一定である。
+これは任意の剰余体に対して成り立つので、局所化した基底だけでなく
+$\mathcal Q$ 全体の全ファイバーについて結論を得る。
+\end{proof}
+
+\begin{proposition}[トーリック対数型の表示]\label{prop:toric-quantization}
+$z=(x_1,x_2,x_3,e,w)$ とし、$c_{ij}=-c_{ji}$ を任意の定数とする。
+$R_0=\kk[t,(1+tc_{ij})^{-1}:i<j]$ 上で
+\begin{equation}\label{eq:quantum-cox}
+ z_i z_j=(1+tc_{ij})z_jz_i\qquad(i<j)
+\end{equation}
+を課すと、全 Picard 次数で平坦な skew polynomial Cox 環を得る。
+その半古典極限を自己同型で移すことにより $\Ltr$ の一般元が得られる。
+\end{proposition}
+
+\begin{proof}
+順序を逆にする各交換は中心にある単元の乗法であり、三文字の重複は交換因子の可換性により
+一致する。従って順序付き単項式が基底である。
+半古典括弧は $\{z_i,z_j\}=c_{ij}z_iz_j$ である。
+商トーラスの座標を
+\[
+ a=x_2/x_1,\qquad b=x_3/x_1,\qquad c=w/(ex_1)
+\]
+とする。これらの指数を行に持つ行列は
+\[
+ U=\begin{pmatrix}
+ -1&1&0&0&0\\-1&0&1&0&0\\-1&0&0&-1&1
+ \end{pmatrix}
+\]
+であり、誘導される対数括弧の行列は $U(c_{ij})U^{\mathsf t}$ である。
+この写像は三次元の交代行列空間へ全射である。
+実際、$c_{23},c_{25},c_{35}$ のみを動かせば三つの成分を独立に指定できる。
+これらは四座標平面に関する対数 Poisson 構造であり、爆発点は三平面の交点である。
+一般位置にあるこのような四平面は $p$ を固定する射影自己同型で座標平面へ移せるので、
+$\Ltr$ の一般元が得られる。
+\end{proof}
+
+両構成の全次数部分を
+$D_{3m+r}=m(h+f)+rf$、$0\leq r<3$ に沿って並べ、
+$\mathcal B_{ij}=\mathcal C_{D_j-D_i}$ とすると、
+古典第二型 helix 代数の明示的な三周期 PBW 変形が得られる。
+その六頂点の窓は、対応する Poisson 一次類を持つ有限自由代数の明示表示である。
+一次類の幾何的な同定には $t^2=0$ として十分である。
+この冪零拡大上では Cox の標準アフィンチャートを定める単項式の逆元を持ち上げて局所化でき、
+次数零部分が $X$ 上の一次変形を与える。
+次数をずらした Cox 加群は $L_i$ を持ち上げ、その間の Hom は very strong 性と
+コホモロジーの基底変換により当該 Cox 次数部分と一致する。
+従ってその積の一次 Hochschild 類は、チャートで計算した半古典括弧の
+$\kappa_T$ による像である。反対の積の規約では $t$ を $-t$ に置き換える。
+この窓に補題\ref{lem:directed-dvr-helix} を適用すれば、局所 DVR 上で AS 正則な
+標準 Serre 延長を得る。
+さらに、Cox 次数から直接作った三周期代数 $\mathcal B$ 自体にも、
+$t=0$ で基底を局所化して補題\ref{lem:cox-as-lifting}を適用できる。
+従ってこの明示的な無限代数の全剰余体ファイバーも AS 正則であり、古典第二型の Betti 形を持つ。
+この証明は $\mathcal B$ と標準 Serre 延長との同型を仮定しない。
+中心固定成分の非被約横断方向についても、命題\ref{prop:ore-center-quantization} は
+系\ref{cor:global-center-as-family}の大域族とともに被約十五次元族を量子化するものであり、
+長さ四の横断スキーム全体の表示ではない。
+具体的な半古典式、核の次元、トーラスへの全射、および基底の次数の整合性は
+\texttt{scripts/quantization.py} で厳密な有理数・多項式計算として再確認する。

@@ -1,6 +1,6 @@
 # V7 の代数的量子化
 
-2026-12-06 / v0.6
+2026-12-06 / v0.7
 
 正本の証明は `papers/sections/quantization.tex`。固定生成列、最小箙、AS の定義と解消は `papers/sections/as-algebra.tex`（統合時の節名 `sec:as-algebra`）を参照する。このノートは仮定・文献の適用範囲と、明示族に関する追加情報を記す。
 
@@ -125,4 +125,10 @@ Picard 次数から直接作る三周期 PBW Z 代数 B と、その六頂点窓
 
 曲面もΓの最後のcornerからDb(qgr D)=PerfΓ_R、Serre=(-1)[2]・hd=2。LT=ULのmateによる切断加群の比較がB作用と両立し、Fは中央商の完全な押し出しの導来関手である。ideal B(-1)の平方がR-linear相対Serre[-3]となる。forward積では左qgrを使い、VdBの通常の右環との比較はD=R_ell^op。B自体をAS正則と呼ばない。
 
-残る核心は、この構成済みの対と明示Sklyanin環の同定、および明示環のcanonical twistである。全ASモジュライの同型分類も残る。本文と計算の照合は外部査読や形式証明器による確認とは区別する。
+## 8. 点を伴う射影三次元空間への縮約
+
+`categorical-blowdown.tex` は全11局所枝の有限mutationから `<C0,C1,𝒫>` を作る。四項部分圏の端同型代数はrank56、その自身の逆Serreで延ばす4周期helixはAS4・指数4・二項係数型Hilbert関数を持つ。有限操作なので追加のArtin代数化や一般のSOD変形定理は不要。古典で `P_i=O(2f+ih)`、`C_a=j_*O_E(a)` となる。
+
+`Q=Serre_𝒫 J^L(C1[-1])` は全iで `RHom(P_i,Q)=R` の平坦な左点データを与え、各体でcoherentかつvery well-closedな閉点となる。`RHom(C1[-1],P_i)` は反対側の右点加群なので区別する。残差Homは `[R³→R]`、微分とPoisson一次ジェットとの同定は未計算。詳細と原典は [point-blowup.md](point-blowup.md)。
+
+残る核心は、この点と二例外対象のgluingによる標準blow-upの再構成、明示Sklyanin環との同定、および明示環のcanonical twistである。全ASモジュライの同型分類も残る。本文と計算の照合は外部査読や形式証明器による確認とは区別する。

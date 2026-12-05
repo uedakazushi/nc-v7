@@ -196,6 +196,26 @@ $R$ 線形相対 Serre 関手の $[-3]$ 移動に等しい。
 また、通常の切断環 $B$ 自体が AS 正則であるとは主張せず、
 AS 次元四という結論は付随する六周期 $\mathbb Z$ 代数について述べる。
 
+\begin{theorem}[点を伴う非可換射影三次元空間への圏論的縮約]
+全十一枝を載せる局所代数 $\Lambda_R$ に対し、有限 mutation と相対 Serre 回転によって
+\[
+ \operatorname{Perf}_{\ell}\Lambda_R
+ =\langle C_0,C_1,\mathcal P_R\rangle
+\]
+という半直交分解を構成できる。$C_0,C_1$ は相対例外対象であり、
+$\mathcal P_R$ は自由階数五十六の四項 strong 例外列の代数で表示される。
+その四周期 helix は各体ファイバーで四次元 AS 正則で、
+Hilbert 関数は $\dim\mathcal A_{ij}=\binom{j-i+3}{3}$ である。
+さらに $\mathcal P_R$ には古典の点 $p\in\PP^3$ へ特殊化する平坦な点データがあり、
+各体ファイバーで通常の tails の coherent な点対象を与える。
+\end{theorem}
+
+第\ref{sec:categorical-blowdown}節の構成は特異・非被約局所基底にも適用でき、
+半反標準曲面を保つ八変数族にも適用できる。
+古典では Orlov の点爆発公式に一致するが、
+この半直交分解だけから非可換 blow-up の普遍性や coherent heart の縮約を結論しない。
+残る二例外対象の Hom は一般に strong でなく、点との gluing をさらに同定する必要がある。
+
 \begin{theorem}[Sklyanin 鉛筆による明示的三次元族]
 四次元 Sklyanin 代数 $\mathcal S(E,\mathcal L,\sigma)$ において、
 $\sigma$ を無限位数の平行移動、$p\in E$ とする。
@@ -213,9 +233,19 @@ $T=\mathcal S^{(2)}$ 内で $p$ で消える二次式から生成される環 $B
 明示的な代数的平坦族が存在する。
 中央鉛筆の一般の定数方向を選べば滑らかな次数七曲面も同時に平坦変形でき、
 半古典極限は $R_{22,p}$ の非零 Poisson テンソルとなる。
+さらに $Q_{\mathrm{gr}}(B)=Q_{\mathrm{gr}}(T)$ であり、
+\[
+ P=((B+T_1B)/B)(1),\qquad h_P(t)=\frac1{(1-t)^3}
+\]
+は各中央商で曲面爆発の例外直線になる cyclic な右加群である。
+明示平坦族上に延び、特殊ファイバーでは古典の例外平面の構造層を与える。
+その生成元の消去右イデアルは一般ファイバーで二側ではない。
 \end{theorem}
 
 第\ref{sec:central-pencil-saturation}節で全次数の飽和と平坦性を証明する。
+双有理性と例外平面加群は第\ref{sec:point-blowup}節で証明する。
+同節では一般の楕円鉛筆の例外平面が Poisson 因子でないことを示し、
+その二側閉部分空間としての平坦量子化を排除する。
 この明示 Sklyanin 環と先の有限球面対から作った中央環との同定は未証明である。
 従って、先の定理で証明した ambient の滑らかさと相対 canonical 等式を、
 明示 Sklyanin 環へまだ移すことはできない。
@@ -300,6 +330,16 @@ Smith--Stafford \cite[Theorem 0.3, Proposition 2.4, Corollary 3.9]{SS1992}、
 一点爆発環の Hilbert 関数と次数一生成は
 Rogalski--Sierra--Stafford \cite[Proposition 5.2, Theorem 5.3]{RSSBlowup2015} に依存する。
 中央式と point curve の可換方程式は一般には異なり、平坦族の構成では両者を区別する。
+
+点への縮約の古典的入力は Orlov \cite[Theorem~4.3]{Orlov1993} の爆発公式である。
+本稿の局所非可換族では、一般の半直交分解の変形定理を仮定せず、
+有限 mutation と相対 Serre 回転によって四項部分圏と点データを構成する。
+Rogalski \cite[Theorem~6.6]{RogalskiWellClosed2019} の well-closedness は、
+その点のイデアルとの tensor に相当する関手を得るための入力となる。
+同論文は一般の高次元 blow-up の同定定理を与えているわけではない。
+Presotto \cite[Theorem~3.5, Sections~4--7]{Presotto2017Z2} の
+$\mathbb Z^2$ 代数と diagonal の比較も関連するが、具体的な曲面間変換を
+四次元 Sklyanin の点爆発へ直接適用することはしない。
 
 canonical 双加群の局所構成には
 Kashiwara--Schapira \cite[Section 2.5]{KS2012} の Spencer 分解を使い、

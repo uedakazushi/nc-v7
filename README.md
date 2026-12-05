@@ -1,6 +1,6 @@
 # V7 の Poisson 構造と非可換変形
 
-2026-12-06 / v0.6
+2026-12-06 / v0.7
 
 **最初に [研究方針](00_research_plan.md) を読む。** 複素三様体 `V7 = Bl_p P3` の Poisson 分類、直線束の very strong collection、対応する AS 正則 Z 代数の代数的変形を一つの研究として扱う。主原稿は [papers/nc-v7.tex](papers/nc-v7.tex)。
 
@@ -23,10 +23,13 @@
 - 全11局所AS枝について左右局所Noether性・graded coherenceを証明。各体ファイバーで通常のDb(qgr)を有限窓のPerfΛと同定し、ホモロジー次元3とSerre `(-1)[3]` を得る。
 - 8枝では中央拡大 `B/gB=D` の通常のqgrを第二型helixのheartと同定。有限球面関手は実際のCartier押し出しに一致する。体ファイバーの次元は3/2、Serreは `(-2)[3]` / `(-1)[2]`、包含は半反標準関係を保つ。Bは9生成元50二次関係、Dは8生成元42二次関係。
 - 4次元Sklyaninの点で消える二次式から、9生成元・50個の二次関係のstrongly noetherian domainを構成。中央鉛筆に対する全次数の飽和により、RSSの意味でsmoothな次数7の楕円型曲面を中央Cartier因子として含む。可換V7と滑らかな次数7曲面の対へ平坦特殊化し、半古典極限はR22,pの非零方向である。
+- 全11局所枝で、六項列の有限mutationから二例外対象と四項の射影三次元空間型部分圏への半直交分解を構成。四窓は自由階数56・12矢印12二次関係、四周期AS4、Hilbert関数は二項係数型。古典pへ特殊化する平坦な点データを持ち、各体ファイバーではvery well-closedなcoherent閉点となる。
+- 明示Sklyanin環は元の非可換P3と同じ分数除法環を持つ。`P=((B+T1B)/B)(1)` はHilbert `1/(1-t)^3` のcyclic右加群で、全中央断面は曲面爆発の例外直線。trait全体で平坦に延び、古典の例外平面の構造層へ特殊化する。生成元の消去右イデアルは一般に二側でない。一般楕円鉛筆では例外平面のPoisson障害により二側閉部分空間としての平坦量子化は不可能。
+- 点の軌道を組み込んだ正のZ² Rees模型を明示し、trait上の各cornerの平坦性と左右局所Noether性を証明。水平行はS^(2)、垂直列はB、cofinal対角は古典の4H−E偏極へ特殊化する。同対角とのQGr同値は得るが、cofinalでない垂直Bとの比較は未完。
 
 主要な証明は原稿に収め、別担当でも点検した。17本の正確な計算と組版の確認状態は [research/reproduction.md](research/reproduction.md) に記す。形式証明器、外部査読、包括的な新規性確認は未実施。
 
-現在の中心課題は、**証明済みの八変数半反標準対と明示Sklyanin環を同定すること**。抽象的中央環と第二型のheartの比較、各体ファイバーのhd=3/2と相対Serreの同定は解決した。明示Sklyanin側では、その比較とcanonical双加群の同定が残る。RSSのsmoothnessだけから商のhd=2を推論しない。正次元基底上のSerreは相対的に述べ、全11枝の特異基底全体に絶対Db=Perfを主張しない。全AS代数の大域同型分類と、全ての6周期族の3周期性も未解決である。
+現在の中心課題は、**点を伴う非可換P3への圏論的縮約を標準的な非可換blow-upとして再構成し、八変数半反標準対と明示Sklyanin環を結ぶこと**。四項部分圏と点、明示環の例外平面加群は構成済みだが、第二の例外対象のgluingと点のideal functorの比較が残る。通常の片側点イデアルの冪は既に次数四で異なる。抽象的中央環のhd=3/2・相対Serre・第二型heartとの一致は証明済みであり、明示環への移送は未証明。RSSのsmoothnessだけからhd=2を推論せず、特異基底全体に絶対Db=Perfを主張しない。全AS代数の大域同型分類と全6周期族の3周期性も未解決である。
 
 ## 現行資料
 
@@ -39,6 +42,7 @@
 | [research/as-comparison.md](research/as-comparison.md) | 二型の比較、最小表示、Betti 形 |
 | [research/quantization.md](research/quantization.md) | 量子化の仮定・原典・局所性・明示族 |
 | [research/surfaces.md](research/surfaces.md) | 半反標準 del Pezzo 曲面、Poisson 延長、正規因子と量子化の水準 |
+| [research/point-blowup.md](research/point-blowup.md) | 非可換P3への縮約、点とgluing、例外平面加群、二側障害 |
 | [research/reproduction.md](research/reproduction.md) | 検証範囲、組版・計算の再現方法 |
 | [scripts/](scripts/) | 有理数上の証明書、有限方程式の生成 |
 

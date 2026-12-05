@@ -1,6 +1,6 @@
 # 再現方法と検証範囲
 
-2026-12-06 / v0.6
+2026-12-06 / v0.7
 
 ## 数学的な範囲
 
@@ -21,7 +21,7 @@
 | `quantization.py` | 任意二次QのJacobi・射影符号・階数15、torus写像の階数3、PBW overlap、Cox切断数 | 形式性・Artin近似・Serre同値の証明はコードの対象外 |
 | `deformation_base.py` | 8268積変数・13698結合律の生成、古典解、相対微分の有理数上の階数1504と線形切片 | 十一枝の既約分解や Gröbner 基底は計算していない。hull/étale比較は本文の証明 |
 | `poisson_surfaces.py` | 固定滑らかな半反標準Sに接する11変数、8個のJacobi式、非零v上の3次元核束、ε=bmの非零性・平方零・annihilator、S_p障害 | 成分の既約性・被覆・nilradicalの全体像・Poisson半反標準加群条件は本文の証明と併せる |
-| `surface_pair.py` | 曲面5項列の23次元代数、全反標準twistの消滅に使うアフィン不等式、406次元混合Hom、552次元三角代数、次数7 Hilbert多項式、ambient tails比較のmixed Hom例外4件と境界次数 | 有限個のtwistだけを試さず、全mの不等式を確認。形式性・貼合せ・Artin代数化・AS定理は本文で証明 |
+| `surface_pair.py` | 曲面5項列の23次元代数、全反標準twistの消滅に使うアフィン不等式、406次元混合Hom、552次元三角代数、次数7 Hilbert多項式、ambient tails比較のmixed Hom例外4件と境界次数、縮約の六項Euler行列と四窓rank56・strong性・残差Extの3/1 | 有限個のtwistだけを試さず全mの不等式を確認。mutationのfullness、相対持上げ、形式性・貼合せ・Artin代数化・AS定理は本文で証明 |
 | `normal_divisor.py` | 正規性の飽和整数格子と6トーラス、有効q、半古典像の階数1、canonical characterの平方、全次数Hilbert恒等式、5量子平面chart、8生成元42関係のGröbner証明書、108次元窓 | Čechによる有限ホモロジー次元、Serre双対性、qgr閉埋め込みは本文で証明。108次元の制限窓をtiltingとは主張しない |
 | `gamma_miniversal.py` | 全28道、23標準道、114結合積、Hochschild微分の階数36・16、8方向の独立性、有理gauge正規化、点加群 | miniversal性・全ファイバーの大域次元・mutationの証明は本文と併せる |
 | `elliptic_determinant.py` | 行列式の8係数、原点Jacobian、古典adjugate、一次括弧の符号、次数4のEuler標数 | moduliのスキーム同定、Pic0と切断代数による再構成は本文の証明 |
@@ -55,13 +55,17 @@ latexmk
 
 ## 今回の検証状態
 
-2026-12-06。17本を`verify_all.py`から通し実行し、全assertionと終了コード0を確認した。現行v0.6の本文をLuaLaTeX・BibTeX・latexmkで106頁に組版し、代表12頁（表紙、主定理、Γ、曲面爆発、Serre、Noether、tails、中央飽和、半古典極限、文献を含む）を画像で確認した。未解決参照・文献、重複ラベル、overfull box、LuaLaTeX/BibTeXの警告はない。191個のラベルと193個の参照、99個の文献引用およびMarkdownのローカルリンクも照合した。
+2026-12-06。17本を`verify_all.py`から通し実行し、全assertionと終了コード0を確認した後、v0.7で変更した`surface_pair.py`を再実行して成功した。他の16本は変更していない。現行v0.7の本文をLuaLaTeX・BibTeX・latexmkで122頁に組版し、代表9頁（1、92、95、112、114、116、118、119、122頁：表紙、mutation、閉点、例外平面、trait、正のRees模型、二側障害、文献）を画像で確認した。未解決参照・文献、重複ラベル、overfull box、LuaLaTeX/BibTeXの警告はない。218個のラベルと205個の参照、112個の文献引用キーの出現（108引用命令）およびMarkdownのローカルリンクも照合した。
 
 明示Γのgauge最小性、楕円moduli、反標準収縮のboundedness、normal translation、局所Noether補題、中央pencil飽和、explicit trait、曲線からのSerre双対性を別担当でも点検した。通常の導来tails局所化、R-linear OUの適用、有限対角分解、低次数Hom、cornerのTor条件、Cartier関手の作用互換も独立に点検した。コードによる有限証明書、本文の数学的証明、形式証明器および外部査読は区別する。
+
+点爆発の部分では、有限mutationと四窓の相対持上げ、左点対象と右点加群の区別、very well-closed点への原典の適用、分数環の同定、全`M_l`の中央飽和、例外平面加群とtrait上の平坦性を別担当でも点検した。正のZ²模型の積・cornerの平坦性、Krull交叉による局所Noether性、Presottoの対角比較の有限自由DVR上への適用も独立に確認した。二側例外因子の不可能性は本文のPoisson局所座標計算と平坦性の議論による。これらは数学的証明の点検であり、形式証明器による認証ではない。
 
 ## 数学的に未実施の検証
 
 全ASモジュライの分類、全成分交叉のprimary decomposition、形式証明器、包括的な新規性確認は未実施。全11局所枝のNoether/coherenceと体ファイバーのhd=3、8枝の実際の半反標準包含・通常のheartの同定・Serre平方根は本文で証明済み。一般局所族を単一のglobal Zariski開集合へ一様に延長したとはしない。一般の形式層全体の代数化、明示Sklyanin環と有限球面対の環の同定、明示側のhd=3/2・canonical双加群の比較は残る。RSSのsmoothnessは有限hdを意味し、商のhd=2を単独で保証するものとして使わない。トーリック正規二項式族ではqgr性質を直接証明している。
+
+圏論的縮約の残差`R³→R`と点の一次jetの同定、点のideal functorからの標準的blow-upの再構成、四周期AS Z代数の通常の一頂点次数付き代数への周期化は未完。明示Pの導来例外性、正のZ²模型のQGrと非cofinalな垂直BのQGrの同値も未証明である。対角同値を垂直列へ適用したり、Hilbert関数だけでこれらを補ったりしない。
 
 ## 保存時の確認事項
 

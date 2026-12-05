@@ -1,0 +1,710 @@
+% !TEX root = ../nc-v7.tex
+\section{Sklyanin 空間の点爆発模型と例外平面}
+\label{sec:point-blowup}
+
+可換な $X=\Bl_p\PP^3$ の半反標準偏極は $2H-E_{\mathrm{exc}}$ であり、
+その切断環は $\bigoplus_{n\ge0}H^0(\PP^3,\mathcal I_p^n(2n))$ である。
+前節の九次元の消滅空間による構成は、この二次式による表示を変形する。
+本節では双有理性、中央曲面に沿う一点爆発、例外加群、通常の点イデアルの冪の障害を証明する。
+第\ref{sec:categorical-blowdown}節の抽象的局所族とこの明示環との比較は、引き続き別の問題である。
+
+\subsection{二次成分からの双有理性}
+\begin{lemma}[二次成分による双有理性判定]
+\label{lem:quadratic-birationality}
+$T=\bigoplus_{n\ge0}T_n$ を $T_1$ で生成される局所有限次数付き整域とし、
+$W\subset T_1$、$B=\mathbf k\langle W\rangle\subset T$ と置く。
+$B,T$ はともに次数付き商環を持つと仮定する。
+例えば両者が Noether 整域ならこの仮定を満たす。
+もし
+\[
+ \dim W>\dim(T_2/B_2)
+\]
+なら、自然な包含の下で
+\[
+ Q_{\mathrm{gr}}(B)=Q_{\mathrm{gr}}(T),\qquad
+ Q_{\mathrm{gr}}(B)_0=Q_{\mathrm{gr}}(T)_0
+\]
+が成立する。
+\end{lemma}
+\begin{proof}
+任意の $a\in T_1$ に対して線型写像
+\[
+ W\longrightarrow T_2/B_2,\qquad b\longmapsto ab+B_2
+\]
+を考える。次元の仮定から、その核には零でない斉次元 $b$ が存在する。
+従って $ab\in B_2$ であり、$a=(ab)b^{-1}\in Q_{\mathrm{gr}}(B)$ である。
+$T$ は $T_1$ で生成されるから $T\subset Q_{\mathrm{gr}}(B)$ を得る。
+この次数付き商環では零でない斉次元が全て可逆なので、
+$Q_{\mathrm{gr}}(T)\subset Q_{\mathrm{gr}}(B)$ も従う。
+反対の包含は $B\subset T$ による。次数零部分の等式も直ちに従う。
+\end{proof}
+
+\begin{corollary}[明示 Sklyanin 模型の双有理性]
+\label{cor:sklyanin-v7-birationality}
+定理\ref{thm:central-pencil-saturation}の $T=\mathcal S^{(2)}$ と
+$B=\mathbf k\langle(I_p)_2\rangle\subset T$ は同じ次数付き商環を持つ。
+従って通常の次数零除法環の意味で、明示模型は非可換 $\PP^3$ と双有理である。
+\end{corollary}
+\begin{proof}
+両環の Noether 性と整域性は既証である。
+また $\dim B_1=9$、$\dim T_2=35$、$\dim B_2=31$ なので
+$9>35-31=4$ であり、補題が適用できる。
+$\mathcal S$ と $\mathcal S^{(2)}$ の次数零商除法環は一致するから、結論を得る。
+\end{proof}
+
+
+\subsection{中央断面による特徴付けと例外平面加群}
+\label{subsec:sklyanin-blowup-structure}
+
+定理\ref{thm:central-pencil-saturation}の仮定と記法を用いる．特に
+$T=\mathcal S^{(2)}$，$Z=k[\Omega_0,\Omega_1]$，
+$\tau=\sigma^2$ は無限位数の平行移動，
+\[
+ B=k\langle W\rangle,\qquad
+ W=\{s\in\mathcal S_2:\bar s\in H^0(E,\mathcal N(-p))\},
+ \qquad \deg\mathcal N=8
+\]
+である．本小節では環としての blowup の構造をさらに示す．
+$\operatorname{qgr}B$ から $\operatorname{qgr}\mathcal S$ への
+カテゴリー的 blow-down の存在を，ここで結論するものではない．
+
+\begin{proposition}[各中央曲面の一点爆発による特徴付け]
+\label{prop:intersection-quadric-blowups}
+$\rho_\Omega:T\to T_\Omega=T/\Omega T$ と書き，
+$R_\Omega=T_\Omega(p)$ と置く．このとき
+\[
+ B=\bigcap_{[\Omega]\in\mathbb P(Z_1)}
+       \rho_\Omega^{-1}(R_\Omega)
+ \quad\text{inside }T.
+\]
+交叉は任意の無限個の相異なる方向だけに制限しても同じである．
+また任意のイデアル $\mathfrak a\subset Z$ に対して
+\[
+ B\cap\mathfrak a T=\mathfrak a B.
+\]
+特に中央イデアルによる付随次数環は
+\[
+ \operatorname{gr}_{Z_+B}B
+ \simeq B(E,\mathcal N(-p),\tau)\otimes_k k[u,v]
+\]
+である．ここで $u,v$ の内部次数および filtration 次数はともに $1$，
+曲線環の filtration 次数は $0$ とする．
+\end{proposition}
+
+\begin{proof}
+$N=T/B$ は $Z$ 上自由である．
+$s\in\rho_\Omega^{-1}(R_\Omega)$ は，$s$ の $N$ における像が
+$\Omega N$ に属することと同値である．
+自由加群の非零元は無限個の相異なる一次式で割り切れないので，
+$\bigcap_\Omega\Omega N=0$ である．これが最初の主張を与える．
+また $N$ の flat 性により
+$0\to B\to T\to N\to0$ を $Z/\mathfrak a$ とテンソルしても
+左端の単射が保たれる．これが第二の主張である．
+最後の同型は，中央 regular pair による付随次数環の通常の記述
+および $B/Z_+B=B(E,\mathcal N(-p),\tau)$ から従う．
+\end{proof}
+
+\begin{proposition}[有限生成右加群による filtration]
+\label{prop:sklyanin-overmodule-filtration}
+$\ell\ge0$ に対し，有限生成右 $B$-加群
+\[
+ M_\ell=T_{\le\ell}B=\sum_{j=0}^{\ell}T_jB\subset T
+\]
+を定める．このとき
+\begin{equation}\label{eq:sklyanin-filtration-free}
+ T/M_\ell\simeq
+ \bigoplus_{n\ge\ell+1}Z(-n)^{\oplus(n-\ell)}
+ \quad\text{as graded }Z\text{-modules}.
+\end{equation}
+従って
+\[
+ h_{T/M_\ell}(t)=\frac{t^{\ell+1}}{(1-t)^4}.
+\]
+任意の $\mathfrak a\subset Z$ に対して
+$M_\ell\cap\mathfrak aT=\mathfrak aM_\ell$ であり，任意の $\Omega\ne0$ に対して
+\[
+ M_\ell/\Omega M_\ell
+ \simeq (T_\Omega)_{\le\ell}R_\Omega\subset T_\Omega.
+\]
+\end{proposition}
+
+\begin{proof}
+まず $Z\subset B$ かつ $Z$ は中央なので $M_\ell$ は $Z$-部分加群である．
+$T_j$ は有限次元で $j$ は有限個しかないため，$M_\ell$ は有限生成右 $B$-加群である．
+$N_\ell=T/M_\ell$ と置く．
+
+中央対で割った曲線環を
+$A=B(E,\mathcal N,\tau)$，その中の $B$ の像を
+$C=B(E,\mathcal N(-p),\tau)$ と書く．
+$\mathcal N_n=\mathcal N\otimes\tau^*\mathcal N\otimes\cdots
+\otimes(\tau^{n-1})^*\mathcal N$ とすると
+\[
+ C_n=H^0\!\left(E,\mathcal N_n\left(-\sum_{j=0}^{n-1}\tau^{-j}p\right)\right).
+\]
+$n\ge\ell$ では $(M_\ell)_n=T_\ell B_{n-\ell}$ である．
+実際 $B$ は次数 $1$ で生成されるので，
+$T_jB_{n-j}=T_jB_{\ell-j}B_{n-\ell}\subset T_\ell B_{n-\ell}$
+が $j\le\ell$ に対して成立する．
+楕円曲線上の線束の積の全射性から，$M_\ell$ の $A_n$ における像は
+\begin{equation}\label{eq:sklyanin-filtration-curve-image}
+ H^0\!\left(E,\mathcal N_n
+       \left(-\sum_{j=\ell}^{n-1}\tau^{-j}p\right)\right)
+ \qquad(n\ge\ell).
+\end{equation}
+$n\le\ell$ では像は $A_n$ 全体である．
+$\ell=0$ は $M_0=B$ の既知の同定であり，
+$\ell\ge1,n>\ell$ の積の全射性には次数 $8\ell$ と $7(n-\ell)$ の
+正次数線束の積を用いるので，低次数の例外は起こらない．
+従って
+\[
+ \dim_k(N_\ell/Z_+N_\ell)_n=
+ \begin{cases}
+ n-\ell&n\ge\ell+1,\\
+ 0&n\le\ell.
+ \end{cases}
+\]
+ここではまだ $M_\ell/Z_+M_\ell$ とその像を同一視していない．
+$N_\ell/Z_+N_\ell=T/(M_\ell+Z_+T)$ を計算している．
+
+次に中央一次式 $\Omega\ne0$ で割る．$M_\ell$ の像は
+$(T_\Omega)_{\le\ell}R_\Omega$ である．
+RSS \cite[Proposition~5.2(1), Theorem~5.3(6)]{RSSBlowup2015} より
+\[
+ \dim_k(N_\ell/\Omega N_\ell)_n=
+ \begin{cases}
+ \binom{n-\ell+1}{2}&n\ge\ell+1,\\
+ 0&n\le\ell.
+ \end{cases}
+\]
+Theorem~5.3(6) の仮定は $\mu-\deg(p)=8-1=7\ge2$ で満たされ，
+同書の記号 $T_{\le\ell}*R$ を通常の積 $T_{\le\ell}R$ に替えられる．
+従って
+\[
+ h_{N_\ell/\Omega N_\ell}(t)
+ =\frac{t^{\ell+1}}{(1-t)^3}
+ =\frac{\sum_{n\ge\ell+1}(n-\ell)t^n}{1-t}.
+\]
+中央二変数の自由性判定により \eqref{eq:sklyanin-filtration-free} を得る．
+残る飽和と基底変換の主張は $N_\ell$ の $Z$-flat 性から従う．
+\end{proof}
+
+\begin{theorem}[例外平面加群]
+\label{thm:exceptional-plane-module}
+次数シフトを $M(1)_n=M_{n+1}$ とし，
+\[
+ P=\bigl((B+T_1B)/B\bigr)(1)
+\]
+と置く．このとき以下が成立する．
+\begin{enumerate}
+\item $P$ は次数零で生成される cyclic な右 $B$-加群であり，
+\[
+ h_P(t)=\frac1{(1-t)^3}.
+\]
+従ってある斉次右イデアル $J\subset B$ により $P\simeq B/J$ と書ける．
+\item $P$ は $Z$ 上自由であり，
+\[
+ P\simeq\bigoplus_{n\ge0}Z(-n)
+ \quad\text{as graded }Z\text{-modules}.
+\]
+\item 任意の $\Omega\ne0$ について，$P/\Omega P$ は
+$R_\Omega\subset T_\Omega$ の右例外直線加群である．
+また $P/Z_+P$ は
+$C=B(E,\mathcal N(-p),\tau)$ の点 $\tau p$ に対応する右点加群である．
+\item $J$ は二側イデアルではない．従って $P$ を構造加群とする
+通常の斉次商代数 $B/J$ は存在しない．
+\end{enumerate}
+本定理の「平面」は加群の Hilbert 級数と中央断面を指す．
+これを $\operatorname{qgr}B$ の閉部分空間としての非可換 $\mathbb P^2$ と
+同一視してはいない．
+\end{theorem}
+
+\begin{proof}
+$M_0=B$，$M_1=B+T_1B$ であり，
+\[
+ 0\longrightarrow M_1/B\longrightarrow T/B
+ \longrightarrow T/M_1\longrightarrow0
+\]
+は $Z$ 上自由な加群への全射を持つので，次数付き $Z$-加群として分裂する．
+従って $M_1/B$ は $Z$-flat である．前命題より
+\[
+ h_{M_1/B}(t)
+ =\frac{t-t^2}{(1-t)^4}=\frac{t}{(1-t)^3}.
+\]
+また $\dim(T_1/B_1)=10-9=1$ なので，
+$M_1/B$ は次数一の一元で右 $B$-加群として生成される．
+これが $P$ の Hilbert 級数と cyclic 性を与える．
+
+前命題の飽和により，$Z_+$ で割った $M_1/B$ は
+曲線環の中の像の商として計算できる．
+その次数 $n\ge1$ は
+\[
+ \frac{
+ H^0(E,\mathcal N_n(-\tau^{-1}p-\cdots-\tau^{-n+1}p))}
+ {H^0(E,\mathcal N_n(-p-\tau^{-1}p-\cdots-\tau^{-n+1}p))}
+\]
+であり，一次元である．
+この商は $p$ での評価で記述される．右から次数 $m$ の切断を掛けると，
+twisted multiplication により評価点は $\tau^n p$ になる．
+従って次数を一つ戻した $P/Z_+P$ は点 $\tau p$ の点加群である．
+特に $P/Z_+P$ は各非負次数で一次元である．
+その斉次基底を持ち上げると全射
+$\bigoplus_{n\ge0}Z(-n)\to P$ を得る．
+$P$ は flat なので，この全射の核 $K$ は $K/Z_+K=0$ を満たす．
+下に有界な次数に関する Nakayama の議論により $K=0$ であり，
+主張 (2) が従う．この証明では projective module の自由性を別に仮定していない．
+
+同じ完全列を $Z/(\Omega)$ とテンソルし，前命題の飽和を使うと
+\[
+ P/\Omega P
+ \simeq
+ \bigl((R_\Omega+(T_\Omega)_1R_\Omega)/R_\Omega\bigr)(1)
+\]
+となる．これは
+\cite[Proposition~7.13(1),(2), Remark~7.14]{RSSBlowup2015}
+の右例外直線加群である．その divisor は $\tau p$ であり，
+上の点加群の直接計算とも一致する．
+同じ表示は \cite[\S7, Lemma~7.7 の直前]{RSS2023} にも記されている．
+
+最後に $J$ が二側であると仮定する．このとき $P=B/J$ は
+次数零部分 $k$，次数一生成の商代数である．
+さらに $P/Z_+P$ は各次数一次元なので，代数として $k[t]$ に同型になる．
+その underlying right $C$-module は次数シフトで同じ点を表す．
+一方，点 $r$ の右点加群の正部分を一段シフトしたものは点 $\tau r$ の点加群であり，
+$\deg\mathcal N(-p)=7$ の埋込みにより相異なる点は相異なる点加群を与える．
+$r=\tau p$ に適用すると $\tau r=r$ が必要になる．
+無限位数の平行移動は固定点を持たないため矛盾する．
+\end{proof}
+
+\begin{proposition}[例外平面加群の可換極限]
+\label{prop:exceptional-plane-trait}
+明示 Sklyanin trait 上の包含 $B_\Lambda\subset T_\Lambda=\mathcal S_\Lambda^{(2)}$
+を用いる．$\ell\ge0$ に対し
+\[
+ (M_\ell)_\Lambda=(T_\Lambda)_{\le\ell}B_\Lambda
+\]
+と置く．このとき $(M_\ell)_\Lambda$ と
+$T_\Lambda/(M_\ell)_\Lambda$ は次数ごとに有限自由であり，
+包含は次数ごとに分裂し，任意の基底変換と可換である．
+従って
+\[
+ P_\Lambda=
+ \bigl((B_\Lambda+(T_\Lambda)_1B_\Lambda)/B_\Lambda\bigr)(1)
+\]
+も次数ごとに有限自由で，定理\ref{thm:exceptional-plane-module}の $P$ を一般ファイバーに持つ
+cyclic な右 $B_\Lambda$-加群である．
+特殊ファイバーの $\operatorname{qgr}$ における像は，
+例外因子 $E_p=\mathbb P(T_{p_0}\mathbb P^3)$ の構造層 $\mathcal O_{E_p}$ に同型である．
+\end{proposition}
+
+\begin{proof}
+$(M_\ell)_{\Lambda,n}$ は有限自由な $(T_\Lambda)_n$ の部分加群なので
+有限自由である．その rank は一般ファイバーで既に計算した
+\[
+ \dim T_n-
+ \begin{cases}
+ \binom{n-\ell+2}{3}&n\ge\ell+1,\\
+ 0&n\le\ell
+ \end{cases}
+\]
+である．特殊ファイバーで座標を $p_0=[1:0:0:0]$ とすれば，
+その像は
+\[
+ (M_\ell)^{\mathrm{cl}}_n
+ =H^0\!\left(\mathbb P^3,
+       \mathcal I_{p_0}^{\max(n-\ell,0)}(2n)\right)
+\]
+である．実際 $n\ge\ell$ の場合，これは
+全次数 $2n$ で $x_0$ の指数が高々 $n+\ell$ の単項式の空間であり，
+その全てが $T_\ell B_{n-\ell}$ の単項式の積として得られる．
+$n\le\ell$ では $T_n$ 全体である．
+従って特殊像の余次元は上の二項係数と一致する．
+
+よって $(M_\ell)_{\Lambda,n}\otimes_\Lambda k$ から特殊像への全射は同次元のため同型である．
+包含を特殊化しても単射であることから，その余核は DVR 上 torsionfree，
+従って有限自由である．これが分裂と任意の基底変換を与える．
+さらに
+\[
+ 0\to(M_1)_\Lambda/B_\Lambda
+ \to T_\Lambda/B_\Lambda
+ \to T_\Lambda/(M_1)_\Lambda\to0
+\]
+も次数ごとに有限自由加群への全射を持つので分裂する．
+従って $P_\Lambda$ は次数ごとに有限自由で，その構成は基底変換と可換である．
+$(T_\Lambda)_1/(B_\Lambda)_1$ は階数一の自由加群なので，
+その生成元の持上げが $P_\Lambda$ の cyclic 性を与える．
+
+特殊ファイバーでは
+\[
+ (P^{\mathrm{cl}})_m=
+ \frac{H^0(\mathbb P^3,\mathcal I_{p_0}^{m}(2m+2))}
+ {H^0(\mathbb P^3,\mathcal I_{p_0}^{m+1}(2m+2))}
+ \simeq
+ \operatorname{Sym}^{m}(T_{p_0}^*\mathbb P^3)
+ \otimes\mathcal O_{\mathbb P^3}(2m+2)|_{p_0}.
+\]
+この写像は $p_0$ での最初の非零 jet を取る写像であり，
+単項式表示から全射である．
+$B^{\mathrm{cl}}_r=H^0(\mathcal I_{p_0}^r(2r))$ の右作用は
+次数 $r$ の先頭 jet を掛ける作用である．
+$L=2H-E_p$ の $E_p$ への制限は
+$\mathcal O_{E_p}(1)\otimes\mathcal O_{\mathbb P^3}(2)|_{p_0}$
+なので，上の加群は
+\[
+ \bigoplus_{m\ge0}H^0(E_p,L^m|_{E_p})
+ \otimes\mathcal O_{\mathbb P^3}(2)|_{p_0}
+\]
+と同一視される．
+最後の共通一次元因子の自明化を選べば，
+その $\operatorname{qgr}$ における像は $\mathcal O_{E_p}$ に同型である．
+\end{proof}
+
+\begin{remark}
+これは右加群としての平坦な持上げである．
+一般ファイバーの cyclic 生成元の消去右イデアルは二側ではないので，
+例外因子の構造層が相対的な商代数として変形された，という主張にはならない．
+\end{remark}
+
+\subsection{通常の点イデアルの冪との相違}
+
+\begin{proposition}\label{prop:ordinary-point-powers-obstruction}
+右点イデアル $I(p)\subset\mathcal S$ の通常の冪は
+$B_n=(I(p)_2)^n$ を与えない．実際
+\[
+ B_2\subsetneq (I(p)^2)_4.
+\]
+また $I(p)$ は二側イデアルではないので，
+次数零部分を $\mathcal S$ とする $\bigoplus_{n\ge0}I(p)^nu^n$ は，
+$u$ を中央な Rees 変数とした通常の Rees 環にはならない．
+\end{proposition}
+
+\begin{proof}
+中央対で割った $\overline{\mathcal S}=B(E,\mathcal L,\sigma)$ の中で比較する．
+$\mathcal L_d=\mathcal L\otimes\cdots\otimes(\sigma^{d-1})^*\mathcal L$ と書くと
+$I(p)_d$ の像は $H^0(E,\mathcal L_d(-p))$ である．
+従って $B_2$ の像は
+\[
+ H^0(E,\mathcal L_4(-p-\sigma^{-2}p))
+\]
+であり次元は $14$ である．
+他方，$(I(p)^2)_4$ は $I(p)_1I(p)_3$ および $I(p)_2I(p)_2$ を含む．
+それらの像はそれぞれ
+\[
+ H^0(E,\mathcal L_4(-p-\sigma^{-1}p)),\qquad
+ H^0(E,\mathcal L_4(-p-\sigma^{-2}p))
+\]
+である．ここでは次数 $(3,11)$ および $(7,7)$ の線束の積の全射性を用いる．
+$\sigma$ の無限位数により $p,\sigma^{-1}p,\sigma^{-2}p$ は相異なるので，
+この二空間の和は十五次元の $H^0(E,\mathcal L_4(-p))$ 全体である．
+これが狭義包含を示す．
+さらに左から $\mathcal S_1$ を掛けた
+$\mathcal S_1I(p)_1$ の曲線像は $\sigma^{-1}p$ で消えるが，
+一般には $p$ では消えない．従って
+$\mathcal S_1I(p)\not\subset I(p)$ であり，通常の Rees 乗法は閉じない．
+\end{proof}
+
+\begin{remark}[Rees 型の理解の到達範囲]
+曲線商では
+$B_n$ の消滅因子は $p+\tau^{-1}p+\cdots+\tau^{-n+1}p$ である．
+したがって固定した片側イデアルの通常の冪を用いる代わりに，
+点の軌道と次数移動を同時に保持する必要がある．
+以下ではそのような正の $\mathbb Z^2$-algebra を具体的に構成する．
+Presotto の \cite[Theorem~3.5, \S\S4--7]{Presotto2017Z2}
+はそのような代数と diagonal の quotient category を比較するが，
+その具体的な blowup の適用例は quadratic/cubic AS 次元三の曲面である．
+Noether 性・二方向の生成・diagonal の一致を検証せずに，
+今回の四次元 Sklyanin algebra へ同定を移すことはできない．
+また Van den Bergh の爆発理論の基本仮定
+\cite[\S5.1]{VdBBlowup2001} は可換 Cohen--Macaulay 曲線が Cartier divisor として入る場合であり，
+$E\subset\operatorname{qgr}\mathcal S$ は余次元二なので直接は適用されない．
+
+包含 $B\subset T$ と双有理性だけでは
+$\operatorname{qgr}B\to\operatorname{qgr}T$ の射や coherent pushforward は得られない．
+可換の場合にもこの包含は，まず逆向きの有理写像
+$\mathbb P^3\dashrightarrow\operatorname{Bl}_p\mathbb P^3$ を記述する．
+blow-down 関手には，二つの偏極を保持する構成または別のカテゴリー的比較が必要である．
+
+右加群 $P$ の trait 全体への平坦な持上げと可換特殊ファイバーの同定は，
+命題 \ref{prop:exceptional-plane-trait} で別に証明する．
+その結論も右加群としての変形であり，商代数としての閉部分空間を与えるとは主張しない．
+\end{remark}
+
+\subsection{軌道を保持する正の二重次数模型}
+
+任意の $q\in E$ に対して，同じ四次元 Sklyanin algebra の中で
+\[
+ W(q)=I(q)_2,\qquad B(q)=k\langle W(q)\rangle\subset T
+\]
+と置く．したがって $B=B(p)$ である．
+
+\begin{lemma}\label{lem:pointspace-commutation}
+$c,b\ge0$ に対して
+\[
+ W(q)T_c=T_cW(\tau^c q),\qquad
+ B(q)_bT_c=T_cB(\tau^c q)_b.
+\]
+\end{lemma}
+\begin{proof}
+点加群のグラフの恒等式
+$V(q)\mathcal S_1=\mathcal S_1V(\sigma q)$
+（$V(q)=I(q)_1$）を使う\cite[Corollary~2.8 とその後の Remarks]{SS1992}．
+この両辺は $(q,\sigma q)$ における二次評価の同じ九次元の核である．
+$\mathcal S$ は次数一で生成されるので，帰納法により全ての $r\ge0$ に対して
+$V(q)\mathcal S_r=\mathcal S_rV(\sigma^rq)$ となる．
+従って
+\[
+ W(q)\mathcal S_d
+ =V(q)\mathcal S_{d+1}
+ =\mathcal S_{d+1}V(\sigma^{d+1}q)
+ =\mathcal S_dW(\sigma^dq).
+\]
+中央の二空間は，点加群の次数 $d+2$ の評価写像の同じ核である．
+$d=2c$ とすれば第一式を得る．
+第二式は $B(q)_b=W(q)^b$ を使い，第一式を $b$ 回適用すればよい．
+\end{proof}
+
+\begin{proposition}[正の $\mathbb Z^2$-algebra]
+\label{prop:positive-rees-model}
+頂点集合を $\mathbb Z^2$ とする正の代数 $\mathcal C$ を，
+$i\le m,j\le n$ に対し
+\begin{equation}\label{eq:positive-rees-corners}
+ \mathcal C_{(i,j),(m,n)}
+ =T_{m-i}B(\tau^m p)_{n-j}
+ \subset T_{m-i+n-j}
+\end{equation}
+と定め，それ以外の corner は零とする．
+積は $T$ の積から誘導する．この定義は正の $\mathbb Z^2$-algebra を与え，
+二方向 $(1,0),(0,1)$ の成分で生成される．
+水平行は $T$ の $\mathbb Z$-algebra，垂直列 $i=0$ は $B$ の $\mathbb Z$-algebraである．
+一方 $\Delta(j)=(j,j)$ の対角は
+\[
+ \mathcal C_{\Delta(i),\Delta(j)}
+ =T_{j-i}B(\tau^j p)_{j-i}\qquad(i\le j)
+\]
+であり，可換特殊化では偏極 $4H-E_p$ に対応する．
+終点 $j$ とともに点 $\tau^j p$ が動くことに注意する．
+各 corner の次元は $a=m-i,b=n-j$ として
+\[
+ \dim_k\mathcal C_{(i,j),(m,n)}
+ =\binom{2(a+b)+3}{3}-\binom{b+2}{3}.
+\]
+
+明示 Sklyanin trait と点の section 上では，この構成は corner ごとに有限自由な
+相対 $\mathbb Z^2$-algebra に延びる．その特殊ファイバーは
+可換 Rees 環の正の二偏極切片
+\[
+ \bigoplus_{a,b\ge0}
+ H^0(\mathbb P^3,\mathcal I_{p_0}^{b}(2a+2b))
+\]
+に対応する $\mathbb Z^2$-algebra である．
+二つの偏極は古典的には $2H$ と $2H-E_p$ に対応する．
+\end{proposition}
+
+\begin{proof}
+合成可能な二 corner の差をそれぞれ $(a,b),(c,d)$ とする．
+中間の水平添字を $m$，終点を $r=m+c$ とすれば，
+前補題により
+\[
+ \begin{split}
+ T_aB(\tau^m p)_bT_cB(\tau^r p)_d
+ &=T_aT_cB(\tau^{m+c}p)_bB(\tau^r p)_d\\
+ &=T_{a+c}B(\tau^r p)_{b+d}.
+ \end{split}
+\]
+従って積は目標の corner に入り，しかも全射である．
+結合則は $T$ の結合則から従い，対角の $k$ が local unit になる．
+この全射性から二方向の生成も従う．
+$b=0$ または $a=0$ とすれば行と列の記述を得る．
+次元公式は $q=\tau^m p$ に対する
+$M_a=T_{\le a}B(q)$ の次数 $a+b$ の計算である．
+
+trait では $\tau$ と $p$ が延びているため，各 $\tau^m p$ も section を与える．
+各 corner の一般 rank は上の次元であり，$\tau_0=\mathrm{id}$ なので
+特殊像は
+$H^0(\mathbb P^3,\mathcal I_{p_0}^{b}(2a+2b))$ である．
+命題 \ref{prop:exceptional-plane-trait} と同じ単項式および rank の比較により，
+corner の包含は次数ごとに分裂し，基底変換と可換である．
+一般ファイバーの積は目標 corner に入るので，その corner の余核が
+$\Lambda$-torsionfree であることから，相対的な積も目標 corner に入る．
+特殊ファイバーの積は単項式の分解により全射であるから，
+有限 $\Lambda$-加群への Nakayama の補題により相対的にも全射である．
+結合則は $T_\Lambda$ から継承され，表示した可換特殊ファイバーを得る．
+\end{proof}
+
+
+\begin{lemma}[corner ごとの有限性を使う Noether 性の持上げ]
+\label{lem:cornerwise-noetherian-lifting}
+$\Lambda$ を DVR，$t$ をその一様化元とする．
+$\mathcal A_\Lambda$ を $\Lambda$ 上の小さい線型圏とし，
+全ての corner が有限自由 $\Lambda$-加群であるとする．
+特殊ファイバー $\mathcal A_0$ の各 representable を中央変数 $z$ で拡大した
+$(e_\alpha\mathcal A_0)[z]$ が $\mathcal A_0[z]$ 上 Noetherian ならば，
+$\mathcal A_\Lambda$ は右局所 Noetherian である．
+左側にも同じ主張が成立する．周期性は仮定しない．
+\end{lemma}
+
+\begin{proof}
+$M=e_\alpha\mathcal A_\Lambda$ とその部分加群 $N$ を取る．
+$M$ を $t^rM$ で filter し，$N$ には
+$F^rN=N\cap t^rM$ を入れる．corner の自由性から
+\[
+ \operatorname{gr}_t\mathcal A_\Lambda
+ \simeq\mathcal A_0[z],\qquad
+ \operatorname{gr}_tM\simeq(e_\alpha\mathcal A_0)[z].
+\]
+誘導 filtration により
+$\operatorname{gr}_F N\subset\operatorname{gr}_tM$ は部分加群である．
+従って有限個の斉次生成元を持つ．
+それらを $N$ に持ち上げ，その有限個の持上げが生成する部分加群を $N'$ とする．
+
+先頭項を有限回消去すれば，任意の頂点 $\beta$ と任意の $r\ge0$ に対して
+\[
+ N_\beta\subset N'_\beta+t^rM_\beta
+\]
+を得る．ここでは $\operatorname{gr}_F N$ における積の係数を持ち上げるだけであり，
+無限和を取る必要はない．
+$M_\beta$ は有限 $\Lambda$-加群なので $M_\beta/N'_\beta$ も有限である．
+Krull の交叉定理により
+\[
+ \bigcap_{r\ge0}t^r(M_\beta/N'_\beta)=0.
+\]
+従って $N_\beta=N'_\beta$ が全 $\beta$ で成立し，$N=N'$ である．
+各 representable の任意の部分加群が有限生成となった．
+左側も同じ議論である．
+\end{proof}
+
+\begin{corollary}[正の Rees 模型の局所 Noether 性と対角]
+\label{cor:positive-rees-noetherian-diagonal}
+明示 Sklyanin trait 上で構成した $\mathcal C_\Lambda$ は左右局所 Noetherian，
+従って左右 graded coherent である．
+$\Delta(j)=(j,j)$ とし
+$\mathcal D_\Lambda=(\mathcal C_\Lambda)_\Delta$ と置くと，
+\[
+ \operatorname{QGr}(\mathcal C_\Lambda)
+ \simeq\operatorname{QGr}(\mathcal D_\Lambda)
+\]
+となり，coherent objects の部分圏にも同値を誘導する．
+同じ結論は特殊ファイバーと一般ファイバー上でも成立する．
+この対角の可換偏極は $4H-E_p$ である．
+\end{corollary}
+
+\begin{proof}
+$\mathcal C_0$ は可換二重次数付き環
+\[
+ R_{\mathrm{cl}}=
+ \bigoplus_{a,b\ge0}
+ H^0(\mathbb P^3,\mathcal I_{p_0}^b(2a+2b))
+\]
+に対応する周期的 $\mathbb Z^2$-algebra である．
+この環は十個の水平二次単項式と九個の点で消える垂直二次単項式により生成される．
+従って $R_{\mathrm{cl}}[z]$ は可換 Noetherian 環であり，
+$\mathcal C_0[z]$ の左右の各 representable は Noetherian である．
+前補題を適用して局所 Noether 性を得る．
+有限生成射影加群間の写像の核も有限生成となるので graded coherence も従う．
+対角 $\mathcal D_\Lambda$ 自身にも同じ補題が適用できる．実際，
+その特殊ファイバーは $4H-E_p$ の有限生成可換切断環に対応するので，
+$\mathcal D_\Lambda$ も左右局所 Noetherian である．
+
+対角比較には \cite[Theorem~3.5]{Presotto2017Z2} の証明を用いる．
+必要なのは局所 Noether 性，corner の有限生成性，
+正の二方向 $(1,0),(0,1)$ による生成，
+および $\Delta$ の product order に関する cofinal 性である．
+これらは全て成立している．
+同証明の restriction と induction は基礎環が体であることを使わず，
+有限個の representable の和と二方向の積の全射性だけを使うので，
+$\Lambda$ 上にもそのまま適用できる．
+具体的には，対角への制限と
+$e_j\mathcal D_\Lambda\mapsto e_{\Delta(j)}\mathcal C_\Lambda$
+から定まる induction が，相互に torsion を torsion へ送り，
+upper-right-bounded modules の filtered colimit である torsion modules を
+除く商圏で互いに逆になる．
+この同値は Noetherian objects を保つため coherent 部分圏にも制限できる．
+特殊化と中央元の局所化によって，各ファイバーにも同じ議論を適用できる．
+\end{proof}
+
+
+\begin{remark}[この模型がまだ与えないもの]
+これは軌道による移動を組み込んだ，明示的で平坦な代数的 Rees 型模型である．
+局所 Noether 性は明示 trait とその特殊・一般ファイバーについて示したものであり，
+任意の複素 Sklyanin パラメータ全体に一様に主張するものではない．
+$B$ は水平添字 $i=0$ の垂直列であり，product order で $(1,0)$ を支配できないため
+cofinal ではない．従って Presotto の対角定理をこの列に直接適用できない．
+明示 trait 上の局所 Noether 性と cofinal な対角 $\Delta(j)=(j,j)$ との
+quotient category の同値は系 \ref{cor:positive-rees-noetherian-diagonal} で示す．
+一つの二重次数付き環への周期化，垂直列に関する必要な ample sequence，
+$\operatorname{QGr}\mathcal C\simeq\operatorname{QGr}B$，
+および水平行からの blow-down 関手は，本命題にも同系にも含めない．
+実際，通常の垂直列への制限は非 torsion representable
+$e_{(1,0)}\mathcal C$ を零にする．必要な比較には，この単純な制限と異なる
+saturation または ample objects の構成を要する．
+また $2H-E_p$ は可換特殊ファイバーの半反標準偏極である．
+明示 $B$ の canonical bimodule がまだ同定されていない段階で，
+これを量子的な半反標準性の証明と呼ぶこともしない．
+\end{remark}
+
+\subsection{例外平面の二側量子化に対する一次障害}
+\begin{proposition}[例外平面が Poisson 因子になる条件]
+\label{prop:exceptional-plane-poisson-obstruction}
+$p\in\PP^3$ の近傍で正則な Poisson テンソル $\pi$ が
+$X=\operatorname{Bl}_p\PP^3$ に持ち上がるとし、$p$ を原点とする座標で
+\[
+ \pi=\pi_1+\pi_{\ge2},\qquad
+ \pi_1=R\wedge c,\qquad
+ R=x\partial_x+y\partial_y+z\partial_z,
+\]
+と書く。ここで $c=c_x\partial_x+c_y\partial_y+c_z\partial_z$ は定数ベクトル場である。
+例外因子 $E_{\mathrm{exc}}\simeq\PP^2$ のイデアルが持上げ Poisson 括弧で保たれるための
+必要十分条件は $c=0$ である。
+\end{proposition}
+\begin{proof}
+爆発の座標 $(x,y,z)=(t,tu,tv)$ を用いる。
+括弧の一次部分について
+\[
+ \{t,u\}|_{t=0}=c_y-u c_x,\qquad
+ \{t,v\}|_{t=0}=c_z-v c_x
+\]
+を得る。実際、$\{t,u\}=\{x,y\}/x$、
+$\{t,v\}=\{x,z\}/x$ であり、
+$\pi_{\ge2}$ の寄与はともに $t$ で割り切れる。
+従って $E_{\mathrm{exc}}=(t=0)$ のイデアルが Poisson なら上の二つの多項式は恒等的に零であり、
+$c_x=c_y=c_z=0$ となる。
+逆に $c=0$ なら、全ての爆発 chart で法線方向を含む係数は局所方程式で割り切れ、
+$\mathcal I_{E_{\mathrm{exc}}}$ は Poisson イデアルである。
+例えば $c=\partial_z$ の場合は
+$R=t\partial_t$、$\partial_z=t^{-1}\partial_v$ なので
+$\pi_1=\partial_t\wedge\partial_v$ と直接確認できる。
+\end{proof}
+
+\begin{corollary}[二側例外因子の変形に対する障害]
+\label{cor:exceptional-plane-two-sided-obstruction}
+滑らかな $(2,2)$ 完全交叉楕円曲線を基底とする二次曲面鉛筆の
+Poisson テンソルを、その基底曲線の点 $p$ で爆発する。
+この持上げの量子化には、古典の例外平面  $E_{\mathrm{exc}}$ を特殊化とする
+平坦な二側イデアルと平坦な商を持つ形式的閉部分空間は存在しない。
+特に、そのような平坦な二側 Cartier 例外因子は存在しない。
+\end{corollary}
+\begin{proof}
+鉛筆の二つの方程式を $Q_0,Q_1$ とすると、対応する一次の一形式は
+\[
+ Q_{0,1}\,dQ_{1,1}-Q_{1,1}\,dQ_{0,1}
+\]
+である。基底曲線が $p$ で滑らかなので
+$dQ_0(p),dQ_1(p)$ は独立であり、この一次部分は零でない。
+従って上の命題の $c$ は零でなく、 $E_{\mathrm{exc}}$ は Poisson 因子でない。
+
+一方、量子化 $\mathcal A_\hbar$ の二側イデアル
+$\mathcal J_\hbar$ が $\mathcal I_{E_{\mathrm{exc}}}$ に特殊化し、
+$\mathcal A_\hbar/\mathcal J_\hbar$ が平坦なら
+\[
+ \mathcal J_\hbar\cap\hbar\mathcal A_\hbar
+ =\hbar\mathcal J_\hbar
+\]
+である。$f\in\mathcal I_{E_{\mathrm{exc}}}$ と任意の局所関数 $g$ を持ち上げると、
+交換子を $\hbar$ で割って特殊化した $\{f,g\}$ は $\mathcal I_{E_{\mathrm{exc}}}$ に属する。
+これは  $E_{\mathrm{exc}}$ が Poisson 因子であることを意味し、矛盾する。
+\end{proof}
+
+この障害は平坦な二側閉部分空間に関するものである。
+定理\ref{thm:exceptional-plane-module}の一側加群や
+第\ref{sec:categorical-blowdown}節の Orlov 型部分圏は、この障害と両立する。
+また、上の双有理性の等式だけから
+通常の射影圏の爆発射やその普遍性を得るわけではない。

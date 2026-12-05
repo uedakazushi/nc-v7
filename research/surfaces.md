@@ -1,6 +1,6 @@
 # 非可換 V7 の del Pezzo 曲面
 
-2026-12-06 / v0.6
+2026-12-06 / v0.7
 
 ## 研究の焦点
 
@@ -160,6 +160,10 @@ Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二
 を課す。一般点はx0=tzで通常のSklyanin、特殊点は可換多項式環。中央式U,Vとpoint curve P0,P1は**別の式**であり、本文に全係数を載せる。各次数のgeneric rankとclosed dimensionが一致して自由、σ0=idとgeneric非自明性から一般点のσは無限位数。点のsectionはétaleに取れる。生成環Bの特殊像のHilbert数を比較すると、Bは可換V7の2H−E切断環へ平坦特殊化する。半古典括弧は −1/2 det(dQ0,dQ1,df,dg)、Q0=Σxi²、Q1=z²+(a+b)x2²+bx3²。P3の一形式Q1dQ0−Q0dQ1の一次ジェットはradial∧constant型なので点爆発へliftし、R22,pの非零方向である。一般の定数r,sを選んだ中央商(rU+sV)も次数別平坦で、特殊ファイバーは古典dp7、genericはRSSのsmoothな次数7楕円型曲面となる。
 
 残る核心は明示Sklyanin環と構成済みの半反標準対の同定である。有限球面対の中央環と第二型AS窓のtails比較、体ファイバーのhd=3/2と半反標準性は解決済み。明示環への移送には、商の五項列との認識と双加群Ω_Bのcentral shearを調べる必要がある。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
+
+## 非可換P3への点爆発
+
+非可換P3への点爆発という解釈は [point-blowup.md](point-blowup.md) を正本ノートとする。全11局所枝にrank56の四項部分圏とcoherentな点を持つ圏論的縮約を構成し、明示Sklyanin環には同じ分数除法環と、古典の例外平面の構造層へ平坦特殊化する右加群を得た。その全中央断面はRSSの例外直線である。一方、一般楕円鉛筆の古典例外平面はPoisson因子でなく、二側閉部分空間としての量子化は不可能。曲面の半反標準Cartier包含とは異なる種類の例外対象であり、標準blow-upとの比較は点と第二の例外対象のgluingに残る。
 
 ## 一次文献との比較
 

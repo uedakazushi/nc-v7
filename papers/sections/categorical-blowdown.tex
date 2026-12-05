@@ -1,0 +1,385 @@
+% !TEX root = ../nc-v7.tex
+\section{四項の射影空間型部分圏と圏論的縮約}
+\label{sec:categorical-blowdown}
+
+$X=\operatorname{Bl}_p\PP^3$、$E\simeq\PP^2$、$j:E\hookrightarrow X$ とし、
+$h=H$、$f=H-E$、$s=h+f$ とする。
+$h|_E=\OO_E$、$f|_E=\OO_E(1)$、
+$\omega_X|_E=\OO_E(-2)$ である。
+以下の構成は半反標準曲面を保つ八変数枝に限らず、
+本稿の全十一枝の局所代数 $\Lambda_R$ に適用できる。
+基底 $(R,\mathfrak m,k)$ は Noether 局所環でよく、特異・非被約でもよい。
+主張する半直交分解は $R$ 線形の $\operatorname{Perf}_\ell\Lambda_R$ の分解である。
+特異な $R$ 上で通常の有界導来圏の全てを perfect 圏と同一視しない。
+
+\subsection{六項から四項への有限 mutation}
+
+相対例外対 $(A,B)$ に対し、この節では cone の規約を
+\[
+ \mathsf L_A B=\operatorname{Cone}
+ \bigl(\operatorname{RHom}(A,B)\otimes_R A\longrightarrow B\bigr),
+ \qquad
+ \mathsf R_B A=\operatorname{Cone}
+ \bigl(A\longrightarrow\operatorname{RHom}(A,B)^\vee\otimes_R B\bigr)
+\]
+とする。この規約ではそれぞれ
+$(\mathsf L_A B,A)$、$(B,\mathsf R_B A)$ が例外対となる。
+通常の braid action の規約との差は対象の shift であり、以下では必要な shift を明記する。
+全ての Hom は有限 perfect $R$ 複体なので、評価・余評価と cone は有限な操作である。
+相対 Serre 関手を $\mathbb S_X$ と書き、
+$\Theta_X=\mathbb S_X^{-1}[3]$ とする。
+
+\begin{theorem}[変形した Orlov 分解]
+\label{thm:deformed-orlov-sod}
+第二型の六項生成列を持つ本稿の任意の局所族に、有限 mutation と Serre 回転だけで
+相対充満例外列
+\[
+ (C_0,C_1,P_0,P_1,P_2,P_3)
+\]
+を構成できる。その古典ファイバーは
+\begin{equation}\label{eq:blowdown-classical-window}
+ C_0=j_*\OO_E,\qquad C_1=j_*\OO_E(1),\qquad
+ P_i=\OO_X(2f+ih)\quad(0\le i\le3)
+\end{equation}
+である。
+四項 $(P_0,P_1,P_2,P_3)$ は相対 strong であり、その生成する許容部分圏を
+$\mathcal P_R$ と書けば
+\[
+ \operatorname{Perf}_\ell\Lambda_R
+ =\langle\langle C_0\rangle_R,\langle C_1\rangle_R,\mathcal P_R\rangle,
+ \qquad\langle C_a\rangle_R\simeq\operatorname{Perf}R.
+\]
+追加の Artin 近似や基底の変更は必要ない。
+\end{theorem}
+\begin{proof}
+元の六項を $L_i$ とし、古典ファイバーの直線束をその divisor で略記する。
+出発点は
+\[
+ (0,f,2f,h+f,h+2f,h+3f).
+\]
+後半三項の中で最後を左へ二回 mutation し、
+\[
+ H=\mathsf L_{L_3}\mathsf L_{L_4}(L_5)[-2]
+\]
+と置く。古典的には $\PP^2$ の Euler 列とその外冪から
+\[
+ \mathsf L_{\OO(2)}\OO(3)=\Omega^1_{\PP^2}(3)[1],\qquad
+ \mathsf L_{\OO(1)}\bigl(\Omega^1_{\PP^2}(3)[1]\bigr)=\OO[2]
+\]
+なので、$H$ の古典還元は $\OO_X(h)$ である。
+これにより第一型の古典還元を持つ列
+\[
+ (L_0,L_1,L_2,H,L_3,L_4)
+\]
+を得る。$2f$ と $h$ は互いに直交するため、
+有限 perfect 複体の Nakayama により $L_2,H$ は $R$ 上でも直交する。
+これらを交換した列の先頭を三回、$\Theta_X$ を用いて末尾へ回転すると
+\[
+ (L_2,L_3,L_4,\Theta_XL_0,\Theta_XL_1,\Theta_XH)
+\]
+となる。その古典還元は正確に
+\begin{equation}\label{eq:blowdown-intermediate-window}
+ (2f,h+f,h+2f,2h+2f,2h+3f,3h+2f)
+\end{equation}
+である。
+
+この列の最初の対に左 mutation、最後の対に右 mutation を行う。
+両 Hom は古典的に $H^0(\OO_X(E))=k$ であり、高次は零なので、
+$R$ 上でも階数一の自由加群である。
+古典の二つの cone は完全列
+\[
+ \begin{split}
+ 0&\to\OO_X(2f)\to\OO_X(h+f)\to j_*\OO_E(1)\to0,\\
+ 0&\to\OO_X(2h+3f)\to\OO_X(3h+2f)\to j_*\OO_E(2)\to0
+ \end{split}
+\]
+で与えられる。従ってこの段階の列は
+\[
+ (C_1,P_0,P_1,P_2,P_3,C_2)
+\]
+であり、$C_2$ の古典還元は $j_*\OO_E(2)$ である。
+最後の項を $\mathbb S_X[-3]$ で先頭へ回し、
+$C_0=\mathbb S_X(C_2)[-3]$ と置く。
+$\omega_X|_E=\OO_E(-2)$ なのでその古典還元は $j_*\OO_E$ である。
+これで表示した六項を得る。
+
+各 mutation と Serre 回転は生成部分圏を変えず、相対例外性と半直交性を保つ。
+従って充満性を改めて開条件とみなす必要はない。
+具体的には mutation の三角から元の二対象を回収できる。
+Serre 回転後の列の右直交を取ると、元の分解と Serre 双対性により
+その対象は一つの相対例外成分に属し、同時にその成分へも直交する。
+係数が perfect $R$ 複体であることとその双対性から、その対象は零である。
+従って一般の半直交分解の変形存在定理を入力してはいない。
+古典で四項の Hom は高次が零なので、局所 perfect 複体の Nakayama により
+四項は $R$ 上でも strong である。
+相対例外対象は、$\operatorname{RHom}(C_a,-)$ と
+$\operatorname{RHom}(-,C_a)^\vee$ により両随伴を持ち、
+四項部分圏も有限 directed algebra の perfect 圏として許容である。
+
+古典の分解は Orlov の爆発公式
+\cite[Theorem~4.3]{Orlov1993}
+\[
+ D^b(X)=\langle j_*\OO_E(-2),j_*\OO_E(-1),\pi^*D^b(\PP^3)\rangle
+\]
+を $\OO_X(2f)$ で共通に捩ったものに一致する。
+この共通 tensor は古典の同定にのみ用いた。
+非可換側で $\OO_X(2f)$ に対応する tensor 自己同値を仮定してはいない。
+\end{proof}
+
+\begin{corollary}[五十六次元の四項代数]
+\label{cor:blowdown-four-window}
+$P=\bigoplus_{i=0}^3P_i$ とし、forward 積の規約で
+$A_R^{\mathrm{bd}}=\operatorname{End}(P)^{\mathrm{op}}$ と置く。
+これは有限自由階数五十六の通常の directed $R$ 代数であり、corner の階数行列は
+\[
+ \begin{pmatrix}
+ 1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1
+ \end{pmatrix}.
+\]
+四頂点を直線状に結ぶ各四本、合計十二本の矢印と、
+二つの長さ二の区間に各六個、合計十二個の二次関係で表示できる。
+また $\mathcal P_R\simeq\operatorname{Perf}_\ell A_R^{\mathrm{bd}}$ である。
+\end{corollary}
+\begin{proof}
+古典で $P_i^{-1}P_j=\OO_X((j-i)h)$ なので、$i\le j$ の Hom の次元は
+$\binom{j-i+3}{3}$ で、高次は零である。
+$i>j$ の差は $-h,-2h,-3h$ であり、全コホモロジーが零である。
+局所 perfect 複体の Nakayama により同じ階数と消滅が $R$ 上でも成立する。
+隣接 Hom の積は古典の対称積なので、Nakayama により各 corner への積は全射である。
+長さ二の積の核は $16-10=6$ 次元の自由加群である。
+古典の全関係はこの二つの六次元核から生成されるため、長さ三の関係の余核へ
+Nakayama を適用すれば、$R$ 上でも二次関係だけで十分である。
+生成列の定義から Morita 同値を得る。
+\end{proof}
+
+\subsection{四周期の AS 射影三次元空間}
+
+\begin{proposition}[射影空間型 helix]
+\label{prop:blowdown-p3-helix}
+$\mathbb S_{\mathcal P_R}$ を四項部分圏の相対 Serre 関手とし、
+\[
+ P_{i+4}=\Theta_{\mathrm{bd}}P_i,
+ \qquad\Theta_{\mathrm{bd}}=\mathbb S_{\mathcal P_R}^{-1}[3]
+\]
+で四項を全整数へ延長する。この helix は相対的に acyclic で、
+\[
+ \mathcal A_{ij}=\operatorname{Hom}(P_i,P_j),\qquad
+ \operatorname{rank}_R\mathcal A_{ij}=\binom{j-i+3}{3}\quad(i\le j)
+\]
+は各次数有限自由な四周期の正の $\mathbb Z$ 代数となる。
+任意の体ファイバーは四次元 AS 正則で、Gorenstein 添字移動は四である。
+各添字で四個の一次矢印と六個の二次関係を持ち、
+単純加群の極小射影分解の形は
+\[
+ 0\to\mathcal P_{i+4}\to\mathcal P_{i+3}^{\oplus4}
+ \to\mathcal P_{i+2}^{\oplus6}\to\mathcal P_{i+1}^{\oplus4}
+ \to\mathcal P_i\to\mathcal S_i\to0
+\]
+である。
+\end{proposition}
+\begin{proof}
+$A_R^{\mathrm{bd}}$ は directed なので相対 bar 分解が有限であり、
+$R$ 上 smooth proper である。従って相対 Serre 関手とその逆は有限 perfect
+双加群で表され、任意の基底変換と可換する。
+古典の $\mathcal P$ は $D^b(\PP^3)$ なので、全ての $P_i$ の還元は
+$\OO_X(2f+ih)$ である。
+従って $i\le j$ の derived Hom の閉ファイバーは
+$k^{\binom{j-i+3}{3}}$ に次数零で集中する。
+その derived Hom は $R$ 上 perfect なので、既存の局所 helix 補題により
+全ての添字について同じ階数の自由加群に次数零で集中する。
+
+隣接積の生成性と二次関係による生成性は、各固定区間の有限な余核に
+Nakayama を適用して持ち上がる。
+単純加群の古典 Koszul 分解も、各次数が自由であることを用いる既存の
+有限分解の持上げ補題により表示した形で持ち上がる。
+全ての微分は正の添字差を持つので、体ファイバーでも極小である。
+また逆 Serre による acyclic helix から、
+Okawa--Ueda \cite[equations (23)--(25)]{OU2020} により AS Gorenstein 条件が従う。
+有限大域次元と多項式増大も同じ議論から従い、表示した極小分解により次元は四である。
+\end{proof}
+
+この部分圏の $\Theta_{\mathrm{bd}}$ は、その\emph{自身の}相対 Serre 関手から定義した。
+ambient の $\Theta_X$ の制限ではない。
+また四周期性は証明したが、$P_i\mapsto P_{i+1}$ という自己同値の存在や
+通常の一頂点次数付き AS 代数への一次周期化をここでは主張しない。
+従って得られた非可換 $\PP^3$ の確実な意味は、上記の四周期 AS 正則
+$\mathbb Z$ 代数およびその通常の tails の圏である。
+局所 Noether 補題と通常の tails の比較を四項窓へ適用すると、各体ファイバーで
+\[
+ D^b(\operatorname{qgr}_{\ell}\mathcal A_K)
+ \simeq\mathcal P_K
+\]
+を得る。そのホモロジー次元は三であり、四段移動の逆と $[3]$ が Serre 関手となる。
+
+\subsection{中心となる点対象と残る gluing}
+
+\begin{proposition}[両側の規約を備えた点データ]
+\label{prop:blowdown-point-object}
+$J:\mathcal P_R\hookrightarrow\operatorname{Perf}_\ell\Lambda_R$ を包含、
+$J^L$ をその左随伴とする。
+$Z_1=C_1[-1]$ に対し
+\[
+ Q=\mathbb S_{\mathcal P_R}J^L(Z_1)
+\]
+と置けば、古典の $Q$ は $\PP^3$ 上の $\OO_p$ に一致し、
+全ての整数 $i$ について
+\[
+ \operatorname{RHom}(Z_1,JP_i)\simeq R,
+ \qquad\operatorname{RHom}(P_i,Q)\simeq R
+\]
+が次数零で成立する。
+前者は forward $\mathcal A$ の右点加群、後者は左点加群を与える。
+各体ファイバーで $Q$ は $\operatorname{qgr}_{\ell}\mathcal A$ の
+coherent な点対象である。
+\end{proposition}
+\begin{proof}
+古典的には、Cartier 埋め込みの右随伴から
+\[
+ \operatorname{RHom}_X(j_*\OO_E(a),\OO_X(2f+ih))
+ \simeq R\Gamma(E,\OO_E(1-a))[-1]
+\]
+を得る。従って $a=1$ と $Z_1=C_1[-1]$ に対して第一の Hom は $k$ である。
+各 $i$ について有限 perfect 複体の Nakayama を適用すれば
+$R$ 上でも第一の同型を得る。
+相対 Serre 双対性と左随伴により
+\[
+ \operatorname{RHom}(P_i,Q)
+ \simeq\operatorname{RHom}(J^LZ_1,P_i)^\vee
+ \simeq\operatorname{RHom}(Z_1,JP_i)^\vee
+ \simeq R
+\]
+となる。
+
+古典の $J$ は $\pi^*(-)\otimes\OO_X(2f)$ であり、
+\[
+ J^L(-)=R\pi_*\bigl((-)\otimes\OO_X(-2f+2E)\bigr).
+\]
+$Z_1=j_*\OO_E(1)[-1]$ を代入すると
+$J^L Z_1=\OO_p[-3]$ なので、$Q=\OO_p$ となる。
+ここでは点での一次元の canonical fiber の自明化を選んでいる。
+
+forward 積に対し $\operatorname{Hom}(Z_1,JP_i)$ は射の後合成で右作用を持つ。
+$i\ge0$ の部分を取り、負の添字を零にすれば、
+隣接作用は古典の点 $p$ での評価写像 $k^4\to k$ である。
+Nakayama により各隣接作用は $R$ 上も全射なので、これは cyclic な平坦右点加群である。
+左側では $i\le0$ に $\operatorname{Hom}(P_i,Q)$ を置き、$i>0$ を零とする。
+前合成による作用
+$\mathcal A_{i,i+1}\otimes\operatorname{Hom}(P_{i+1},Q)
+\to\operatorname{Hom}(P_i,Q)$ も同じ理由で全射であり、平坦左点加群となる。
+
+通常の matrix orbit による左切断複体については
+\[
+ \operatorname{RHom}(P_i,\Theta_{\mathrm{bd}}^n Q)
+ \simeq\operatorname{RHom}(P_{i-4n},Q)\simeq R
+ \quad(0\le i\le3,\ n\ge0).
+\]
+全て次数零に集中するので、通常の tails の導来同値の下で $Q$ は心の対象である。
+古典では matrix 切断加群の次数零の四成分から全次数への積が全射である。
+各次数の積の余核は有限 $R$ 加群なので Nakayama により零となり、
+同じ有限個の次数零元が切断加群全体を生成する。
+この説明は、反対側の右点加群だけを左 $\operatorname{qgr}$ の中心と取り違えていない。
+\end{proof}
+
+\begin{corollary}[縮約側の very well-closed な点]
+\label{cor:blowdown-well-closed-point}
+任意の体ファイバー $K$ に対し
+\[
+ \mathcal Y_K=\operatorname{Ind}
+   (\operatorname{qgr}_{\ell}\mathcal A_K)
+\]
+と置く。$Q_K$ の小さな直和からなる部分圏
+$\mathcal Z_K\subset\mathcal Y_K$ は $\operatorname{Mod}K$ に同値な閉点であり、
+Rogalski の意味で very well-closed である。
+従って、この点の ideal との tensor に対応する右完全関手が存在する。
+\end{corollary}
+\begin{proof}
+各添字で一次元、隣接作用が全射である左点加群の非零部分加群は、
+ある添字以下の全成分を含む。従ってその商は内部次数有界であり、
+$Q_K$ は tails の単純対象である。
+各成分上の自己準同型はスカラーで、非零な隣接作用との可換性から
+これらのスカラーは全て等しい。従って
+$\operatorname{End}(Q_K)=K$ である。
+
+$\operatorname{qgr}_{\ell}\mathcal A_K$ は Noether アーベル圏なので、
+その Ind 圏は局所 Noether な Grothendieck $K$ 圏である。
+通常の導来 tails 同値と有限次元代数 $A_K^{\mathrm{bd}}$ の properness から、
+各 Noether 対象 $M$ について
+\[
+ \dim_K\operatorname{Hom}(M,Q_K)<\infty,
+ \qquad\dim_K\operatorname{Ext}^1(M,Q_K)<\infty.
+\]
+後者を Ind 圏で計算しても同じである。実際、二つの Noether 対象の拡大の中間対象も
+Noether なので、$\operatorname{Ext}^1$ の Yoneda 表示は変わらない。
+
+第一の有限性は $Q_K$ が tiny であることを意味する。
+閉点性も直接確認できる。Noether な $M$ に対する
+$\mathcal Z_K$ への最大商は
+$\operatorname{Hom}(M,Q_K)^*\otimes_K Q_K$ であり、
+これを filtered colimit で延長すれば包含の左随伴となる。
+右随伴は $Q_K$ 型の最大半単純部分対象を取る関手である。
+従って $\mathcal Z_K$ は閉部分圏である。
+ここで Rogalski \cite[Theorem~6.6(1)]{RogalskiWellClosed2019} の全仮定が成立するので、
+$\mathcal Z_K$ は very well-closed である。
+この定理は一般の局所 Noether Grothendieck 圏に関するものであり、
+通常の連結一周期代数による表示は必要としない。
+\end{proof}
+
+この系は functor 圏を用いる非可換爆発の入口を与える。
+ただし ideal-tensor 関手の存在と、その反復から作る Rees 型構成を
+元の非可換三様体へ同定することは別の問題である。
+
+\begin{proposition}[二対象の残差と変形可能な differential]
+\label{prop:blowdown-residual-differential}
+相対例外対 $(C_0,C_1)$ は一般に strong とは限らない。
+その間の Hom は、ある $a_1,a_2,a_3\in\mathfrak m$ を用いて
+\[
+ \operatorname{RHom}(C_0,C_1)
+ \simeq[\,R^3\xrightarrow{(a_1,a_2,a_3)}R\,],
+ \qquad R^3\text{ は次数零、}R\text{ は次数一}
+\]
+と表せる。古典では differential は零である。
+四項への gluing は各整数 $i$ について
+\[
+ \operatorname{RHom}(C_0,P_i)\simeq R^3[-1],\qquad
+ \operatorname{RHom}(C_1,P_i)\simeq R[-1]
+\]
+であるが、第一の rank 三の gluing を第二の点の三つのコピーと同一視することはしない。
+\end{proposition}
+\begin{proof}
+古典の Cartier 自己交叉の公式は
+\[
+ \operatorname{RHom}_X(j_*\OO_E(a),j_*\OO_E(b))
+ \simeq R\Gamma(\OO_E(b-a))
+ \oplus R\Gamma(\OO_E(b-a-1))[-1]
+\]
+である。従って
+$\operatorname{RHom}(C_0,C_1)=k^3\oplus k[-1]$、逆向きは零である。
+局所環上の有限 perfect 複体から可縮な直和因子を除けば、
+閉ファイバーのコホモロジーの次数と次元を項の階数に持つ極小複体となる。
+そのため表示した二項複体を得て、極小性から $a_i\in\mathfrak m$ である。
+gluing の二式は前の証明の $a=0,1$ の計算と局所 Nakayama による。
+\end{proof}
+
+ある体ファイバーで $(a_1,a_2,a_3)$ の階数が一になれば、
+残差二対象の Hom は二次元に次数零で集中し、その生成部分圏は二本の矢印の
+Kronecker 代数、従って $D^b(\PP^1)$ に同値になる。
+この条件付きの帰結は二項複体から直ちに従う。
+しかし本節では $a_i$ の Poisson 一次 jet による式や、
+八変数枝での一般階数を計算していない。
+とくに $(a_1,a_2,a_3)$ を許容一次 jet $R\wedge v$ の評価と同一視する主張は未証明である。
+
+\subsection{圏論的縮約の射程}
+
+上の許容包含 $J$ とその随伴は、古典の爆発公式の pullback と縮約の変形である。
+この意味で本稿の局所非可換 $V_7$ は、点対象を伴う非可換 $\PP^3$ への
+\emph{圏論的縮約}を持つ。
+相対 perfect 圏の分解、四周期 AS 正則 $\mathbb Z$ 代数、
+古典点へ特殊化する coherent な点対象までは本節で証明した。
+
+これだけから、通常の coherent heart の間の縮約関手とその導来関手、
+点イデアルの Rees 環による爆発、例外 $\PP^2$ の二側 Cartier 量子化、
+あるいは明示 Sklyanin 部分環 $k\langle I(p)_2\rangle$ との同型は従わない。
+標準的な非可換 point blow-up と同定するには、第二の例外対象と点対象の
+jet・Ext・gluing の関係、および適切な ample sequence を別に確認する必要がある。
+点対象の $\operatorname{Ext}^{1,2,3}$ が古典の次元を保つとも主張しない。
+特に通常の一頂点次数付き代数による実現や、点の shift 軌道の周期性は追加条件である。

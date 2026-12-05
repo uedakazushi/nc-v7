@@ -12,6 +12,7 @@ papers/nc-v7.tex, "通常の tails と有限変形圏の同定", the proposition
 "八変数中央拡大の ambient 圏"; it is not replaced by a bounded search.
 """
 from fractions import Fraction
+from math import comb
 
 # (A,B,r) denotes O_S(A*a+B*b-r*e).
 G = ((0,0,0),(1,0,0),(0,1,0),(1,1,1),(1,1,0))
@@ -132,6 +133,38 @@ def verify_ambient_orbit_cohomology():
     return exceptions,tuple(c[0] for c in table[2]),tuple(c[0] for c in table[3])
 
 
+def verify_blowdown_window():
+    """Classical cohomology certificate for the mutated Orlov window.
+
+    C0=[O(h)]-[O(f)] and C1=[O(h+f)]-[O(2f)] in K0(X).
+    The actual mutation and its relative lifting are proved in the paper.
+    """
+    window = (
+        {(1,0):1,(0,1):-1},
+        {(1,1):1,(0,2):-1},
+        *({(i,2):1} for i in range(4)),
+    )
+    def euler(a,b):
+        return sum((-1)**q*h for q,h in
+                   enumerate(ambient_line_cohomology(a,b)))
+    gram = [[sum(c*d*euler(y[0]-x[0],y[1]-x[1])
+                 for x,c in u.items() for y,d in v.items())
+             for v in window] for u in window]
+    assert gram == [[1,2,-3,-3,-3,-3],[0,1,-1,-1,-1,-1],
+                    [0,0,1,4,10,20],[0,0,0,1,4,10],
+                    [0,0,0,0,1,4],[0,0,0,0,0,1]]
+    for i in range(4):
+        for j in range(4):
+            expected=(comb(j-i+3,3),0,0,0) if j>=i else (0,0,0,0)
+            assert ambient_line_cohomology(j-i,0) == expected
+    assert sum(sum(row[2:]) for row in gram[2:]) == 56
+    # Cartier self-intersection: RHom(C0,C1)=H*(O_E(1)) + H*(O_E)[-1].
+    assert p2_line_cohomology(1) == (3,0,0)
+    assert p2_line_cohomology(0) == (1,0,0)
+    assert p2_line_cohomology(-1) == p2_line_cohomology(-2) == (0,0,0)
+    return gram
+
+
 def main():
     gamma=gamma_matrix()
     assert gamma == [[1,2,2,3,4],[0,1,0,1,2],[0,0,1,1,2],
@@ -147,6 +180,7 @@ def main():
     coefficients=(Fraction(4)-Fraction(1,2),Fraction(4)-Fraction(1,2),Fraction(1))
     assert coefficients == (Fraction(7,2),Fraction(7,2),Fraction(1))
     exceptions,boundary2,boundary3=verify_ambient_orbit_cohomology()
+    blowdown_gram=verify_blowdown_window()
     print('Five-term collection: Gamma dimension 23')
     print('All anticanonical twist inequalities proved by affine minima')
     print('Mixed Hom matrix:',mixed)
@@ -156,6 +190,8 @@ def main():
     print('Ambient H0 boundary n=2:',boundary2,'; n=3:',boundary3)
     print('Higher Hom vanishes at n=2,3; affine minima for n>=3 checked')
     print('General ambient vanishing argument: papers/nc-v7.tex, tails comparison')
+    print('Mutated Orlov Euler matrix:',blowdown_gram)
+    print('P3 block: rank 56; strong window and residual Ext dimensions 3/1 checked')
 
 
 if __name__=='__main__':

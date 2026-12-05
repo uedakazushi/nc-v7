@@ -41,7 +41,7 @@
 \newcommand{\Lc}{L_{112}^{\mathrm{cone}}}
 \title{デル・ペッツォ三様体 \texorpdfstring{$V_7$}{V7} の非可換変形\\Poisson 構造、例外列と半反標準曲面}
 \author{}
-\date{2026年12月6日\quad v0.6}
+\date{2026年12月6日\quad v0.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -97,6 +97,12 @@ coherent 商圏のホモロジー次元が三であることを示す。
 中央鉛筆に関する全次数の飽和により、その各中央商を楕円曲面の一点爆発と同定する。
 さらに可換な $V_7$ と滑らかな次数七曲面の対へ特殊化する明示的な平坦代数族を構成し、
 その半古典極限が二次曲面鉛筆成分 $R_{22,p}$ に属することを計算する。
+この明示環は Sklyanin 射影三次元空間と同じ分数除法環を持ち、
+古典の例外平面の構造層へ平坦特殊化する右加群を持つ。
+その各中央断面は曲面爆発の例外直線であるが、生成元の消去右イデアルは二側ではない。
+また全十一の局所枝で、有限 mutation によって点対象を伴う四周期の
+AS 射影三次元空間への圏論的縮約を構成する。
+一般の楕円鉛筆では、例外平面の二側閉部分空間としての量子化に一次の Poisson 障害がある。
 明示的な skew Cox 族ではさらに、正規二項式による商が
 ホモロジー次元二の非可換 del Pezzo 曲面となることを示す。
 この閉埋め込みは双対化双加群に関する半反標準関係を保ち、
@@ -125,8 +131,10 @@ coherent 商圏のホモロジー次元が三であることを示す。
 \input{sections/spherical-algebraization}
 \input{sections/noetherian-central-extension}
 \input{sections/ordinary-tails}
+\input{sections/categorical-blowdown}
 \input{sections/normal-divisor}
 \input{sections/central-pencil-saturation}
+\input{sections/point-blowup}
 \section{分類の射程と次の問題}
 本稿は固定した可換三様体の Poisson スキームと、選んだ例外列を標識とする
 非可換変形の形式的・局所代数的構造を扱う。
@@ -147,6 +155,16 @@ coherent sheaf による五項 very strong 列、形式的な半反標準平方�
 二つの環は Hilbert 級数・生成元数・関係数が一致するが、これだけで同型とはいえない。
 明示 Sklyanin 環については、ambient のホモロジー次元三と
 捩りのない canonical 双加群の同定を、上の抽象的局所族から移す比較が残る。
+
+点爆発の解釈では、全十一の局所枝から四周期 AS 射影三次元空間と点対象を取り出せる。
+明示環については同じ分数除法環、全中央曲面の一点爆発による特徴付け、
+例外直線を断面とする平坦な例外平面加群を得た。
+今後の比較には、この四項部分圏の点と二つの例外対象の gluing を、
+点の ideal functor または二偏極の $\mathbb Z^2$ 代数により再構成する必要がある。
+通常の片側点イデアルの冪は既に次数四で異なる環を与える。
+一般の楕円鉛筆で古典の例外平面が Poisson 因子でないことは、
+平坦な二側 Cartier 例外因子を要求する方法の障害である。
+例外加群と圏論的縮約の構成は、この障害と両立する。
 
 全十一枝の局所 AS 族は左右局所 Noether かつ graded coherent であり、
 各体ファイバーの通常の tails はホモロジー次元三を持つ。

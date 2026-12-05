@@ -1,0 +1,258 @@
+% !TeX root = ../nc-v7.tex
+\section{反標準行列式と楕円曲線上の表示}
+\label{sec:elliptic-geometry}
+
+この節では前節の八変数族 $\Gamma_\lambda$ から、曲面の反標準曲線と
+その上の直線束を取り出す。ここで扱う点表現は有限窓の五頂点に関するものであり、
+無限 AS 代数の全ての添字へ自動的に延長すると主張しない。
+記号を
+\[
+ S=\operatorname{Bl}_p(\PP^1\times\PP^1),\quad
+ F=a+b-e,\quad H=a+b,\quad k=-K_S=2a+2b-e
+\]
+とする。$p=([1:0],[1:0])$ とし、
+$x_0,x_1$ と $y_0,y_1$ を二つの ruling の切断に取る。
+Cox 切断 $c=y_1/e$、$d=x_1/e$ はそれぞれ $b-e,a-e$ 次数であり、
+$x_1c=y_1d$ を満たす。
+パラメータは
+\[
+ \lambda=(\alpha,\beta,\gamma_0,\gamma_1,\gamma_2,
+                    \delta_0,\delta_1,\delta_2)
+\]
+と書く。
+
+\subsection{有限窓の点表現と行列式}
+
+頂点 $0$ から生成され、各頂点のベクトル空間が一次元である表現を考える。
+前向き箙の右 $\Gamma_\lambda$ 加群を用い、左加群の規約では各普遍直線束を双対にする。
+族については各頂点を可逆層、頂点 $0$ を構造層として解釈する。
+まず頂点 $0,1,2,3$ だけを残すと、条件は
+\[
+ (x_0,x_1)\ne0,\quad(y_0,y_1)\ne0,\quad(c,d)\ne0,
+ \qquad x_1c=y_1d
+\]
+である。頂点ごとの基底変更で割った空間は $S$ である。
+例えば $x_0=y_0=1$ の chart では $x_1c=y_1d$ が原点の爆発の incidence 方程式になる。
+この同定で頂点 $1,2,3$ の普遍可逆層は、それぞれ
+$\OO_S(a),\OO_S(b),\OO_S(F)$ である。
+
+残る頂点 $4$ は、
+\[
+ \mathcal V=\OO_S(a)\oplus\OO_S(b)\oplus\OO_S(F)
+\]
+からの一次元商を与える。三つの矢印 $(u,v,t)$ に関する三関係を並べると
+\begin{equation}\label{eq:elliptic-window-matrix}
+ K_\lambda=
+ \begin{pmatrix}
+ x_0&-(1+\alpha)y_0&-\beta x_1c\\
+ x_1&-\gamma_0y_0&-(y_0d+\gamma_1x_0c+\gamma_2x_1c)\\
+ 0&y_1-\delta_0y_0&-(x_0c+\delta_1x_1c+\delta_2y_0d)
+ \end{pmatrix}.
+\end{equation}
+その各行を $\mathcal V$ の切断とみなし、
+$\psi_\lambda:\OO_S^{\oplus3}\to\mathcal V$ と書く。
+行列式は
+\[
+ s_\lambda=\det K_\lambda\in H^0(S,\OO_S(k))
+\]
+である。行列式の値は商の一次元空間の基底選択に依存しない。
+
+\begin{proposition}\label{prop:elliptic-window-point-moduli}
+原点を含む Zariski 開集合 $U\subset\AA^8$ を取り、全ての
+$\lambda\in U$ と $z\in S$ について $K_\lambda(z)$ の階数が二以上となるようにできる。
+この $U$ 上で、五頂点の点表現の fine moduli は、スキームとして
+\[
+ \mathcal E=\{(z,\lambda)\in S\times U:s_\lambda(z)=0\}
+\]
+と同型である。原点のファイバーは $S$ 全体である。
+$s_\lambda$ が非零で滑らかな零因子を持つなら、そのファイバーは滑らかな反標準楕円曲線である。
+\end{proposition}
+\begin{proof}
+点表現の moduli は、一元商の射影束 $\PP_S(\mathcal V)$ の中で
+普遍商が $\psi_\lambda$ を零にする閉部分スキームとして直接構成できる。
+頂点 $0$ からの生成性により、残る自己同型は同時スカラーだけであり、
+頂点 $0$ の自明化でこれを除いている。
+
+原点の行列について
+\[
+ \operatorname{adj}(K_0)=
+ \begin{pmatrix}y_0\\x_0\\e\end{pmatrix}
+ \begin{pmatrix}x_1c&-x_0c&y_0d\end{pmatrix}
+\]
+である。左の三切断は同時に零にならない。
+右の三切断も $F$ の生成系であり、同時に零にならない。
+従って全点で $\operatorname{rank}K_0=2$ である。
+階数一以下の incidence は $S\times\AA^8$ 内の閉集合であり、
+$S$ の固有性によりそのパラメータ空間への像も閉である。
+この像の補集合を $U$ とすればよい。
+
+可逆な二次小行列を持つ chart では、行基本変形と列基本変形により
+行列は $\operatorname{diag}(1,1,s)$ に帰着する。
+これを殺す一次元商の moduli は $s=0$ とスキームとして一致する。
+これらの同定は普遍商によって貼り合うので、所望の同型を得る。
+零因子が滑らかなら、随伴公式より canonical bundle は自明である。
+反標準因子は連結なので genus は一となる。
+\end{proof}
+
+\subsection{全八方向と Poisson 一次類}
+
+標準的な八単項式を用いると、行列式の係数写像は完全に明示できる。
+$c=y_1/e,d=x_1/e$ を代入して分母を払うと
+\begin{align}
+ e s_\lambda={}&
+ (\gamma_0-\gamma_1\delta_0)x_0^2y_0y_1
+ +\gamma_1x_0^2y_1^2
+ +(\gamma_0\delta_2-\delta_0)x_0x_1y_0^2\notag\\
+ &+(-\alpha+\gamma_0\delta_1-\gamma_2\delta_0)x_0x_1y_0y_1
+ +\gamma_2x_0x_1y_1^2\notag\\
+ &-(1+\alpha)\delta_2x_1^2y_0^2
+ +\bigl(-(1+\alpha)\delta_1+\beta\delta_0\bigr)x_1^2y_0y_1
+ -\beta x_1^2y_1^2.
+ \label{eq:elliptic-window-determinant}
+\end{align}
+これは $p$ を通る $(2,2)$ 曲線を表す。その $p$ における重複度を $m$ とすると、
+$S$ 上の零因子は狭義変換に $(m-1)e$ を加えたものである。
+特に曲線が $p$ で滑らかな場合には狭義変換と一致する。
+
+\begin{proposition}\label{prop:elliptic-determinant-etale}
+写像
+\[
+ \Phi:\AA^8\longrightarrow H^0(S,\OO_S(k)),\qquad
+ \lambda\longmapsto s_\lambda
+\]
+は原点で \texorpdfstring{\'etale}{etale} である。
+従って $U$ をさらに縮めれば、$\Phi$ は $U$ 全体で \texorpdfstring{\'etale}{etale} となる。
+その微分は、以下の局所積の規約で符号を除いて Poisson Kodaira--Spencer 写像に一致する。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:elliptic-window-determinant}の一次係数は、順に
+\[
+ (\gamma_0,\gamma_1,-\delta_0,-\alpha,
+   \gamma_2,-\delta_2,-\delta_1,-\beta)
+\]
+であり、八変数の可逆な線形変換である。Jacobian 判定から第一の主張を得る。
+
+一次基底 $\kk[\epsilon]/(\epsilon^2)$ で全パラメータを $\epsilon$ 倍する。
+矢印 $x_0,y_0,u,t$ を逆にして木を縮約し、それらを $1$ と書く。
+残る座標を $x=x_1,y=y_1$ とすれば、前向き積の関係は
+\[
+ xc=yd,\quad1=(1+\epsilon\alpha)v+\epsilon\beta xc,
+ \quad x=d+\epsilon(\gamma_0v+\gamma_1c+\gamma_2xc),
+\]
+\[
+ yv=c+\epsilon(\delta_0v+\delta_1xc+\delta_2d).
+\]
+従って
+\begin{align*}
+ v&=1-\epsilon(\alpha+\beta xy),\\
+ d&=x-\epsilon(\gamma_0+\gamma_1y+\gamma_2xy),\\
+ c&=y-\epsilon(\alpha y+\beta xy^2+\delta_0+\delta_1xy+\delta_2x).
+\end{align*}
+これを $xc-yd=0$ に入れると
+\[
+ [x,y]=-\epsilon f_\lambda(x,y),
+\]
+\[
+ f_\lambda=-\alpha xy-\beta x^2y^2
+ +\gamma_0y+\gamma_1y^2+\gamma_2xy^2
+ -\delta_0x-\delta_1x^2y-\delta_2x^2.
+\]
+この $f_\lambda$ は $x_0=y_0=e=1$ とした $s_\lambda$ の一次項である。
+係数を既に $\epsilon$ 倍した項内では変数を可換としてよい。
+従って行列式の一次項と局所量子括弧は表示した符号で一致し、
+反対積を用いる比較では符号が反転する。
+\end{proof}
+
+$\mathcal E\to U$ は原点で平坦ではない。実際、原点での点表現は曲面全体をなし、
+一般パラメータでは曲線になる。一方、$\Phi$ が \texorpdfstring{\'etale}{etale} で、
+$k$ が基点自由なので、$\mathcal E$ 自体は $S\times\{0\}$ の近傍で滑らかである。
+$U$ を縮めて $\Phi^{-1}(0)=\{0\}$ とする。
+原点の爆発 $\widetilde U=\operatorname{Bl}_0U$ では、
+$\Phi$ の係数イデアルの例外因子を除いた行列式が反標準曲線の平坦族を与える。
+例外因子 $\PP^7$ 上の族は $|k|$ の普遍反標準曲線である。
+特に $\lambda=t\lambda_1+O(t^2)$、$\lambda_1\ne0$ に対する一般点表現曲線の閉包は
+$s_\lambda/t=0$ であり、その特殊化は Poisson 一次類の零因子である。
+一次項が零の場合は、最初の非零次数の $t$ の冪で割る。
+
+\subsection{楕円曲線と次数零直線束による代数の表示}
+
+以後 $\lambda\in U$ で $E_\lambda=(s_\lambda=0)$ が滑らかとし、$j:E_\lambda\hookrightarrow S$ と書く。
+行列式が非零なので $\psi_\lambda$ は単射であり、階数条件から
+\begin{equation}\label{eq:elliptic-cokernel-resolution}
+ 0\longrightarrow\OO_S^{\oplus3}
+ \xrightarrow{\psi_\lambda}
+ \OO_S(a)\oplus\OO_S(b)\oplus\OO_S(F)
+ \longrightarrow j_*\mathcal L_4\longrightarrow0
+\end{equation}
+を得る。ここで $\mathcal L_4$ は $E_\lambda$ 上の直線束である。
+$\mathcal L_i=G_i|_{E_\lambda}$ $(i=0,1,2,3)$ と置く。
+
+\begin{theorem}\label{thm:elliptic-window-reconstruction}
+上の仮定の下で $\deg\mathcal L_4=4$ であり、前向き積の規約で
+\[
+ (\Gamma_\lambda)_{ij}\simeq
+ H^0(E_\lambda,\mathcal L_j\otimes\mathcal L_i^{-1})
+ \qquad(i<j)
+\]
+となる。対角成分は $\kk$ とし、逆向き成分は零とする。
+これらの同型は積を保つ。
+さらに
+\[
+ \mathcal M=\mathcal L_4\otimes\OO_S(-H)|_{E_\lambda}
+\]
+は非自明な次数零直線束である。
+$p_0=E_\lambda\cap e$ とすると、矢印 $t$ の唯一の零点 $q$ により
+\begin{equation}\label{eq:elliptic-window-picard}
+ \mathcal M\simeq\OO_{E_\lambda}(q-p_0)
+\end{equation}
+と書ける。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:elliptic-cokernel-resolution}の Euler 標数を取ると
+\[
+ \chi(E_\lambda,\mathcal L_4)=2+2+3-3=4.
+\]
+曲線の genus は一なので、$\deg\mathcal L_4=4$ である。
+
+頂点 $0,1,2,3$ の順方向差に対して、切断の制限は同型である。
+これは $0\to\OO_S(D-k)\to\OO_S(D)\to j_*\OO_{E_\lambda}(D)\to0$ と
+ruling 上の K\"unneth 計算から従う。
+特に $a,b,F,b-e,a-e$ の切断数は順に $2,2,3,1,1$ であり、
+次数零差 $b-a$ の制限は非自明なので切断数は零である。
+
+頂点 $4$ への射は\eqref{eq:elliptic-cokernel-resolution}をそれぞれ
+$\OO_S,\OO_S(-a),\OO_S(-b),\OO_S(-F)$ で捩って計算する。
+$\OO_S(-a),\OO_S(-b),\OO_S(-F)$ は acyclic である。
+従って最初は七切断を三関係で割った四次元空間を得る。
+残る三つではそれぞれ $\mathcal V$ の切断空間が二、二、一次元であり、
+これは矢印 $(u,ct)$、$(v,dt)$、$t$ の空間に一致する。
+これらは普遍商から誘導されるので、積も切断の積と一致する。
+
+次に\eqref{eq:elliptic-cokernel-resolution}を $\OO_S(-H)$ で捩る。
+中項の三直和因子は $\OO_S(-b),\OO_S(-a),\OO_S(-e)$ であり、
+全て大域切断を持たない。また $H^1(S,\OO_S(-H))=0$ である。
+従って $H^0(E_\lambda,\mathcal M)=0$、すなわち $\mathcal M\not\simeq\OO$ である。
+
+$\deg\mathcal L_3=F\cdot k=3$ なので
+$\mathcal L_4\mathcal L_3^{-1}$ は次数一である。
+上の切断計算により $t$ はその非零切断であり、唯一の零点を $q$ とすれば
+$\mathcal L_4\simeq\mathcal L_3(q)$。
+一方 $F=H-e$ と $e\cdot k=1$ から
+$\mathcal L_3\simeq\OO_S(H)|_{E_\lambda}(-p_0)$ なので
+\eqref{eq:elliptic-window-picard}を得る。
+\end{proof}
+
+この定理は、有限代数の楕円表示を具体的に与える。
+逆に滑らかな反標準曲線 $E\subset S$ と $\mathcal M\in\operatorname{Pic}^0(E)$ を与え、
+$\mathcal L_4=\OO_S(H)|_E\otimes\mathcal M$ とすれば、同じ順方向切断代数を定義できる。
+全ての正次数差の切断数は一定なので、これは二十三次元の代数の族をなす。
+$\mathcal M=\OO$ のときは制限により古典代数 $\Gamma$ に同型となり、
+曲線 $E$ の選択は有限代数から見えなくなる。
+この記述から全ての組 $(E,\mathcal M)$ の同型分類や、
+任意の組の八変数 chart への帰属を無条件に結論しない。
+
+\begin{remark}
+\texttt{scripts/elliptic\_determinant.py} は行列式、八係数、原点の Jacobian、
+古典 adjugate の因数分解、および一次量子括弧の符号を正確に検算する。
+点表現の moduli の同定、固有性による階数条件、曲線上の直線束の再構成は本文の証明による。
+\end{remark}

@@ -1,0 +1,327 @@
+% !TeX root = ../nc-v7.tex
+\section{曲面代数の八変数表示と点付き二次曲面ブロック}
+\label{sec:gamma-eight}
+
+$S=\operatorname{Bl}_p(\PP^1\times\PP^1)$ とし、二つの ruling を $A,B$、
+例外曲線を $E$ と書く。点を
+$p=([1:0],[1:0])$ とし、座標を $x_0,x_1$ および $y_0,y_1$ とする。
+五項列
+\[
+ (G_0,G_1,G_2,G_3,G_4)
+ =\bigl(\OO,\OO(A),\OO(B),\OO(A+B-E),\OO(A+B)\bigr)
+\]
+の前向き端同型代数 $\Gamma=\operatorname{End}(\bigoplus G_i)^{\mathrm{op}}$ を用いる。
+本節ではその八変数の代数的な miniversal 族を、九本の矢印と四本の関係式で与える。
+ここで miniversal とは原点における形式完備化が標識付き結合代数変形の hull である
+という意味であり、異なるパラメータが互いに非同型であるとは主張しない。
+
+\subsection{最小箙と四つの関係式}
+
+頂点を $0,1,2,3,4$ とし、箙 $\mathcal Q$ の矢印を
+\begin{equation}\label{eq:gamma-arrows}
+ \begin{gathered}
+ x_0,x_1:0\longrightarrow1,\qquad y_0,y_1:0\longrightarrow2,\\
+ c:1\longrightarrow3,\quad d:2\longrightarrow3,\quad
+ t:3\longrightarrow4,\quad u:1\longrightarrow4,\quad v:2\longrightarrow4
+ \end{gathered}
+\end{equation}
+とする。積 $ab$ は矢印 $a$ の後に $b$ を通る向きに取る。
+例外因子の標準切断を $e$ と書けば、古典的な切断との対応は
+\[
+ c=y_1/e,\qquad d=x_1/e,\qquad t=e,\qquad u=y_0,\qquad v=x_0
+\]
+である。
+
+\begin{proposition}\label{prop:gamma-classical-presentation}
+古典代数 $\Gamma$ の最小箙は \eqref{eq:gamma-arrows} であり、
+最小関係は次の四つである。
+\begin{equation}\label{eq:gamma-classical-relations}
+ x_1c=y_1d,\qquad x_0u=y_0v,\qquad
+ x_1u=y_0dt,\qquad y_1v=x_0ct.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$0\to3$ の切断は $x_0c,x_1c,y_0d$ の三つで生成され、
+四つ目の道 $y_1d$ は $x_1c$ に等しい。
+$1\to4$ の二次元空間では $ct=y_1$ に加えて $u=y_0$ が必要であり、
+$2\to4$ では $dt=x_1$ に加えて $v=x_0$ が必要である。
+$0\to4$ の四次元空間は
+\[
+ C=y_0v,\qquad E_0=x_0ct,\qquad F=x_1ct,\qquad G=y_0dt
+\]
+で生成され、残る道には表示した三関係と $(x_1c-y_1d)t=0$ が成立する。
+これらの像は同じ corner 内で異なる単項式なので一次独立である。
+従って表示は全端同型代数を与える。
+全関係は長さ二以上であり、最初の関係の $t$ 倍だけが他の最小関係の道空間に入る。
+関係加群を矢印イデアルとの左右積で割ると四つの表示式は独立なので、最小である。
+\end{proof}
+
+\subsection{全アフィン八次元空間上の自由族}
+
+\[
+ R=\kk[\alpha,\beta,\gamma_0,\gamma_1,\gamma_2,
+                     \delta_0,\delta_1,\delta_2]
+\]
+と置く。$R\mathcal Q$ に次の四つの関係を課した代数を $\Gamma_R$ とする。
+\begin{equation}\label{eq:gamma-eight-relations}
+ \begin{aligned}
+ x_1c&=y_1d,\\
+ x_0u&=(1+\alpha)y_0v+\beta x_1ct,\\
+ x_1u&=y_0dt+\gamma_0y_0v+\gamma_1x_0ct+\gamma_2x_1ct,\\
+ y_1v&=x_0ct+\delta_0y_0v+\delta_1x_1ct+\delta_2y_0dt.
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:gamma-eight-flat}
+$\Gamma_R$ は $R$ 上自由階数二十三であり、その corner の階数行列は
+\[
+ H=\begin{pmatrix}
+ 1&2&2&3&4\\0&1&0&1&2\\0&0&1&1&2\\0&0&0&1&1\\0&0&0&0&1
+ \end{pmatrix}
+\]
+である。原点のファイバーは $\Gamma$ である。
+全ての体値パラメータで箙と四つの最小関係が保たれ、大域次元は二である。
+原点におけるこの族の形式完備化は $\Gamma$ の標識付き結合代数変形の miniversal 族である。
+\end{theorem}
+
+\begin{proof}[自由性と大域次元]
+箙の道は長さ三以下であり、全部で二十八個である。
+全関係は頂点零から出発するため、関係の左倍は増えない。
+右倍で増えるものも $(y_1d-x_1c)t$ の一つに限られる。
+従って関係イデアルは、四つの表示式とこの $t$ 倍の五つを $R$ 加群として生成する。
+これらの先頭道を
+\[
+ y_1d,\quad y_1dt,\quad x_0u,\quad x_1u,\quad y_1v
+\]
+と取れば、その係数は全て一で、右辺に別の先頭道は現れない。
+よって残る二十三個の道は $R$ 基底である。具体的には、五つの冪等元、九つの矢印と
+\[
+ x_0c,x_1c,y_0d,\quad ct,dt,\quad
+ C=y_0v,\ E_0=x_0ct,\ F=x_1ct,\ G=y_0dt
+\]
+である。これは全パラメータ上での基底なので、一般点だけの平坦性ではない。
+
+右射影加群を $P_i=e_i\Gamma_R$、対応する単純を $S_i$ とする。
+任意の体ファイバーで $S_0$ の極小分解は
+\begin{equation}\label{eq:gamma-simple-zero}
+ 0\longrightarrow P_3\oplus P_4^{\oplus3}
+ \longrightarrow P_1^{\oplus2}\oplus P_2^{\oplus2}
+ \longrightarrow P_0\longrightarrow S_0\longrightarrow0
+\end{equation}
+である。最初の写像は四つの関係の係数を並べた
+\[
+ \begin{pmatrix}
+ 0&u&-\gamma_1ct&-ct\\
+ c&-\beta ct&u-\gamma_2ct&-\delta_1ct\\
+ 0&-(1+\alpha)v&-dt-\gamma_0v&-\delta_0v-\delta_2dt\\
+ -d&0&0&v
+ \end{pmatrix}
+\]
+である。この写像は、頂点三では第一列、頂点四では
+第一行の $u$、第二行の $u$、第四行の $v$ の係数を順に見れば単射である。
+像が核を尽くすことは上の道基底から従う。
+他の単純の分解は
+\[
+ \begin{gathered}
+ 0\to P_3\oplus P_4\to P_1\to S_1\to0,\qquad
+ 0\to P_3\oplus P_4\to P_2\to S_2\to0,\\
+ 0\to P_4\to P_3\to S_3\to0,\qquad S_4=P_4
+ \end{gathered}
+\]
+である。式\eqref{eq:gamma-simple-zero}の非零な二次項から大域次元は正確に二となる。
+miniversal 性は次の議論で証明する。
+\end{proof}
+
+\subsection{四つの gauge 係数の有理的な消去}
+
+残留体 $\kk$ の局所 Artin $\kk$ 代数 $B$ 上で、$\Gamma$ の標識付き平坦変形を考える。
+直交冪等元は持ち上がり、二つの持ち上げは特殊ファイバーで恒等となる内部変換で結ばれる。
+そこで五つの冪等元を固定してよい。
+九つの矢印を持ち上げると、Nakayama により $B\mathcal Q$ から変形代数への全射を得る。
+その核は $0\to3$ で階数一、$0\to4$ で階数四、それ以外で零である。
+
+$0\to3$ の関係は、原点での係数が単元であることを用いて
+\[
+ (x_1+\xi x_0)c-
+ \bigl(\zeta y_0+(1+\eta)y_1\bigr)d=0
+ \qquad(\xi,\zeta,\eta\in\mathfrak m_B)
+\]
+と書ける。$x_1,y_1$ の基底変換により、これを $x_1c=y_1d$ に戻せる。
+この変換は特殊ファイバーで恒等である。
+
+以後この第一関係を固定する。
+$0\to4$ の道空間をその $t$ 倍で割り、
+\[
+ A_0=x_0u,\quad B_0=x_1u,\quad C=y_0v,\quad D_0=y_1v,
+ \quad E_0=x_0ct,\quad F=x_1ct,\quad G=y_0dt
+\]
+を基底とする。残る三関係は原点の近傍で一意に
+\begin{equation}\label{eq:gamma-twelve-graph}
+ \begin{aligned}
+ A_0&=aC+bE_0+cF+dG,\\
+ B_0&=eC+fE_0+gF+hG,\\
+ D_0&=iC+jE_0+kF+lG
+ \end{aligned}
+\end{equation}
+と書ける。原点では $a=h=j=1$、残りは零である。
+これは $\operatorname{Gr}(3,7)$ の十二次元の通常のアフィン chart である。
+ここには結合律から来る追加方程式はない。実際、表示式から作る商は前と同じ道基底を持つ。
+
+\begin{lemma}[明示的な gauge 正規化]\label{lem:gamma-rational-gauge}
+$a,j,ah-ed$ が単元であると仮定し、
+\[
+ \lambda=\frac1{h-ed/a},\qquad \mu=-\lambda b,
+ \qquad \nu=\frac1j,\qquad \rho=\frac d{aj}
+\]
+と置く。矢印を
+\[
+ u'=\lambda u+\mu ct,\qquad v'=\nu v+\rho dt
+\]
+と変換すると、関係\eqref{eq:gamma-twelve-graph}は
+\eqref{eq:gamma-eight-relations}の形になる。
+その八係数は、順に
+\begin{equation}\label{eq:gamma-normalized-coefficients}
+ \begin{gathered}
+ 1+\alpha=\frac{a^2j}{ah-ed},\quad
+ \beta=\frac{ac}{ah-ed},\quad
+ \gamma_0=\frac{aej}{ah-ed},\quad
+ \gamma_1=\frac{af}{ah-ed},\quad
+ \gamma_2=\frac{a(g-b)}{ah-ed},\\
+ \delta_0=i,\qquad
+ \delta_1=\frac{ak+d}{aj},\qquad
+ \delta_2=\frac{al-id}{aj}
+ \end{gathered}
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+$C'=y_0v'=\nu C+\rho G$ を用いて全式を書き直す。
+$A_0'$ の $E_0,G$ 係数は
+$\lambda b+\mu$ と $\lambda d-\lambda a\rho/\nu$ であり、ともに零となる。
+$B_0'$ の $G$ 係数は $\lambda h-\lambda e\rho/\nu=1$、
+$D_0'$ の $E_0$ 係数は $\nu j=1$ となる。
+残る係数を計算すれば表示式を得る。
+\end{proof}
+
+この消去は原点を含む Zariski 開集合で定義された有理的な基底変換である。
+特に任意の局所 Artin 基底上で適用でき、形式的な陰関数の存在に留まらない。
+既に八変数の形にある関係に適用すれば、この基底変換は恒等となる。
+従って小拡大上の変形を正規化するとき、剰余環上で指定した八変数の族を保てる。
+これで八変数族から標識付き変形関手への射が形式的に滑らかであることが分かる。
+
+\subsection{接空間上の最小性}
+
+残る点は八方向の独立性である。第一関係の変化には独立な三方向があり、
+上の $x_1,y_1$ の基底変換がそれらを消す。
+第一関係を保つ矢印変換の一般の一次項を
+\[
+ \begin{array}{ll}
+ \dot x_0=A_0x_0+A_1x_1,&\dot x_1=A_2x_1,\\
+ \dot y_0=B_0y_0+B_1y_1,&\dot y_1=B_2y_1,\\
+ \dot c=C_0c,&\dot d=D_0d,\quad\dot t=T_0t,\\
+ \dot u=U_0u+U_1ct,&\dot v=V_0v+V_1dt
+ \end{array}
+\]
+と書く。制約は $A_2+C_0=B_2+D_0$ の一つである。
+古典関係を変換したとき、その $0\to4$ の像は四つの数
+\[
+ s=A_2+U_0-B_0-D_0-T_0,\quad
+ t_0=B_2+V_0-A_0-C_0-T_0,\quad
+ u_0=U_1-B_1,\quad v_0=A_1-V_1
+\]
+により
+\begin{equation}\label{eq:gamma-gauge-tangent}
+ \dot r_1=(s-t_0)C+u_0E_0+v_0G,\qquad
+ \dot r_2=sG+u_0F,\qquad
+ \dot r_3=t_0E_0-v_0F
+\end{equation}
+となる。これら四数は独立に指定できる。
+一方、八変数の切片は $r_1$ の $E_0,G$ 係数と
+$r_2$ の $G$ 係数、$r_3$ の $E_0$ 係数を固定した部分空間である。
+式\eqref{eq:gamma-gauge-tangent}との交わりは零である。
+従って十五個の関係の変形方向に対する gauge の階数は $3+4=7$、
+八変数族の接写像は同型である。
+形式的滑らかさと合わせて、定理\ref{thm:gamma-eight-flat}の miniversal 性を得る。
+
+この計算は既知の $\dim HH^2(\Gamma)=8$ を仮定していない。
+別の検証として、$\kk^5$ に相対的な正規化 Hochschild 複体は
+\[
+ \dim C^1=44,\quad\dim C^2=60,\quad\dim C^3=16,
+ \qquad\operatorname{rank}\delta^1=36,\quad
+ \operatorname{rank}\delta^2=16
+\]
+を満たす。付属コードはこの二つの階数と、八接方向を $\operatorname{im}\delta^1$ に
+加えた行列の階数が四十四であることを正確な線形代数で確認する。
+
+八変数のアフィン族が全ての場所で互いに非同型な代数を与える、という結論ではない。
+原点を保つ自己同型の作用が残り、一般のパラメータでの同型類の分類は別問題である。
+また全アフィン族で証明したのは二十三次元の有限代数についての自由性と大域次元である。
+五周期の AS 三次元 helix については、既に証明した相対 Serre の補題を
+原点の局所環に適用する。
+
+\subsection{十六次元の二次曲面代数と明示的な点加群}
+
+パラメータを固定し、$\operatorname{Perf}(\Gamma)$ 内の、頂点に対応する対象を
+同じ記号 $G_i$ で表す。以下の議論は普遍環 $R$ 上でも成立する。
+$G_i$ には幾何との比較に合わせて左射影加群 $\Gamma e_i$ を用いる。
+\[
+ T_Q=G_0\oplus G_1\oplus G_2\oplus G_4,\qquad
+ Q=\operatorname{End}(T_Q)^{\mathrm{op}},\qquad
+ C_E=\operatorname{Cone}(G_3\xrightarrow{t}G_4)
+\]
+と置く。
+
+\begin{proposition}\label{prop:gamma-point-extension}
+$Q$ は階数十六の自由代数で、古典点では
+$\PP^1\times\PP^1$ の四項列
+$(\OO,\OO(A),\OO(B),\OO(A+B))$ の端同型代数である。
+$C_E$ は exceptional であり、
+\[
+ \operatorname{Perf}(\Gamma)
+ =\langle\operatorname{Perf}(Q),C_E\rangle.
+\]
+さらに $(G_0,G_1,G_2,G_4,C_E)$ は full strong exceptional collection で、
+その前向き端同型代数は
+\begin{equation}\label{eq:gamma-twenty-one}
+ \begin{pmatrix}Q&M_p\\0&\kk\end{pmatrix},\qquad
+ \dim Q=16,\quad\dim M_p=4
+\end{equation}
+という二十一次元の一頂点拡大である。
+\end{proposition}
+\begin{proof}
+$Q$ は頂点 $\{0,1,2,4\}$ の corner であり、各 corner の次元を足せば十六となる。
+$\operatorname{RHom}(C_E,G_i)=0$ は $i=0,1,2$ について例外性から従い、
+$i=4$ については $\operatorname{Hom}(G_4,G_4)\to\operatorname{Hom}(G_3,G_4)$ が
+$t$ による同型であることから従う。
+$(G_3,G_4)$ の二対象の部分圏は一矢印の箙の圏なので、$C_E$ 自身も exceptional である。
+また $G_3$ は $G_4,C_E$ から生成されるため、表示した対象は全体を生成する。
+
+$\operatorname{Hom}(G_i,C_E)$ は $i=0,1,2,4$ のそれぞれについて一次元で、
+全ての高次 Hom は零である。
+実際、$t$ による写像の像は順に
+$\langle E_0,F,G\rangle$、$\langle ct\rangle$、$\langle dt\rangle$ であり、
+いずれも上で得た道基底の直和因子である。
+$i=4$ では $\operatorname{Hom}(G_4,C_E)=\kk$ である。
+これで full strong 性と二十一次元の表示が従う。
+\end{proof}
+
+$Q$ の箙では $ct$ と $dt$ をそれぞれ独立矢印
+$u_1:1\to4$、$v_1:2\to4$ と読み替える。
+すると四つの関係は全て二次式となり、
+各辺が二矢印の二次曲面の square quiver が得られる。
+点加群 $M_p=\operatorname{Hom}(T_Q,C_E)$ の各頂点成分は一次元であり、
+矢印の作用は次の表で完全に記述される。
+\[
+ \begin{array}{c|cccccccc}
+ \text{矢印}&x_0&x_1&y_0&y_1&u&u_1&v&v_1\\\hline
+ \text{作用係数}&1+\alpha&\gamma_0&1&\delta_0&1&0&1&0
+ \end{array}
+\]
+左 $Q$ 加群としては、この作用は前合成による反向きの写像である。
+古典点では $p=([1:0],[1:0])$ の評価加群となる。
+従って八変数族は、二つの ruling、二次曲面代数、評価点加群、例外対象を明示的に保持する。
+Sklyanin の二次曲面と Van den Bergh の点爆発との比較には、
+この十六次元ブロックと四次元点加群を用いることができる。
+具体的な $\operatorname{qgr}$ の heart との同定には、その二次曲面と点加群の
+幾何的な実現を別に確認する必要がある。
+

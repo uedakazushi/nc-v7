@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.pdf
+*.zip

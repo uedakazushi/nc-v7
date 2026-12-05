@@ -1,0 +1,87 @@
+% !TeX root = ../nc-v7.tex
+\section{爆発への持ち上げと三十六次元の表示}
+\label{sec:lift}
+$p=[1:0:0:0]$ とし、斉次座標を $[w:x:y:z]$ とする。
+$w=1$ 上で $R=x\partial_x+y\partial_y+z\partial_z$、
+$\Omega=dx\wedge dy\wedge dz$ と置く。
+$\alpha=\iota_\pi\Omega$ によって双ベクトル場を一形式と同一視する。
+符号を固定するため、$\iota_{u\wedge v}=\iota_v\iota_u$ とする。
+
+\begin{lemma}[一点爆発の判定]\label{lem:lift}
+原点近傍の正則双ベクトル場 $\pi$ が原点の爆発へ正則に持ち上がる必要十分条件は
+\[
+ \pi(0)=0,\qquad \pi_1=v\wedge R
+\]
+となる定ベクトル $v$ が存在することである。
+一形式では $\alpha(0)=0$ と $\iota_R\alpha_1=0$、
+すなわち一次係数行列が交代的であることと同値である。
+\end{lemma}
+\begin{proof}
+$x=t,y=tu,z=tv$ のチャートで
+\[
+ \partial_x=\partial_t-\frac{u}{t}\partial_u-\frac{v}{t}\partial_v,
+ \quad\partial_y=t^{-1}\partial_u,\quad\partial_z=t^{-1}\partial_v
+\]
+と書く。$\pi=a\partial_y\wedge\partial_z+
+b\partial_z\wedge\partial_x+c\partial_x\wedge\partial_y$ とすれば、
+$\partial_u\wedge\partial_v$ の係数は
+$t^{-2}(a+ub+vc)(t,tu,tv)$ である。
+他の係数の分母は高々 $t$ である。
+三つのチャートで極がないことから、定数部は零で、一次部について
+$xa_1+yb_1+zc_1=0$ が必要となる。
+逆にこの条件なら分母はすべて打ち消される。
+一次式の三つ組が満たすこの関係は交代行列で記述され、
+三次元では $v\wedge R$ に対応する。
+\end{proof}
+
+爆発上の任意の双ベクトル場は $\PP^3\setminus\{p\}$ 上に降り、
+局所自由層への Hartogs 延長によって $\PP^3$ 上に一意に延びる。
+Poisson 条件は稠密開集合で確認できるので保存される。
+また、局所計算は任意の係数環に対して線形であり、後で用いるスキームとしての
+持ち上げ空間も同じ線形条件で定義される。
+さらに、三重ベクトル場にも同じ押し下げと延長を適用すると
+$H^0(X,\wedge^3T_X)\hookrightarrow H^0(\PP^3,\wedge^3T_{\PP^3})$
+という単射を得る。これは Schouten 括弧と可換である。
+この単射の双対は全射なので、持ち上げ可能な双ベクトル場の線形部分空間へ
+制限した Jacobi 係数イデアルは、爆発上の Jacobi 係数イデアルに一致する。
+従って以下の線形切断はスキームとしての一致である。
+
+\begin{proposition}\label{prop:36}
+$H^0(X,\wedge^2T_X)$ は
+\begin{equation}
+ \alpha=\alpha_1+\alpha_2+\alpha_3,
+ \quad \deg\alpha_i=i,
+ \quad \iota_R\alpha_1=\iota_R\alpha_3=0
+ \label{eq:36}
+\end{equation}
+という一形式の空間と線形同型である。
+各部分の次元は $3,18,15$ である。
+対応する斉次形式は
+\[
+ \widehat\alpha=-f\,dw+w^2\alpha_1+w\alpha_2+\alpha_3,
+ \qquad f=\iota_R\alpha_2.
+\]
+Jacobi 条件は次の三つの斉次三形式が零であることと同値である：
+\begin{align*}
+ &\alpha_1\wedge d\alpha_2+\alpha_2\wedge d\alpha_1=0,\\
+ &\alpha_1\wedge d\alpha_3+\alpha_2\wedge d\alpha_2+\alpha_3\wedge d\alpha_1=0,\\
+ &\alpha_2\wedge d\alpha_3+\alpha_3\wedge d\alpha_2=0.
+\end{align*}
+係数次数はそれぞれ $2,3,4$ であり、合計 $6+10+15=31$ 個の二次方程式を得る。
+\end{proposition}
+\begin{proof}
+$\Omega^1_{\PP^3}(4)$ の斉次表示と Euler 関係を $w=1$ へ制限すると、
+係数次数は高々三で、最高次部分は $\iota_R\alpha_3=0$ を満たす。
+補題\ref{lem:lift} が残る低次条件を与える。
+三次一形式の係数空間は三十次元で、収縮の像は十五次元の四次式空間なので核は十五次元である。
+一次の場合の核は三次元である。
+$\alpha_1\wedge d\alpha_1=0$ は交代行列の表示から従う。
+$\alpha_3\wedge d\alpha_3$ は、その $R$ による収縮が Euler の公式により零であるため零である。
+残る次数を分けると表示した三式を得る。
+\end{proof}
+
+射影直線束 $q:X\to\PP^2$ について $q_*\OO_X=\OO_{\PP^2}$ である。
+従って任意の Poisson 構造は $q$ によって降り、$\PP^2$ 上の三次式 $f$ に対応する。
+このことは、爆発チャート $x=t,y=tu,z=tv$ で直接確認してもよい。
+とくに $f=0$ は葉が $q$ のファイバー方向を含む場合である。
+\par

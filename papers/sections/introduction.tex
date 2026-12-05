@@ -1,0 +1,87 @@
+% !TeX root = ../nc-v7.tex
+\section{分類の対象と主結果}
+\label{sec:intro}
+基礎体を $\mathbb C$ とし、$p\in\PP^3$ と
+$X=\Bl_p\PP^3$ を固定する。$X$ は次数七のデル・ペッツォ三様体 $V_7$ であり、
+$X\simeq\PP_{\PP^2}(\OO\oplus\OO(1))$ とも書ける。
+本稿では
+\[
+ \mathfrak P(X)=\{\pi\in H^0(X,\wedge^2T_X):[\pi,\pi]=0\}
+\]
+を二次方程式の零点スキームとし、$\Pois(X)=\mathfrak P(X)_{\mathrm{red}}$ と書く。
+表の次元はすべてテンソルのスカラー倍を含むアフィン次元である。
+非零テンソルをスカラーで割った射影化の次元は一つ小さくなる。
+
+三次元では $\wedge^2T_{\PP^3}\simeq\Omega^1_{\PP^3}(4)$ である。
+以下の構成は対応する斉次一形式で記述する。
+一次式を $L,H,K,L_i$、二次式を $Q,Q_i$、三次式を $C$ と書き、
+各構成族の像の Zariski 閉包を取る。
+対数型の記法は
+\[
+ \operatorname{Log}(F_i;\lambda_i)
+ =\sum_i\lambda_i\prod_{j\ne i}F_j\,dF_i,
+ \qquad \sum_i\lambda_i\deg F_i=0
+\]
+である。一般元では極因子は相異なり、剰余は非零とする。
+
+\begin{theorem}[被約空間の分類]\label{thm:classification}
+$\Pois(X)$ は次の十一個の既約成分を持つ。
+\begin{center}\small
+\begin{tabular}{p{24mm}p{101mm}r}
+\toprule
+成分&一般元の構成と爆発点の条件&次元\\\midrule
+$\Rin$&$L\,dC-3C\,dL$、$L(p)=0$、$C\in H^0(\mathcal I_p^2(3))$&17\\
+$R_{22,p}$&$Q_1dQ_2-Q_2dQ_1$、$Q_1(p)=Q_2(p)=0$&15\\
+$S_p$&中心 $p$ の線形射影による任意の平面次数二葉層の引き戻し&15\\
+$\Lt$&$\operatorname{Log}(H,K,Q;a,b,c)$、$H(p)=K(p)=Q(p)=0$&14\\
+$\Rout$&$L\,dC-3C\,dL$、$L(p)\ne0$、$C$ は頂点 $p$ の三次錐面&13\\
+$\Srad$&中心 $q\ne p$ の線形引き戻し。$p$ の射影像で値が零、一次部が放射状&13\\
+$\Lpair$&四平面の対数型。$p$ を通る二平面の剰余が互いに逆符号&12\\
+$\Ltr$&四平面の対数型。三平面が $p$ を通る&12\\
+$\Lc$&$\operatorname{Log}(H,K,Q;a,b,c)$、$Q$ が $p$ で特異、$H(p)=0$&12\\
+$D_p$&$Q(LdM-MdL)$、鉛筆の軸 $\{L=M=0\}$ が $p$ を通る&12\\
+$E_p$&例外型の唯一の持ち上げ可能点を $p$ に置いたもの&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+一次ジェットが非零の開集合と交わる成分は
+$R_{22,p},\Srad,\Lpair,D_p$ の四つである。
+他の七成分では、降ろした双ベクトル場の一次ジェットは恒等的に零である。
+\end{theorem}
+
+$\Rout$ では三次式を $C+cL^3$ に替えても一形式が変わらない。
+この自由度を除いた代表を頂点 $p$ の錐面として選ぶ。
+$\Srad$ の条件は、平面の局所座標 $(u,v)$ で一次部が
+$a(u\,dv-v\,du)$ となることを意味し、閉包には $a=0$ も含む。
+定理は一般元の構成と閉包の列挙であり、成分同士が交わらないという主張ではない。
+
+\begin{theorem}[中心固定成分の非被約構造]\label{thm:nonreduced}
+$S_p$ の一般の閉点における $\mathfrak P(X)$ の完備局所環は
+\[
+ \kk[[t_1,\ldots,t_{15},c_1,c_2,c_3]]/(c_1,c_2,c_3)^2
+\]
+と同型である。従って $S_p$ の一般の重複度は四であり、接空間は十八次元である。
+他の十成分はそれぞれ一般に被約である。
+\end{theorem}
+
+\subsection{先行研究と本稿の範囲}
+Cerveau--Lins Neto \cite{CLN1996} は $\PP^3$ 上の次数二の余次元一葉層の
+六成分を分類した。Loray--Pereira--Touzet \cite[Theorems 6.1, 9.1]{LPT}
+はこの結果を再掲し、因子的な零点を持つテンソルも含めた $\PP^3$ の Poisson 分類と、
+Picard 数一の Fano 三様体の分類を与えている。
+Belmans--Fatighenti--Tanturri \cite{BFT} は Fano 三様体全体の polyvector field の
+コホモロジーを計算した。$V_7$ では $h^0(\wedge^2T_X)=36$ である。
+Poisson 爆発の基礎は Polishchuk \cite[Section 8]{Polishchuk} を参照できるが、
+本稿で必要な一点の判定は座標で証明する。
+
+本稿の課題は、既知の六成分を持ち上げ条件で切ったときの分裂と新たな境界成分を決定することである。
+一般に、成分の閉包と特別な線形切断は交換しないため、六族の一般元を調べるだけでは十分でない。
+本稿では一次ジェットで場合分けし、零一次ジェットでは線形ベクトル場の Jordan 分類を用いる。
+この方法は例外型成分の境界に関する新しい文献の主張を入力としない。
+次数零・一次の葉層については \cite[Theorem 6.2]{LPT} を用いる。
+文献 \cite{AC2026} は例外型境界に関係するが、本稿の完全性の証明には依存しない。
+
+証明中の係数比較は付属の Python/SymPy コードで有理数体上再現できる。
+計算で得た接空間次元を既約分解の代用にせず、被覆の証明、族の既約性、
+像の次元、接空間による極大性の確認を別々に行う。
+\par

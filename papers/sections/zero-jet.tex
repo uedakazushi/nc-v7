@@ -1,0 +1,178 @@
+% !TeX root = ../nc-v7.tex
+\section{零一次ジェット：三次式と線形ベクトル場}
+\label{sec:zero}
+$\alpha_1=0$ とする。$F=\iota_R\alpha_2$ とし、
+\[
+ A=\tfrac13\curl\alpha_2,\qquad Q=\tfrac14\curl\alpha_3
+\]
+と置く。$A$ は跡零の線形ベクトル場、$Q$ は発散零の二次ベクトル場である。
+Euler の公式から
+\[
+ \alpha_2=\tfrac13dF+\iota_R\iota_A\Omega,
+ \qquad \alpha_3=\iota_R\iota_Q\Omega
+\]
+を得る。この表示は一意であり、Jacobi 条件は
+\begin{equation}\label{eq:zero-kernel}
+ A(F)=0,\qquad \diver Q=0,\qquad
+ (4\nabla F+3A\times R)\cdot Q=0
+\end{equation}
+となる。特に $A,F$ を固定すれば、残る条件は $Q$ に関して線形である。
+以下では $B=4\nabla F+3A\times R$ と書く。
+
+\subsection{底の三次式が零の場合}
+\begin{lemma}\label{lem:vertical}
+$q:X\to\PP^2$ による像が零の Poisson テンソルは、次の三族の和である：
+\[
+ Q_2(w,x,y,z)\,\beta_1(x,y,z),\quad
+ L(w,x,y,z)\,\beta_2(x,y,z),\quad
+ \beta_3(x,y,z).
+\]
+ここで $\beta_i$ は係数次数 $i$ で $\iota_R\beta_i=0$ の任意の形式である。
+これらはそれぞれ $D_p,\Ltr,S_p$ に含まれる。
+\end{lemma}
+\begin{proof}
+底の三次式が零なら、斉次形式は
+$w^2\beta_1+w\beta_2+\beta_3$ と書ける。
+$\PP^2$ の局所座標で可積分性を調べると、$dw$ を含む部分から
+$\beta_1\wedge\beta_2=\beta_1\wedge\beta_3=\beta_2\wedge\beta_3=0$ を得る。
+従って三つは同一の飽和された階数一部分層を生成する。
+係数の最大公約因子を除いた一形式の次数は $1,2,3$ のいずれかであり、
+対応する乗数の斉次次数は $2,1,0$ となる。
+これが表示した三族である。
+第一と第三の帰属は定義から明らかである。
+第二では $\beta_2=\iota_R\iota_A\Omega$ と書け、一般の $A$ は相異なる固有値を持つ。
+固有座標で $\beta_2$ は三つの座標直線の対数型となるので、
+$L\beta_2$ は第四の剰余を零とした $\Ltr$ に属する。一般点からの閉包で全点を得る。
+\end{proof}
+
+\subsection{$A=0$ の場合}
+この場合の核は
+\[
+ W_F=\{Q:\deg Q=2,\ \diver Q=0,\ Q(F)=0\}
+\]
+である。$F$ が滑らかな三次曲線を定めれば、三つの偏微分は正則列をなす。
+Koszul 複体により、その二次 syzygy は定係数の Koszul syzygy に限られ、
+$W_F=\{\nabla F\times c:c\in\kk^3\}$ は三次元である。
+特異三次曲線は次の八型で尽くされる。表は発散条件を含めた核の次元である。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+型&標準式 $F$&$\dim W_F$\\\midrule
+節点&$y^2z-x^2(x+z)$&3\\
+尖点&$y^2z-x^3$&3\\
+二次曲線と横断する直線&$z(xy-z^2)$&3\\
+二次曲線と接線&$z(yz-x^2)$&3\\
+三角形&$xyz$&3\\
+共点の相異なる三直線&$xy(x-y)$&4\\
+二重直線と別の直線&$x^2y$&6\\
+三重直線&$x^3$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+この表は各標準式を $Q(F)=0,\diver Q=0$ に代入し、十八個の係数を比較して得られる。
+付属 \texttt{cubic\_kernels.py} は係数行列と基底を正確な演算で構成する。
+最初の五行でも核は三つの Koszul syzygy に一致する。
+これらは $w$ に一次式を加える座標変換によって消去でき、$\Rout$ に属する。
+
+共点三直線では $F=F(x,y)$ とし、
+$Q=(aF_y,-aF_x,g_2(x,y))$ と書ける。
+$w$ に $z$ の定数倍を加えると形式は $w,x,y$ だけに依存するため、$\Srad$ の閉包に属する。
+$F=x^2y$ の核全体は、任意の二次式 $q_2$ と $G=wx+q_2$ による
+\[
+ \widehat\alpha=\tfrac13\{5yG\,dx+xG\,dy-3xy\,dG\}
+\]
+で実現される。$q_2$ から三次部分への写像は単射で、次元が六であるから全射である。
+これは $\Lt$ に入る。
+$F=x^3$ の核は $C=wx^2+q_3$ による
+$3C\,dx-x\,dC$ で実現され、$q_3$ の核は $\kk x^3$ である。
+従って九次元核全体が $\Rin$ に入る。
+
+\subsection{半単純な $A\ne0$}
+$A$ を対角化し、$A(F)=0$ の三次単項式を列挙する。
+固有値の和は零なので、異なる非零固有値の場合は $xyz$ のみが残る。
+一つの固有値が零の場合は $xyz,z^3$、二つが等しい場合は
+$z\,\kk[x,y]_2$ が残る。
+固有空間内で座標変換し、非零全体スカラー倍も許すと、$F\ne0$ は次の表で尽くされる。
+\begin{center}\small
+\begin{tabular}{p{38mm}p{41mm}p{45mm}r}
+\toprule
+$A$&$F$&条件&$\dim\{Q\}$\\\midrule
+$(ax,by,-(a+b)z)$&$cxyz$, $c\ne0$&下記の $t$ が一般&3\\
+同上&同上&$t$ の一成分だけが零&6\\
+同上&同上&$t$ の二成分が零&9\\
+同上&同上&$t$ が $(2,1,1)$ の置換に比例&4\\
+$(x,-y,0)$&$a xyz+z^3$&$a\ne3/4,-3/2$&3\\
+同上&同上&$a=3/4$&9\\
+同上&同上&$a=-3/2$&5\\
+$(x,y,-2z)$&$x^2z$&&3\\
+$(x,-y,0)$&$z^3$&&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+最初の四行では
+\[
+ B=(t_1yz,t_2xz,t_3xy),\quad
+ (t_1,t_2,t_3)=(4c+3a+6b,4c-6a-3b,4c+3a-3b).
+\]
+核の次元は次のように直接得られる。
+$Q_i$ が $x_i$ で割れる項は、各一次単項式ごとに三変数二本の線形条件を受ける。
+条件の係数行は $t$ と $(2,1,1)$ の対応する置換である。
+$x_i$ で割れない三個の単項式は $t_i=0$ のときに限って自由となる。
+これにより最初の四行と例外条件の完全性を得る。
+残る行も $B\cdot Q=0$ と発散零の係数比較で得られ、
+\texttt{verify\_semisimple.py} に正確な階数の証明書を収める。
+
+\paragraph{一般核と閉じた有理一形式．}
+座標変換 $w'=w+\ell$ により
+\begin{equation}\label{eq:shift-zero}
+ \alpha_3\longmapsto\alpha_3-\ell\alpha_2+F\,d\ell
+\end{equation}
+となる。一般の三次元核はこれらの方向で生成される。
+消去後の形式を $wF$ で割ると
+\[
+ -\frac{dw}{w}+\frac{\alpha_2}{F}
+\]
+となり、これは閉じている。
+実際、$A(F)=0$ と Euler の公式から
+$dF\wedge\iota_R\iota_A\Omega=3F\iota_A\Omega$ を得る。
+階数が三で一定の各既約パラメータ領域上の核はベクトル束であるため、
+座標変換方向の階数が特殊点で落ちても、一般点からの閉包によって同じ帰属が成立する。
+閉じた有理形式の零一次ジェットの全分類は次節以降で証明する。
+
+\paragraph{三角形の例外核．}
+$t_1=0$ の一般点では $\alpha_2$ は
+\[
+ -c yz\,dx+r_2xz\,dy+r_3xy\,dz,\qquad r_2+r_3=2c
+\]
+となる。任意の二次式 $H$ と $G=wx+H$ に対して
+\[
+ G(r_2z\,dy+r_3y\,dz)-c yz\,dG
+\]
+を考えると、一般の剰余では六次元核全体を実現する。
+一定階数六の核束上の閉包を取れば、$t_1=0,t_2t_3\ne0$ の全点を含む。
+これは $\Lt$ に入る。
+$t_1=t_2=0$ なら $Q_z=0$ であり、全核は
+$L=z,C=wxy+H_3$ による $\Rin$ で実現される。
+
+$t$ が $(2,1,1)$ に比例する場合は、定数倍を除いて
+$F=xyz,\alpha_2=yz\,dx$ とできる。
+\eqref{eq:shift-zero} の二方向を消去すると、残る三次部分は
+$x(ayz\,dx+bxz\,dy+cxy\,dz)$、$a+b+c=0$ である。
+従って形式を $x^2yz$ で割ると
+\[
+ -d(w/x)+a\,d\log x+b\,d\log y+c\,d\log z
+\]
+となる。これは重複平面を持つ閉じた有理形式であり、後の補題が適用できる。
+
+\paragraph{二次曲線と横断直線の例外核．}
+$F=a xyz+bz^3$、$b\ne0$ と書けば
+\[
+ B=((4a-3)yz,(4a-3)xz,(4a+6)xy+12bz^2).
+\]
+$a=3/4$ では $Q_z=0$ で、全核は $\Rin$ に属する。
+$a=-3/2$ では $B=-9z\nabla q$、$q=xy-2bz^2/3$ である。
+$\alpha_2=-\tfrac32(z\,dq-q\,dz)$ となり、
+三次部分は $q\,dH-H\,dq$、$H$ は二次式、で尽くされる。
+核 $\kk q$ を除いた五自由度がちょうど全核に一致するため、$R_{22,p}$ に属する。
+これで半単純な場合の全解を処理した。
+\par

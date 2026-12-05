@@ -1,0 +1,105 @@
+% !TeX root = ../nc-v7.tex
+\section{射影中心を爆発点に固定した成分のスキーム構造}
+\label{sec:center-square-zero}
+
+この節では Poisson 構造の零点集合だけでなく，Schouten 括弧の係数で定まる
+アフィンスキームを考える．基礎体 $k$ は標数零の代数閉体とする．
+点を $p=[1:0:0:0]$ とし，$x_0=1$ 上の座標を $u=(x,y,z)$ と書く．
+$W_3$ を，係数が三次斉次式であり
+$\iota_R\beta=0$ を満たす一形式の $15$ 次元空間とする．
+ここで $R=x\partial_x+y\partial_y+z\partial_z$ である．
+すべての $\beta\in W_3$ は可積分であり，$p$ を中心とする
+$\mathbb P^3\dashrightarrow\mathbb P^2$ による引き戻しを与える．
+
+\begin{proposition}
+\label{prop:center-square-zero}
+$W_3$ の空でない Zariski 開集合上で，$V_7$ の Poisson スキームの
+完備局所環は
+\[
+ k[[t_1,\ldots,t_{15},c_1,c_2,c_3]]/(c_1,c_2,c_3)^2
+\]
+と同型である．従って $W_3$ は被約空間の既約成分であり，
+この成分に沿う一般の横断方向の長さは $4$，接空間の次元は $18$ である．
+特に Poisson スキームはこの成分に沿って一般に被約でない．
+\end{proposition}
+
+\begin{proof}
+中心 $[1:c_1:c_2:c_3]$ による射影の引き戻しを，アフィン表示で
+\[
+ \Phi(c,\beta)=\sum_{i=1}^3\beta_i(u-c)\,du_i
+ \qquad(c\in\mathbb A^3,\;\beta\in W_3)
+\]
+と表す．斉次表示では $u_i=x_i-c_i x_0$ として
+$\sum_i\beta_i(u)\,du_i$ を用いる．
+まず，次の点で $\Phi$ が $\mathbb P^3$ の Poisson スキームへの
+エタール局所座標を与えることを示す：
+\[
+ \beta_0=(z^3-x^2y)\,dx+(x^3-y^2z)\,dy+(y^3-z^2x)\,dz.
+\]
+$\iota_R\beta_0=0$ は直接確認できる．
+$\mathbb P^3$ 上の一般の二重ベクトルを一形式で表すと，
+その $0,1,2,3$ 次の斉次部分の次元はそれぞれ $3,9,18,15$ である．
+$\beta_0$ における Jacobi 方程式の線形化は
+\[
+ \delta\beta\longmapsto
+ \delta\beta\wedge d\beta_0+\beta_0\wedge d(\delta\beta)
+\]
+であり，斉次次数ごとに分かれる．その階数は順に $3,9,15,0$ となる．
+後述の正確な小行列式による証明書から，従って接空間は
+$45-(3+9+15)=18$ 次元である．
+一方，$\Phi$ の微分は $W_3$ 方向の $15$ 次元と
+$-\partial_x\beta_0,-\partial_y\beta_0,-\partial_z\beta_0$ が張る
+二次部分の $3$ 次元を含み，単射である．
+したがって像の局所次元も $18$ であり，Poisson スキームはこの点で滑らかである．
+$\Phi$ は滑らかな $18$ 次元スキーム間の微分同型を与えるので，
+この点の近傍でエタールである．
+
+$\Phi(c,\beta)$ が $p$ の爆発に持ち上がる条件は
+\[
+ \beta(-c)=0,\qquad D\beta(-c)+D\beta(-c)^{\mathsf T}=0
+\]
+である．$S_\beta(u)=D\beta(u)+D\beta(u)^{\mathsf T}$ とおく．
+Euler の公式と $u^{\mathsf T}\beta(u)=0$ の微分から
+\[
+ D\beta(u)u=3\beta(u),\qquad
+ D\beta(u)^{\mathsf T}u=-\beta(u),\qquad
+ S_\beta(u)u=2\beta(u)
+\]
+を得る．従って第一の条件は第二の条件が生成するイデアルに含まれ，
+持ち上げ可能性のイデアルは $S_\beta(c)$ の対称な六成分で生成される．
+これらは $c$ の二次式である．標本 $\beta_0$ については
+\[
+ S_{\beta_0}(x,y,z)=
+ \begin{pmatrix}
+ -4xy&2x^2&2z^2\\
+ 2x^2&-4yz&2y^2\\
+ 2z^2&2y^2&-4xz
+ \end{pmatrix}.
+\]
+六成分を $(11),(12),(13),(22),(23),(33)$ の順に並べ，
+単項式を $(x^2,xy,xz,y^2,yz,z^2)$ の順に並べた係数行列の行列式は $512$ である．
+従って $\beta_0$ の Zariski 近傍で六成分は全二次単項式の基底をなし，
+その生成するイデアルは $(c_1,c_2,c_3)^2$ に等しい．
+上のエタール座標を用いれば，主張する完備局所環を得る．
+\end{proof}
+
+階数計算の証明書を明記する．次数 $d$ の単項式を
+\[
+ x^i y^j z^{d-i-j}
+ \quad(i=d,d-1,\ldots,0;\ j=d-i,d-i-1,\ldots,0)
+\]
+の順に並べ，源の基底はこの順の単項式に $dx,dy,dz$ を順に掛ける．
+標的は次数 $d+2$ の単項式を同じ順に並べる．
+このとき線形化行列の階数証明書は次の通りである
+（行・列番号は $1$ から始める）：
+\[
+\begin{array}{c|c|c|c|r}
+ d&\text{行列の大きさ}&\text{選ぶ行}&\text{選ぶ列}&\text{小行列式}\\\hline
+ 0&6\times3&1,4,6&1,2,3&64\\
+ 1&10\times9&1,2,3,4,6,7,8,9,10&1,\ldots,9&32768\\
+ 2&15\times18&1,\ldots,15&1,\ldots,14,17&-98304
+\end{array}
+\]
+各場合で行列のサイズからの上界に達するため，これらの小行列式だけで階数が確定する．
+三次部分では，$W_3$ 全体が可積分なので線形化が零である．
+計算は \texttt{s\_center\_scheme.py} で有理数体上の正確な演算として再現できる．

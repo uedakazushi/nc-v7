@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Run the finite exact certificates; no network, random sampling, or floats."""
+from pathlib import Path
+import subprocess
+import sys
+
+scripts=Path(__file__).resolve().parent
+for name in ('cubic_kernels.py','verify_semisimple.py','verify_jordan.py',
+             's_center_scheme.py','family_dimensions.py','tangent.py'):
+    print(f'Running {name}',flush=True)
+    subprocess.run([sys.executable,str(scripts/name)],check=True)
+print('All finite certificates passed. The completeness proof is in the manuscript.',
+      flush=True)

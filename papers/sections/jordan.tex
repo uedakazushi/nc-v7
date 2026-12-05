@@ -1,0 +1,253 @@
+% !TeX root = ../nc-v7.tex
+% Standalone section fragment. Requires amsmath, amssymb only.
+% Verified 2026-12-06. Contraction convention: i_R i_A Omega=(A cross R).dx.
+\subsection{一次項が零の場合の非半単純 Jordan 型}
+\label{subsec:zerojet-jordan}
+
+以下の議論では斉次座標を $[t:x:y:z]$ とし，爆発中心を
+$p=[1:0:0:0]$ とする．$R=x\partial_x+y\partial_y+z\partial_z$，
+$\Omega=dx\wedge dy\wedge dz$ と置く．一次項が零である形式は
+\[
+ \omega=-F\,dt+t\alpha_2+\alpha_3,
+ \qquad
+ \alpha_2=\tfrac13 dF+\iota_R\iota_A\Omega,
+ \qquad
+ \alpha_3=\iota_R\iota_Q\Omega
+\]
+と一意に書ける．ここで $F$ は三次斉次式，$A$ は跡零の線形ベクトル場，
+$Q$ は発散零の二次斉次ベクトル場である．本節では
+\[
+ \iota_R\iota_A\Omega=(A\times R)\cdot(dx,dy,dz)
+\]
+という符号規約を用いる．特に
+$d\alpha_2=3\iota_A\Omega$，$d\alpha_3=4\iota_Q\Omega$ である．
+積分可能性はちょうど
+\begin{equation}
+ \label{eq:jordan-equations}
+ A(F)=0,\qquad \operatorname{div}Q=0,\qquad B\cdot Q=0,
+ \qquad B=4\nabla F+3(A\times R)
+\end{equation}
+に同値である．実際，$\alpha_2\wedge d\alpha_2$ の係数は $A(F)$ であり，
+$\alpha_2\wedge d\alpha_3+\alpha_3\wedge d\alpha_2$ の係数は
+$\tfrac43Q(F)+(A\times R)\cdot Q$ である．
+$\alpha_3\wedge d\alpha_3=0$ は自動的である．
+
+座標変換 $t'=t+\ell(x,y,z)$ は $F,\alpha_2$ を変えず，
+\begin{equation}
+ \label{eq:jordan-translation}
+ \alpha_3\longmapsto \alpha_3-\ell\alpha_2+F\,d\ell
+\end{equation}
+と作用する．以下で「平行移動方向」と呼ぶのはこの三つの線形方向である．
+
+非零の全体スカラー倍と線形座標変換を許すと，非半単純な $A$ の場合は
+次の表で尽くされる．表の次元は $A,F$ を固定したときの $Q$ の解空間の次元である．
+\[
+\begin{array}{c|c|c|c}
+ A&F&\text{条件}&\dim\{Q\}\\ \hline
+ (x,x+y,-2z)&a x^2z&a\ne3/4&3\\
+ (x,x+y,-2z)&a x^2z&a=3/4&6\\ \hline
+ (0,x,y)&a x^3+b x(y^2-2xz)&b\notin\{-3/8,3/7,3/4\}&3\\
+ (0,x,y)&a x^3+b x(y^2-2xz)&b=-3/8&9\\
+ (0,x,y)&a x^3+b x(y^2-2xz)&b=3/7&4\\
+ (0,x,y)&a x^3+b x(y^2-2xz)&b=3/4&5\\ \hline
+ (0,x,0)&F(x,z)&r=0,1,2&4,6,9
+\end{array}
+\]
+最後の行の $r$ の定義および各解の幾何学的帰属を以下で証明する．
+
+\paragraph{階数一の冪零型．}
+$A=x\partial_y$ のとき $A(F)=0$ は $F\in\mathbb C[x,z]_3$ に同値である．
+\[
+ U=4F_x+3xz,\qquad V=4F_z-3x^2,\qquad d=\gcd(U,V),\qquad r=\deg d
+\]
+と置く．$U_z-V_x=9x$ なので $U,V$ がともに零になることはなく，
+$r\in\{0,1,2\}$ である．式~\eqref{eq:jordan-equations} は
+\[
+ UQ_x+VQ_z=0
+\]
+となるから，全解は
+\begin{equation}
+ \label{eq:rankone-kernel}
+ Q_x=(V/d)S,\qquad Q_z=-(U/d)S,
+ \qquad S\in\mathbb C[x,y,z]_r
+\end{equation}
+で与えられる．$Q_y$ は発散零条件から決まり，任意の
+$H(x,z)\in\mathbb C[x,z]_2$ を加える自由度だけが残る．従って
+\[
+ \dim\{Q\}=3+\binom{r+2}{2}
+\]
+である．
+
+$r=0$ のとき，式~\eqref{eq:jordan-translation} で $\ell=y$ とした方向は
+$Q_x=-V/12,\ Q_z=U/12$ を持つ．これにより $S$ を消去できる．
+残る $Q=(0,H(x,z),0)$ に対して $\alpha_3=H(z\,dx-x\,dz)$ であり，
+$\omega$ は $t,x,z$ だけに依存する．従ってこれは平面葉層の線形引き戻しである．
+引き戻し中心は $p$ と異なり，平面上の指定点で一次項が零であるため，
+指定点に放射型一次項を持つ引き戻し族の閉包に属する．
+
+$r=2$ のとき $B=D\nabla L$ と書ける．ここで $L$ は一次式，$D$ は二次式である．
+$B\cdot R=12F$ より $F=LG$ となり，
+$B=3(\alpha_2+dF)$ より
+\[
+ \alpha_2=3G\,dL-L\,dG
+\]
+を得る．また $Q(L)=0$ である．発散零条件を併せると，ある三次式 $H$ によって
+\[
+ \alpha_3=3H\,dL-L\,dH
+\]
+と書ける．例えば $L=z$ の場合には
+$Q=(H_y,-H_x,0)$ とすればよく，その核は $\mathbb C z^3$ である．従って
+\[
+ \omega=3(tG+H)\,dL-L\,d(tG+H)
+\]
+であり，$R(1,3)$ 型である．三次式 $tG+H$ は $p$ で二重以上に消える．
+
+$r=1$ の一般点では $F=LMN$ は相異なる三つの二変数一次式の積で，
+$L=d$ とできる．$\alpha_2/F$ は閉じた有理一形式である：
+これは二変数の形式で，$R$ による縮約が $1$，Lie 微分が零であることから従う．
+また $B=3(\alpha_2+dF)$ が $L$ で割れるため，$L=0$ における留数は $-1$ である．
+従って
+\[
+ \alpha_2=F\left(r_M\frac{dM}{M}+r_N\frac{dN}{N}-\frac{dL}{L}\right),
+ \qquad r_M+r_N=2.
+\]
+任意の二次式 $H$ に対し $G=tL+H$ とすると
+\begin{equation}
+ \label{eq:rankone-logarithmic}
+ \omega=G(r_M N\,dM+r_N M\,dN)-MN\,dG
+\end{equation}
+は指定された $F,\alpha_2$ を持つ $L(1,1,2)$ 型の形式である．
+$H$ から $\alpha_3$ への線形写像の核が非零なら
+$dH/H=r_M dM/M+r_N dN/N$ である．一般の留数に対してこの方程式を満たす
+非零二次式は存在しない．従ってこの写像は一般点で単射であり，
+次元がともに $6$ なので式~\eqref{eq:rankone-kernel} の全解を尽くす．
+
+この一般点での議論は $r=1$ の全点に延長できる．実際，$U,V$ が共通零点を
+持つ二変数三次式の集合は，$[x:z]\in\mathbb P^1$ を補助変数とする
+入射多様体の像である．固定した $[x:z]$ における $U=V=0$ は，
+三次式の四つの係数に関する独立な二つのアフィン線形条件である．
+従って入射多様体もその像も既約である．その $r=1$ の開部分上で
+式~\eqref{eq:jordan-equations} の核は階数 $6$ のベクトル束をなす．
+ゆえに一般点で得た式~\eqref{eq:rankone-logarithmic} の閉包は全ての $r=1$ 解を含む．
+ここでは $M(p)=N(p)=G(p)=0$ であることに注意する．
+
+\paragraph{正則冪零型．}
+$A=x\partial_y+y\partial_z$ と置く．$A(F)=0$ の三次解は
+\[
+ F=a x^3+b xg,\qquad g=y^2-2xz
+\]
+である．このとき
+\begin{equation}
+ \label{eq:regular-nilpotent-B}
+ B=\bigl(12a x^2+(4b-3)y^2+(3-16b)xz,\ (8b+3)xy,\ -(8b+3)x^2\bigr).
+\end{equation}
+係数比較により，表に掲げた核の次元を得る．この有限計算は添付コードでも再現できる．
+$b\ne0$ なら $z\mapsto z-a x/(2b)$ により $a$ を消去できる．
+$a=0$ の係数行列の一つの $15$ 次小行列式は，非零定数倍を除いて
+\[
+ (b-3)(4b-3)^2(7b-3)(8b+3)^6(16b-3)
+\]
+である．候補 $b=3,3/16$ で階数は $15$ のままであり，
+$b=-3/8,3/7,3/4$ でそれぞれ $9,14,13$ となる．
+$b=0$ では任意の $a$ に対して階数は $15$ である．
+この全パラメータの主張には，コードで選んだ $15$ 次小行列式が
+$a$ に依存しない非零定数 $25509168$ となることを使える．
+
+一般の $a,b$ において核は三つの平行移動方向で生成される．
+従って $\alpha_3=0$ とでき，さらに $a=0$ とすると
+\[
+ \omega=txg\left(-b\frac{dt}{t}
+ +(b/3-1)\frac{dx}{x}+(b/3+1/2)\frac{dg}{g}\right).
+\]
+これは，二次曲面 $g=0$ が $p$ を頂点に持つ $L(1,1,2)$ 型である．
+三つの例外値を除いた $a,b$ のパラメータ空間上では核の階数は常に $3$ なので，
+この帰属は閉包を取ることですべての非例外値に成立する．
+特に $b=-3/2$ では平行移動方向の階数が $2$ に落ちるが，
+核自体の階数は $3$ のままであり，この閉包の議論が必要である．
+
+$b=-3/8$ のとき式~\eqref{eq:regular-nilpotent-B} は
+$B=(12a x^2-9y^2/2+9xz,0,0)$ となり，$Q_x=0$ である．
+$F=xG$ と書けば $\alpha_2=3G\,dx-x\,dG$，
+$\alpha_3=3H\,dx-x\,dH$ となるため，
+\[
+ \omega=3(tG+H)\,dx-x\,d(tG+H)
+\]
+は $R(1,3)$ 型である．
+
+$b=3/4$ のとき
+\[
+ q=\tfrac{2a}{3}x^2-xz+\tfrac12y^2
+\]
+と置くと，$F=3xq/2$，$B=9x\nabla q$，
+$\alpha_2=\tfrac32(x\,dq-q\,dx)$ となる．
+$q$ は非退化二次式である．$Q(q)=0$ の二次解に Koszul 関係を用いると
+$Q=\nabla q\times V$ と書け，発散零条件から $V=\nabla H$，$H$ は二次式，
+とできる．従って
+\[
+ \alpha_3=2q\,dH-2H\,dq,
+ \qquad
+ \omega=q\,d(-\tfrac32tx+2H)-(-\tfrac32tx+2H)\,dq.
+\]
+これは $p$ を底点に持つ二次曲面の鉛筆である．
+$H$ の自由度は $\mathbb C q$ を除いて $5$ である．
+
+$b=3/7$ では $a=0$ とした核の基底として次を取れる：
+\[
+\begin{split}
+ Q_1&=(0,x^2,xy),\\
+ Q_2&=(-5x^2/8,\ 7xy/8,\ (3xz+8y^2)/8),\\
+ Q_3&=(-5xy/7,\ (4xz-y^2)/7,\ yz),\\
+ Q_4&=(-5xz/3,\ -yz/3,\ z^2).
+\end{split}
+\]
+最初の三つは平行移動方向である．従って残るのは $cQ_4$ であり，
+$c\ne0$ は $t$ のスカラー変換と形式全体のスカラー倍により標準化できる．
+対応する形式は
+\begin{equation}
+ \label{eq:exceptional-standard-at-point}
+ \begin{split}
+ \omega_{\mathrm E}={}&-x(y^2-2xz)\,dt\\
+ &+t\bigl((xz-2y^2)\,dx+3xy\,dy-3x^2\,dz\bigr)\\
+ &+yz^2\,dx-2xz^2\,dy+xyz\,dz.
+ \end{split}
+\end{equation}
+これは例外成分 $E(3)$ の標準形式である．$c=0$ は上記の対数型の閉包に入る．
+これにより，正則冪零型の全解の帰属が決まる．
+
+\paragraph{重複固有値を持つ非半単純型．}
+$A=(x,x+y,-2z)$ とすると $F=a x^2z$ であり，
+\[
+ B=((8a+3)xz+9yz,\ -9xz,\ (4a-3)x^2).
+\]
+係数行列の一つの $15$ 次小行列式は非零定数倍を除いて $(4a-3)^3$ である．
+$a\ne3/4$ の核は三つの平行移動方向からなる．これらを消去した形式は
+\[
+ \frac{\omega}{tx^2z}
+ =-a\frac{dt}{t}+(2a/3+1)\frac{dx}{x}
+ +(a/3-1)\frac{dz}{z}-3\,d(y/x)
+\]
+であり，$L(1,1,1,1)$ 型の閉包に入る．具体的には，超平面
+$t,x,x+\varepsilon y,z$ と留数
+\[
+ -a,\quad 2a/3+1+3/\varepsilon,\quad -3/\varepsilon,\quad a/3-1
+\]
+による対数形式の $\varepsilon\to0$ の極限である．
+三つの超平面 $x,x+\varepsilon y,z$ は $p$ を通る．
+
+$a=3/4$ のとき，任意の二次式 $H$ と $G=tz+H$ に対し
+\begin{equation}
+ \label{eq:jordan-resonant-form}
+ \omega=\tfrac34\{G[(2x+4y)\,dx-4x\,dy]-x^2\,dG\}
+\end{equation}
+は指定された $F,\alpha_2$ を持つ．$H$ から $\alpha_3$ への写像は単射である．
+実際，核に属する非零多項式があれば
+$dH/H=2\,dx/x-4\,d(y/x)$ となるが，これは二次多項式では不可能である．
+一方 $B=9z(x+y,-x,0)$ より，解は
+$Q_x=xS,\ Q_y=(x+y)S$，$S$ は一次式，
+および発散零条件で決まる $Q_z$ で与えられ，
+$Q_z$ に二変数二次式を加える三つの自由度が残る．従って核の次元は $6$ であり，
+式~\eqref{eq:jordan-resonant-form} が全解を尽くす．
+この形式は $L(1,1,2)$ 型の閉包に属する：
+$M=x,N=x+\varepsilon y,G$ と留数
+$2+4/\varepsilon,-4/\varepsilon,-1$ を用いればよい．
+ここでも $M,N,G$ はすべて $p$ で消える．

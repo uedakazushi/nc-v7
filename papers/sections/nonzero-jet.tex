@@ -1,0 +1,86 @@
+% !TeX root = ../nc-v7.tex
+\section{一次部分が非零の場合：四成分}
+\label{sec:nonzero}
+線形座標変換によって $\alpha_1=\beta=x\,dy-y\,dx$ とする。
+以下の命題は、この正規化の下で Jacobi 方程式を完全に解く。
+
+\begin{proposition}\label{prop:nonzero-normal}
+任意の解は一意に
+\begin{align}
+ \alpha={}&(x+q_1)d(y+q_2)-(y+q_2)d(x+q_1)+h\beta,\label{eq:nzform}\\
+ f={}&xq_2-yq_1,\qquad f\,\partial_z h-2h\,\partial_z f=0\label{eq:nzpde}
+\end{align}
+と書ける。ここで $q_1,q_2,h$ は三変数の斉次二次式である。
+\end{proposition}
+\begin{proof}
+$\alpha_2=a\,dx+b\,dy+c\,dz$ と書き、$f=xa+yb+zc$ と置く。
+Jacobi 式の係数次数二の部分は $\partial_z f-c=0$ である。
+従って $f$ の $z^3$ 係数は零で、$f=xq_2-yq_1$ と書ける。
+この表示から得る二次部分
+\[
+ \alpha_2^0=x\,dq_2-q_2\,dx+q_1\,dy-y\,dq_1
+\]
+も収縮 $f$ と $dz$ 係数 $\partial_z f$ を持つ。
+差は $m\beta$、$m$ は一次式、に限られる。
+$(q_1,q_2)\mapsto(q_1+x\ell,q_2+y\ell)$ による変化は $2\ell\beta$ なので、
+与えた $\alpha_2$ を実現する組は一意である。
+
+鉛筆部分はすでに可積分である。その三次部分との差を $\delta$ とすると、
+$\iota_R\delta=0$ であり、次数三の Jacobi 式は $-2\delta(\partial_z)=0$ となる。
+従って $\delta=h\beta$ である。
+最後に残る次数四の式は、直接微分すると \eqref{eq:nzpde} となる。
+逆にこの一式を満たすとすべての次数の Jacobi 式が消える。
+\end{proof}
+
+\begin{proposition}\label{prop:four-open}
+$\alpha_1\ne0$ の開集合は次の四つの既約成分を持つ。
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+&$(f,h)$ の条件&$(f,h)$ の次元&全体の次元\\\midrule
+I&$h=0$&9&15\\
+II&$f=0$&6&12\\
+III&$f,h\in\kk[x,y]$&7&13\\
+IV&$f=g_2(x,y)(z+\ell(x,y))$, $h=c(z+\ell)^2$ の閉包&6&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+$f,h$ がともに非零とする。$\kk(x,y)[z]$ で
+$\partial_z(h/f^2)=0$ なので $h/f^2\in\kk(x,y)$ である。
+$f=gF$ とし、$g\in\kk[x,y]$ を係数の最大公約数、$F$ を $z$ に関する原始多項式とする。
+Gauss の補題から $h=kF^2$、$k\in\kk[x,y]$ となる。
+斉次次数から $\deg F\le1$ である。
+$F$ が $z$ に依存しなければ III、依存すれば $F=z+\ell$ と正規化でき IV となる。
+$f=0$ または $h=0$ は II、I である。
+I、II、III は線形空間であり、IV は既約な六次元パラメータ空間の像の閉包である。
+それぞれに他の三族に属さない点が存在するので、四つがちょうど既約成分となる。
+
+写像 $(q_1,q_2)\mapsto xq_2-yq_1$ は、$z^3$ 係数が零の九次元三次式空間へ全射であり、
+核は $(x\ell,y\ell)$ という三次元空間である。
+非零一次部分の三パラメータも加えると、右端の次元を得る。
+\end{proof}
+
+\subsection{四族の幾何学的な同定}
+I は $Q_1=wx+q_1,Q_2=wy+q_2$ による $R_{22,p}$ である。
+II では $(q_1,q_2)=(xm,ym)$ であり、
+\[
+ \widehat\alpha=((w+m)^2+h)(x\,dy-y\,dx).
+\]
+従って任意の二次式を掛けた次数零の鉛筆で、軸は $p$ を通る。これが $D_p$ である。
+III では $(q_1,q_2)$ の $z$ 依存部を共通の $(xm,ym)$ として取り除ける。
+$w$ の一次式による変更の後、形式は三つの線形座標だけに依存し、$\Srad$ となる。
+
+IV の同定は対数型の側から直接確認できる。
+四平面を $x,y,w,w+z$ とし、剰余を $(\lambda,-\lambda,\mu,-\mu)$ とすると、
+非零定数倍を除いた形式は
+\[
+ w(w+z)\beta+rxy(w\,dz-z\,dw),\qquad r=\mu/\lambda
+\]
+となる。式\eqref{eq:nzform} では
+$q_1=(1-r)xz/2,q_2=(1+r)yz/2$、
+$f=rxyz,h=(r^2-1)z^2/4$ に対応するため、IV に入る。
+この対数族も十二次元であり、一般の相異なる四平面と剰余は形式から復元できる。
+従って既約な十二次元族 IV とその閉包は一致し、これが $\Lpair$ である。
+\par

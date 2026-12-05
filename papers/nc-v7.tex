@@ -1,0 +1,85 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,longtable,array}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\renewcommand{\AA}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Rin}{R_{13}^{\mathrm{in}}}
+\newcommand{\Rout}{R_{13}^{\mathrm{out}}}
+\newcommand{\Srad}{S_{\mathrm{rad}}}
+\newcommand{\Ltr}{L_{1111}^{\mathrm{tr}}}
+\newcommand{\Lpair}{L_{1111}^{\mathrm{pair}}}
+\newcommand{\Lt}{L_{112}^{\mathrm{tr}}}
+\newcommand{\Lc}{L_{112}^{\mathrm{cone}}}
+\title{デル・ペッツォ三様体 $V_7$ の Poisson 構造\\既約成分と非被約な引き戻し成分}
+\author{}
+\date{2026年12月6日\quad v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+複素数体上の三様体 $X=\Bl_p\PP^3$ における Poisson 構造を調べる。
+一点爆発への持ち上げ条件を用いると、双ベクトル場の空間は三十六次元となり、
+Jacobi 条件は三十一個の二次式で記述される。
+一次ジェットが非零の開集合を四成分に分類し、一次ジェットが零の場合を
+三次式を保存する線形ベクトル場の Jordan 標準形と線形な核の計算へ帰着する。
+これにより被約 Poisson 空間は十一個の既約成分を持つ。
+その次元は $17,15,15,14,13,13,12,12,12,12,11$ である。
+射影中心を爆発点に固定した十五次元成分に沿っては、
+Jacobi 方程式が定めるスキームは一般に被約でなく、
+横断的な構造は三次元極大イデアルの平方で切られた長さ四のスキームである。
+非可換変形への応用に向け、被約成分の分類と障害方程式のスキーム構造を区別する。
+本稿は証明と有限計算を収めた研究原稿であり、独立した外部査読および包括的な優先権調査は未了である。
+\end{abstract}
+\tableofcontents
+\input{sections/introduction}
+\input{sections/lifting}
+\input{sections/nonzero-jet}
+\input{sections/zero-jet}
+\input{sections/jordan}
+\input{sections/closed-rational}
+\input{sections/components}
+\input{sections/center-scheme}
+\section{非可換変形との接続と残る問題}
+本稿の分類は、固定した可換三様体上の Poisson テンソルのパラメータ空間の分類である。
+自己同型による軌道の有限リストを主張しない。
+自己同型群は爆発点を固定する $\operatorname{PGL}_4$ の放物部分群であり、
+同型類のモジュライにはこの群による商をさらに考える必要がある。
+
+十一成分の一般元の量子化、成分の交叉、各交叉における非被約構造、
+例外生成列に付随する代数の変形との比較は、本稿の分類とは別の問題である。
+特に、Poisson 空間の既約成分数から、非可換三様体のモジュライ全体の成分数を
+直ちに結論することはできない。
+一方、中心固定成分に沿う長さ四の構造は、被約空間だけを用いる変形論では
+失われる障害を具体的に示す。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

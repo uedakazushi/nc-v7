@@ -11,7 +11,7 @@ for name in ('cubic_kernels.py','verify_semisimple.py','verify_jordan.py',
              'quantization.py','deformation_base.py',
              'poisson_surfaces.py','surface_pair.py','normal_divisor.py',
              'gamma_miniversal.py','elliptic_determinant.py',
-             'half_anticanonical.py','sklyanin_trait.py'):
+             'half_anticanonical.py','sklyanin_trait.py','dp7_ou_type.py'):
     print(f'Running {name}',flush=True)
     subprocess.run([sys.executable,str(scripts/name)],check=True)
 print('All finite certificates passed. The completeness proof is in the manuscript.',

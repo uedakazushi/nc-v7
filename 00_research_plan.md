@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-06 / v0.7
+2026-12-06 / v0.8
 
 ## 1. 研究固有の目標と採用する模型
 
@@ -12,7 +12,7 @@ AS 正則性は、添字差一の生成を要求しない、連結・局所有�
 
 現在は **滑らかな半反標準 del Pezzo 曲面を含む変形** を優先する。`s=h+f` に対する滑らかな `S∈|s|` は次数7の曲面であり、その全 Poisson 構造を二次曲面鉛筆から延長できる。これにより曲面の変形、三様体の成分、正規元、Serre の平方根を同じ問題で比較できる。全十一枝の存在と二型の比較は保持し、一般 AS 代数の全分類とは区別する。具体的な入口は `research/surfaces.md`。
 
-構成済みの対を **点を伴う非可換P3のblow-upとして理解すること** を中心に据える。全11枝の四項部分圏と点データ、および明示Sklyanin側の双有理性・平坦な例外平面右加群が得られたため、この方法は抽象的対と明示環を比較する具体的な入口になる。一方、一般楕円方向では例外平面がPoisson因子でないので、二側Cartier例外因子を要求する構成は使えない。現在の確実な意味と未同定のgluingは `research/point-blowup.md` に置く。
+最優先は大川–植田『Marked Artin–Schelter surfaces of del Pezzo types』(arXiv:2508.04986v1) の次数7の marked AS surface と、非可換 V7 の半反標準 Cartier 因子との比較である。既存の11枝・第二型AS・八変数半反標準対・楕円曲面認識を入力とし、固定箙型、標識、曲面の通常のqgr、楕円データ、包含関手を区別して比較する。非可換爆発は可換の場合と平行な Orlov 型SODの存在で当面の達成基準を満たす。四項部分圏の14641型AS正則Z代数としての精密な認識（既存の四周期AS4・Hilbert/Betti形の証明は保持）、一周期化、点のjet/gluing、ideal functor、Rees/Z²模型、標準blow-upとの同定は将来の低優先課題とし、曲面比較・公表の前提にしない。
 
 ## 2. 主要到達点と確実性
 
@@ -40,19 +40,19 @@ AS 正則性は、添字差一の生成を要求しない、連結・局所有�
 | 明示環の双有理性・例外平面・二側障害 | `point-blowup.tex`。`dim B1=9>dim T2/B2=4` により分数環を同定。全中央quadricのblow-upの逆像の交叉がB。`T/M_l=⊕_{n>l}Z(-n)^(n-l)` を証明し、cyclic右加群PのHilbert、全例外直線断面、trait平坦性と古典OEへの特殊化を得る。生成元の右イデアルは二側でない。一般楕円鉛筆の例外平面の二側量子化は一次Poisson障害で排除 |
 | 軌道を保持する正のZ² Rees模型 | 同節。corner `T_(m−i) B(τ^m p)_(n−j)` を明示し、二方向生成とtrait上の各cornerの自由性を証明。cornerごとのKrull交叉から左右局所Noether性を得て、cofinal対角とのQGr同値を証明。対角の可換偏極は4H−E。垂直Bはcofinalでなく、直接の制限は非torsion representableを殺すため、既存Bのtailsとの比較は別途必要 |
 | 実際の非可換 del Pezzo 因子と逆 Serre の平方根 | `normal-divisor.tex`。正規二項式の6次元パラメータトーラス上で平坦商と `qgr D→qgr A_II` の Cartier 閉埋め込みを構成。5個の量子平面 chart と双対性から曲面圏のホモロジー次元2、反標準 ampleness、次数7を証明。8生成元・42二次関係。有効曲面パラメータは1個で、半古典像も1次元。`I²≅Ω_B`、`I/I²≅Ω_D` と逆 Serre 平方根は正規化自己同型を含む双加群同型として成立 |
+| OU次数7型との比較 | 古典五項helixのQ7を13矢印と計算し、相対bar複体と次数支持の分離で固定Betti型を保つことを本文に記述。曲線上の変異からOUの二次数3・二次数1のデータへの候補変換を明示。族としての標識付きpotential比較・大域的忘却射は未完。今回の新規有限計算1本は実行、全原稿再組版・包括的証明監査は未実施 |
 | 検証の範囲 | 主要な証明を別担当でも点検。再現コードは17本。実行・組版の確認済み状態は `research/reproduction.md`。形式証明器、外部査読、包括的な優先権確認は未実施 |
 
 詳細な仮定・原典・計算範囲は `research/reproduction.md` と主題別ノートを参照する。Poisson テンソルの成分、標識付き変形の hull、全 AS 代数の大域モジュライは同じ対象ではない。
 
 ## 3. 次の課題と具体的な着手順序
 
-1. **点と二例外対象からのblow-upの再構成。** rank56の四項代数と点Qを固定し、`RHom(C0,C1)=[R³→R]` とrank3のgluingを点のjet/Extデータで記述する。最初の有限計算はこのdifferentialのPoisson一次ジェット依存性である。現在はその係数をvの評価と同一視していない。各体で存在するideal functorとの比較と、構成済みの2H・2H−Eを記録する正のZ²模型のtailsを垂直Bへ比較する。cofinal対角の比較は得たが、垂直列への通常の制限は非torsion対象を殺すため、saturationまたはample対象による別の関手が必要。
-2. **明示Sklyanin環と構成済み半反標準対の同定。** 明示環の平坦なPとP(1)が古典のC0,C1に対応することを入口とし、四項のpullbackブロックとそのgluingを再構成する。Pが導来例外対象であることはHilbert関数だけでは未証明。古典六直線束の形式的持上げと有限窓の積の比較も併用する。抽象8枝のhd=3/2と半反標準性を明示環へ移すには、この比較とcanonical双加群の中央shearの排除が必要。RSSのsmoothnessや片側a-invariantだけで結論しない。
-3. **楕円データによるモジュライ。** Γの8係数と `(E,M,p0)`、二つのrulingの対応は得た。自己同型・ruling交換・helix標識の同値関係を計算し、標識付き局所変形から大域同型類への差を整理する。Mの非torsion性はZariski開ではなく、滑らかなPoisson方向の幾何学的一般点で証明済み。
-4. **非被約方向と他の枝。** S_pの長さ4の横断方向を有限関係式に移し、成分交叉を調べる。R13,outを含む他枝の小さい表示も継続課題。全11局所枝のNoether/coherenceは解決したが、全AS代数の大域分類は未解決。
-5. **公表前の監査と新規性。** Poisson完全性、境界と非被約極型、curve-to-quadricの左右規約、反標準収縮の有界性、有限homotopyの代数化を精読する。原典を確認した一般定理と、本稿で証明した具体的比較・飽和定理を区別し、同じ具体的主張の優先権を調べる。
-
-重点は、楕円型del Pezzo曲面を含む半反標準対を、点を伴う非可換P3への縮約と明示Sklyanin表示から理解することにある。双有理性と例外平面の右加群は得られたが、標準的な非可換blow-upとの同定は未完である。元の11成分分類・very strong二型・全枝の局所AS族・トーリック族の有効な証明は主原稿に保持する。Ore成分の非零構造には滑らかな半反標準因子がないため、楕円包含は鉛筆成分R22,pを中心に進める。独立論文として分ける場合も、証明や再現資産の複製を避ける。
+1. **次数7の marked AS surface の比較を最優先。** OU2025 Definition 1.1, 3.1, 5.2, Proposition 5.1, Theorem 6.4 の区別に従う。曲面の五項列の古典 rolled-up quiver Q7 は13矢印で、反対向き矢がないため局所AS3族の固定Betti型が保たれる（本文の命題・`scripts/dp7_ou_type.py`）。8枝で中央商の通常qgrと五周期helixのtails同値を得ているので、AS surface と del Pezzo 型の認識を既存結果から接続する。次は標識付きpotentialの具体的復元、曲面の楕円表示の左右・shift・自己同型規約の精密照合、比較の成立する開領域と境界を決める。
+2. **OUの楕円avatarと半反標準包含のモジュライ。** 五線束 `(O,A,B,F,H=ABM)` から、二つの互いに素な例外曲線を縮約する古典的変異に対応する曲線上のcone計算で、OU形式の候補 `L0=F, L1=FM, M1=F/A, M2=F/B` を得る。逆式は明示的。標識・曲線制限・potentialを含む族としての一致と、半反標準対からOUのモジュライへの忘却射の支配性・ファイバー・境界を調べる。8変数hullの同型から大域的な同型や一意延長を結論しない。曲面の滑らかな楕円型から始め、トーリック族・特異楕円境界も検討する。
+3. **明示Sklyanin環との比較は曲面側から。** 明示中央商とΓ23の五項列・OUの標識をまず同定し、半反標準包含の情報を比較する。ambient全体のhd=3、canonical双加群のcentral shear、抽象中央環との同定は曲面比較に必要な範囲で進め、点の三次元blow-upの認識を前提としない。RSSのsmoothnessだけでhd=2やuntwistを結論しない。
+4. **Poisson・全AS枝の研究は保持。** 非被約方向、成分交叉、小さい表示、大域AS同型分類は上記に次ぐ課題。現行のPoisson分類・全局所AS枝・明示Ore/toric族を削らない。
+5. **将来の課題（低優先）。** 四項部分圏の14641型の精密認識・一周期化、残差R³→Rのjet計算、点のideal functor、非cofinalな垂直BとRees模型のQGr比較、標準blow-up同定。Orlov型SODの存在で当面の爆発研究は一区切り。詳細は `research/point-blowup.md` に保持。
+6. **公表前監査は並行。** 122頁に蓄積された結果をPoisson分類、半反標準対とOU比較、補助的blow-upに論理的に分けて推敲する。公表単位は数学的まとまりと証明依存に基づき再検討し、未解決のblow-up問題の解決を待たない。OU既知の曲面モジュライ・曲面爆発自体を本研究の新規性とせず、V7内への代数的半反標準包含、延長・復元およびPoissonの具体的分類を中心に先行性を監査する。
 
 ## 4. 既知結果と本研究の関係
 
@@ -61,6 +61,7 @@ AS 正則性は、添字差一の生成を要求しない、連結・局所有�
 - Fujino の toric Bott 消滅、Van den Bergh の大域形式性、Lowen–Van den Bergh と Keller の Hochschild 比較、Artin の近似、Okawa–Ueda の helix/AS と Reyes–Rogalski の大域次元判定を使う。適用箇所は主原稿と `research/quantization.md` に明記する。
 - Kashiwara–Schapiraのcanonical DQ双加群、Anno–Logvinenkoの球面kernel、Van den Berghのcubic quadricと曲面爆発、Belmans–Raedscheldersの例外列mutation、Smith–StaffordのSklyanin原式、Rogalski–Sierra–Staffordの一点爆発環を入力とする。具体的な定理番号と適用範囲はIntroductionと`research/surfaces.md`に置く。
 - 縮約の古典型にはOrlov Theorem4.3、点のideal functorにはRogalski(2019) Theorem6.6を用いる。局所非可換分解自体は有限mutationで証明する。Presotto(2017)の一般Z²-diagonal比較の証明を有限自由Λ-cornerへ拡張して用いる。既知のAS3曲面間の具体的blow-upを今回のAS4へ直接移したとはしない。
+- Okawa–Ueda, *Marked Artin–Schelter surfaces of del Pezzo types*, [arXiv:2508.04986v1](https://arxiv.org/abs/2508.04986v1), Definition 1.1, 3.1, Proposition 5.1, Definition 5.2, Theorem 6.4 を曲面比較の一次資料とする。一般の曲面のAS型・楕円モジュライの双有理記述は既知。半反標準包含・延長・三様体側のデータはこれだけから従わない。
 - 新しい一般量子化定理を主張するのではなく、これらの入力を V7 の11成分・非被約構造・指定生成列・代数表示へ具体化する。同じ具体的結論の新規性は未確定。他研究の未公表結果に依存しない。
 - 曲面を保つ形式量子化には Calaque–Halbout の Lie algebroid 形式性と actual quantization の十分条件を用いる。正規な toric 商には Rigal–Zadunaisky の半群 twist、Yekutieli–Zhang と de Naeghel–Van den Bergh の射影的双対性を用いる。非可換 del Pezzo 曲面の存在そのものや Sklyanin の二次曲面鉛筆は既知であり、本研究では固定 V7 の成分・対の変形・半反標準包含との関係を扱う。
 

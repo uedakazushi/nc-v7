@@ -1,12 +1,22 @@
 # 非可換 V7 の del Pezzo 曲面
 
-2026-12-06 / v0.7
+2026-12-06 / v0.8
 
 ## 研究の焦点
 
 `s=h+f=2h-E` と置くと `-K_X=2s`、`s^3=7` である。滑らかな `S∈|s|` は、爆発点を通る滑らかな二次曲面の一点爆発であり、随伴公式から `-K_S=s|S` の次数7 del Pezzo 曲面になる。Cox 方程式は `g=wℓ(x)+e q(x)`、P3 上では `G=wℓ(y)+q(y)` である。
 
 曲面を保つ問題を優先する理由は、非可換三様体の抽象的存在だけでなく、曲面の変形・正規元・Serre 関手の平方根を同じ具体例で比較できるためである。全局所AS族のNoether/coherenceは証明できたが、全ASモジュライの同型分類とは別の問題として管理する。
+
+## 最優先：OUの次数7型との比較
+
+一次資料は Okawa–Ueda, *Marked Artin–Schelter surfaces of del Pezzo types*, [arXiv:2508.04986v1](https://arxiv.org/pdf/2508.04986v1)。Definition 1.1 はAS3のqgrによるAS surfaceと、古典rolled-up quiverの型を持つdel Pezzo typeを区別する。Definition 5.2 の型は単なるHilbert関数ではなく単純加群の分解 (5.4) で定まる。Theorem 6.4 は標識付きpotentialモジュライと楕円データの双有理比較であり、次数7は n=2（次数3の二線束と次数1の二線束）。曲面そのものの既知分類と、V7の内部での半反標準包含・延長は別問題。
+
+古典五項列 G=(O,a,b,a+b-e,a+b) のrolled-up quiver Q7の矢は（添字0,...,4）0→1,0→2 各2、1→3,1→4,2→3,2→4,3→4,3→0 各1、4→0 が3、計13本。周期を跨ぐ後二組を含む。反対向き矢がなく、CY3単純分解で次数1と2の同一添字対の支持は交わらない。各corner有限自由な局所変形では固定始終点の正規化bar複体を最小化すればBetti数を全ファイバーで保持する。既存8枝の通常のqgr同値と合わせて、この局所族の曲面はOUの固定Q7型のAS surfaceと認識できる（前向き積とOUの右加群規約はoppositeで揃える）。これは全potentialの大域分類ではない。計算は `scripts/dp7_ou_type.py`、証明は `surface-quantization.tex`。
+
+滑らかなE上の五線束を (O,A,B,F,H)（H=ABM）とする。古典SはP1×P1の一点爆発で、a-e,b-eを同時収縮するとP2になる。F=a+b-eはその直線類。曲線上でA,BからFへの非零射のconeはそれぞれ点p1,p2のskyscraperで、O_E(p1)=F/A, O_E(p2)=F/B。p1≠p2。点での左twistはHをH(p1+p2)=F²Mに移す。この曲線上のcone計算からOU形式のデータ L0=F, L1=FM, M1=F/A, M2=F/B を得る（逆はF=L0, M=L1/L0, A=L0/M1, B=L0/M2）。OUの標識・mutationのshift・左右・potentialを含む族の一致を次に精査する。ここでは曲線上の明示式であり、全marked AS surfaceの大域同型やambientの一意復元は主張しない。
+
+最重要の次の問題は、8変数半反標準対からOUの次数7のモジュライへの忘却射を作り、局所の全方向という既存結果を、一般点・境界での延長の存在・一意性・ファイバー記述へ強めること。明示Sklyanin中央商との比較もまず曲面の標識から行う。三次元blow-upの精密認識は後続課題。
 
 ## 固定した曲面上の全 Poisson 構造を延長する
 
@@ -159,11 +169,11 @@ Bはstrongly noetherian domain、Hilbert (1+5t+t²)/(1-t)^4、9生成元・50二
 `[z,xi]=t ai{xj,xk}, [xj,xk]=t{z,xi}`
 を課す。一般点はx0=tzで通常のSklyanin、特殊点は可換多項式環。中央式U,Vとpoint curve P0,P1は**別の式**であり、本文に全係数を載せる。各次数のgeneric rankとclosed dimensionが一致して自由、σ0=idとgeneric非自明性から一般点のσは無限位数。点のsectionはétaleに取れる。生成環Bの特殊像のHilbert数を比較すると、Bは可換V7の2H−E切断環へ平坦特殊化する。半古典括弧は −1/2 det(dQ0,dQ1,df,dg)、Q0=Σxi²、Q1=z²+(a+b)x2²+bx3²。P3の一形式Q1dQ0−Q0dQ1の一次ジェットはradial∧constant型なので点爆発へliftし、R22,pの非零方向である。一般の定数r,sを選んだ中央商(rU+sV)も次数別平坦で、特殊ファイバーは古典dp7、genericはRSSのsmoothな次数7楕円型曲面となる。
 
-残る核心は明示Sklyanin環と構成済みの半反標準対の同定である。有限球面対の中央環と第二型AS窓のtails比較、体ファイバーのhd=3/2と半反標準性は解決済み。明示環への移送には、商の五項列との認識と双加群Ω_Bのcentral shearを調べる必要がある。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
+明示Sklyanin環と構成済みの半反標準対との同定は、曲面側のOU比較に必要な範囲から進める。ambient全体の比較は次段階とする。有限球面対の中央環と第二型AS窓のtails比較、体ファイバーのhd=3/2と半反標準性は解決済み。明示環への移送には、商の五項列との認識と双加群Ω_Bのcentral shearを調べる必要がある。中央商やa-invariantだけではuntwistを結論しない。一般のpoint idealの通常冪を使うnaive Reesでは、VdB §1.1のyx−xy−y=0、I^n=(x^n,y)の例のように例外曲線を失い得る。この障害を無視せず、上の中央pencilの全次数飽和を使う。
 
 ## 非可換P3への点爆発
 
-非可換P3への点爆発という解釈は [point-blowup.md](point-blowup.md) を正本ノートとする。全11局所枝にrank56の四項部分圏とcoherentな点を持つ圏論的縮約を構成し、明示Sklyanin環には同じ分数除法環と、古典の例外平面の構造層へ平坦特殊化する右加群を得た。その全中央断面はRSSの例外直線である。一方、一般楕円鉛筆の古典例外平面はPoisson因子でなく、二側閉部分空間としての量子化は不可能。曲面の半反標準Cartier包含とは異なる種類の例外対象であり、標準blow-upとの比較は点と第二の例外対象のgluingに残る。
+Orlov型SODの存在を当面の達成基準とし、14641型の精密認識、Rees、点jet/gluingを低優先の将来課題とする。非可換P3への点爆発という解釈は [point-blowup.md](point-blowup.md) を正本ノートとする。全11局所枝にrank56の四項部分圏とcoherentな点を持つ圏論的縮約を構成し、明示Sklyanin環には同じ分数除法環と、古典の例外平面の構造層へ平坦特殊化する右加群を得た。その全中央断面はRSSの例外直線である。一方、一般楕円鉛筆の古典例外平面はPoisson因子でなく、二側閉部分空間としての量子化は不可能。曲面の半反標準Cartier包含とは異なる種類の例外対象であり、標準blow-upとの比較は点と第二の例外対象のgluingに残る。
 
 ## 一次文献との比較
 

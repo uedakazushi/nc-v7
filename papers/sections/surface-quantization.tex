@@ -467,3 +467,57 @@ hull の形式的滑らかさを使って構成した族をこの hull へ持ち
 $S$ を保つ ambient の全 Poisson 構造がこの八次元 pencil だけであるとは主張しない。
 また曲面の有限変形問題は形式的には滑らかで八次元であるが、
 その大域的な同型類空間や、全非可換 del Pezzo 曲面の分類と同一視してはいけない。
+
+
+\subsection{大川--植田の次数七の AS surface 型との比較}
+\label{sec:dp7-ou-type}
+
+\begin{proposition}\label{prop:dp7-ou-type}
+命題\ref{prop:dp7-five-collection} の古典 helix の rolled-up quiver $Q_7$ は、
+頂点を $0,\ldots,4$ として、
+\[
+ 0\xrightarrow{2}1,\quad 0\xrightarrow{2}2,\quad
+ 1\to3,\quad 1\to4,\quad 2\to3,\quad 2\to4,\quad
+ 3\to4,\quad 3\to0,\quad 4\xrightarrow{3}0
+\]
+であり、矢印は計十三本である。
+定理\ref{thm:all-fixed-divisor-base} および系\ref{cor:dp7-eight-versal} の
+曲面側の各剰余体の AS 正則 $\mathbb Z$ 代数は、
+積と左右の規約を合わせると \cite[Definition~5.2]{OU2025AS} の型 $Q_7$ を持つ。
+特に命題\ref{prop:finite-pair-is-coherent-cartier} の八変数族の曲面商の
+通常の $\operatorname{qgr}$ は、同論文 Definition~1.1 の del Pezzo 型 AS surface である。
+\end{proposition}
+
+\begin{proof}
+$G_{i+5}=G_i(-K_S)$ とする。古典の rolled-up helix は
+三次元 Calabi--Yau で、単純の分解は \cite[Proposition~5.1]{OU2025AS} の形を持つ。
+また AS の最終添字は五だけ移動する。
+極小分解の各非零 summand は次の differential で消えないので、
+正の添字差しか持たない極小 differential と最終項の双対性から、
+極小矢印の添字差は $1,\ldots,4$ に限る。
+$S$ は $\PP^1\times\PP^1$ の座標点の爆発に同型である。
+$Aa+Bb-re$ の切断基底を
+$(u,v)$ ($0\le u\le A,\ 0\le v\le B,\ u+v\ge r$)
+で添字付ける（$A$ または $B$ が負なら空集合）。
+積は添字の加法であり、負の $r$ についても固定例外因子を含め同じ記述となる。
+従って各 $i=0,\ldots,4$、$i<j<i+5$ について、
+中間添字を通る二つの切断基底の積の和集合を除いた基底の個数が極小矢印数である。
+これを有限列挙すると表示した箙になる（\texttt{scripts/dp7\_ou\_type.py}）。
+
+この箙は反対向きの矢を含まない。三次元 Calabi--Yau 型の単純分解では、
+ホモロジー次数一の項は矢、次数二の項は逆向きの矢を一周期移動したもの、
+次数三の項は一周期の移動そのものである。
+従って古典ファイバーの固定添字対の単純間 Tor は高々一つの次数に集中する。
+局所基底 $R$ では各 corner は有限自由である。
+固定した二添字間の正規化相対 bar 複体は中間添字が狭義単調増加するため有界で、
+各項は有限自由 $R$ 加群である。特殊ファイバーの Tor を計算する。
+局所環上でこの複体を最小化すると、その各項の階数は特殊ファイバーの Tor 次元である。
+よって最小複体は高々一つの次数に集中し、任意の剰余体への基底変換後も
+全単純の Betti 数を保つ。これが Definition~5.2 の型の保存を与える。
+最後に八変数族では命題\ref{prop:finite-pair-is-coherent-cartier} の証明で構成した
+五項 orbit 環との tails Morita 同値を用いる。前向き積による左加群の規約を
+\cite{OU2025AS} の右加群の規約に合わせると、主張する AS surface の認識が従う。
+\end{proof}
+
+この認識は局所族についてであり、全標識付き potential の大域分類や
+非可換三様体への延長の大域一意性を意味しない。
